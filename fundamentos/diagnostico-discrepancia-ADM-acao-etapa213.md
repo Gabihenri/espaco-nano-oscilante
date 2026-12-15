@@ -34,3 +34,32 @@ Repetir para as tríades de 90° e 45°, com passo temporal reduzido de 0.02 par
 ## 5. Limites
 
 Uma diferença que persiste sob refinamento temporal aponta para discrepância algébrica, convenção ou omissão; uma diferença que diminui indica erro numérico na derivada temporal de \(B\). A comparação planar não prova equivalência em três dimensões, nem calcula observáveis ou backreaction. O resultado final depende da CI e deve preservar qualquer discrepância residual.
+
+
+## 6. Resultados da execução
+
+A CI \`49666456879\` terminou com sucesso. Os erros relativos máximos das comparações exploratórias de blocos foram:
+
+| Diagnóstico | 90° | 45° |
+|---|---:|---:|
+| Lie versus shift da ação | 0.5000 | 1.5477 |
+| Lie versus shift + gravidade estática | 0.8051 | 1.2825 |
+| Extrínseco versus termo \(-\dot B\) | 2.8353 | 5.0437 |
+| Extrínseco versus gravidade estática + \(-\dot B\) | 3.9732 | 2.9791 |
+| Soma geométrica não direta versus soma variacional não direta | 2.1075 | 1.6286 |
+
+Esses números são razões de discrepância normalizadas pelo máximo do bloco variacional comparado. Não são percentuais de contribuição física. Eles mostram que não existe correspondência simples, bloco a bloco, entre as decomposições escolhidas; integrações por partes e rearranjos via restrições podem misturar os termos.
+
+A comparação total reproduz os desvios da Etapa 212:
+- 90°: \(2.4403\%\);
+- 45°: \(1.8286\%\).
+
+O refinamento temporal \(0.02\to0.01\) altera o desvio total em apenas \(1.04\times10^{-6}\) (90°) e \(6.15\times10^{-9}\) (45°). A diferença total, portanto, não é explicada pela resolução temporal usada para diferenciar \(B(t)\). A comparação do vértice direto permanece dentro de \(10^{-9}\).
+
+## 7. Conclusão
+
+**Confirmado:** o controle direto continua consistente; a discrepância total não desaparece com o refinamento temporal; a decomposição escolhida não permite identificar uma equivalência simples entre blocos individuais.
+
+**Não localizado:** ainda não foi demonstrado se a origem está numa omissão da fonte geométrica, numa convenção/normalização do funcional variacional, ou numa implementação incorreta de algum termo não direto. Os testes de blocos são diagnósticos, não uma prova algébrica.
+
+A etapa seguinte deve derivar a projeção TT da equação ADM e a variação da ação em notação Fourier simbólica, mantendo os mesmos pares ordenados \((\mathbf p,\mathbf q)\), antes de qualquer integração temporal. Não promover equivalência total até a identidade dos kernels ser demonstrada.
