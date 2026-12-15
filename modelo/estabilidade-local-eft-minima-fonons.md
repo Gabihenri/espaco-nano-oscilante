@@ -110,13 +110,13 @@ As velocidades locais são
 \[
 \boxed{c_T^2=
 \frac{f+2c_2b/\Lambda^4}{f}
-=1-\frac{2c_2b}{f\Lambda^4}}
+=1+\frac{2c_2b}{f\Lambda^4}}
 \]
 e
 \[
 \boxed{c_L^2=
 \frac{f+4(c_1+c_2)b/\Lambda^4}{f}
-=1-\frac{4(c_1+c_2)b}{f\Lambda^4}.}
+=1+\frac{4(c_1+c_2)b}{f\Lambda^4}.}
 \]
 
 ## 5. Condições locais de ausência de ghost e instabilidade de gradiente
