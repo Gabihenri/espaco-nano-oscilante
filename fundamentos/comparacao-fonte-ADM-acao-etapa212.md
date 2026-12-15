@@ -53,3 +53,20 @@ Uma coincidência numérica neste gauge e truncamento não prova independência 
 ## 4. Escopo
 
 O teste usa campos planares independentes de \(z\), modos escalares clássicos e fundo fixo. Não inclui flutuações tensoriais/vetoriais de primeira ordem, quantização, espectro estocástico ou backreaction.
+
+
+## 5. Resultado observado
+
+A primeira execução com exigência de \(0.5\%\) falhou: o desvio máximo relativo ponto a ponto foi \(2.4398\%\) para 90° e \(1.8286\%\) para 45°. Após decompor os blocos, o termo geométrico de matéria reproduziu o vértice direto da ação com erro relativo \(3.93\times10^{-16}\), em ambas as geometrias.
+
+A CI revisada passou com testes que verificam o bloco direto e registram a proximidade das fontes totais dentro de uma faixa diagnóstica de 3%. Isso **não** é equivalência: o desvio medido permanece entre 1% e 3% e continua sem explicação. A CI verde significa que o código reproduziu os critérios explicitamente definidos, não que as duas derivações coincidiram exatamente.
+
+## 6. Interpretação e próximo diagnóstico
+
+O bloco de matéria direta está normalizado de modo consistente. A discrepância está, portanto, no setor não direto ou na extração/implementação dos termos correspondentes. As próximas verificações devem separar:
+- sinal e integração por partes do termo \(\mathcal L_\beta E_{ij}\);
+- termos gravitacionais que geram \(B(t)\) e sua derivada \(-\dot B\);
+- convenção de \(E_{ij}=-K_{ij}\), polarização e projeção sobre o modo de saída;
+- contribuição do shift na ação de matéria versus termos geométricos no lado ADM.
+
+Até essa auditoria, não usar a Etapa 212 como prova de equivalência entre as formulações.
