@@ -42,3 +42,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Expansão em amplitude das diferenças de tensor para estados Hadamard](expansao-amplitude-estados-hadamard-flrw.md)
 - [Média uniforme de fase dos estados Hadamard excitados em FLRW](media-fase-estados-hadamard-flrw.md)
 - [Dependência da média de fase Hadamard na escala característica](escala-caracteristica-media-fase-hadamard-flrw.md)
+- [Assíntota ultravioleta da média de fase Hadamard](assintotica-ultravioleta-media-fase-hadamard.md)
