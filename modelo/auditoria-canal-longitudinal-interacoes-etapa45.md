@@ -117,7 +117,7 @@ Portanto, os coeficientes \(g_3,g_4\) e suas escalas são resultados de normaliz
 
 **Derivado exatamente:** ação quadrática, cúbica e quártica do subsector longitudinal unidimensional; normalização canônica; coeficientes de interação para o segundo ponto.
 
-**Corrigido:** estimativa cúbica da etapa 44. A escala quártica estimada continua menor no exemplo, de modo que o valor provisório \(2.5227b^{1/4}\) não muda neste teste.
+**Corrigido:** estimativa cúbica da etapa 44. A escala quártica estimada é maior que o envelope conservador geral, de modo que o valor provisório \(2.71081b^{1/4}\) não muda neste teste.
 
 **Ainda não demonstrado:** amplitude tridimensional \(2\to2\), unitariedade parcial, cutoff físico completo e comparação definitiva com a instabilidade gravitacional reduzida.
 
