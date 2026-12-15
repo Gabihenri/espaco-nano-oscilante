@@ -17,25 +17,25 @@ C_{rs}(t)=
 -\frac{a^3\dot{\bar\phi}}{8Hs^2}
 (e_{ij}s_is_j)\alpha_{\mathbf r}(t),
 \qquad
-\mathcal E_s=-\ddot Q_s-3H\dot Q_s-\Omega_s^2 Q_s,
+\mathcal E_s=\ddot Q_s+3H\dot Q_s+\Omega_s^2 Q_s,
 \]
-onde \(\Omega_s^2=s^2/a^2+M_Q^2\). O sinal de \(\mathcal E_s\) segue a convenção adotada no verificador; o coeficiente completo é mantido em \(C_{rs}\).
+onde \(\Omega_s^2=s^2/a^2+M_Q^2\). A convenção para \(\mathcal E_s\) segue a convenção adotada no verificador; o coeficiente completo é mantido em \(C_{rs}\).
 
 ## 2. Integração por partes exata
 
 Para a densidade representativa \(L_{rs}=C_{rs}\mathcal E_s\), a identidade
 \[
--C_{rs}\ddot Q_s
-=-\frac{d}{dt}(C_{rs}\dot Q_s)
-+\dot C_{rs}\dot Q_s
+C_{rs}\ddot Q_s
+=\frac{d}{dt}(C_{rs}\dot Q_s)
+-\dot C_{rs}\dot Q_s
 \]
 dá
 \[
 \boxed{
 C_{rs}\mathcal E_s
-=(\dot C_{rs}-3HC_{rs})\dot Q_s
--C_{rs}\Omega_s^2Q_s
--\frac{d}{dt}(C_{rs}\dot Q_s).
+=(-\dot C_{rs}+3HC_{rs})\dot Q_s
++C_{rs}\Omega_s^2Q_s
++\frac{d}{dt}(C_{rs}\dot Q_s).
 }
 \]
 Portanto, o termo EOM pode ser representado por um termo bulk de primeira ordem temporal mais uma fronteira explícita. Não é correto descartar a fronteira sem especificar as condições de variação nos extremos.
@@ -51,8 +51,8 @@ A derivada de Euler–Lagrange em relação a \(Q_s\), tanto na forma com aceler
 \[
 \boxed{
 \frac{\delta L_{rs}}{\delta Q_s}
-=-C_{rs}\Omega_s^2
--\frac{d}{dt}(\dot C_{rs}-3HC_{rs}).
+=C_{rs}\Omega_s^2
++\frac{d}{dt}(\dot C_{rs}-3HC_{rs}).
 }
 \]
 O verificador confirma a igualdade das duas representações sem impor a EOM. Ao impor \(\mathcal E_s=0\) apenas depois da variação, a derivada funcional não se anula em geral. Isso é a realização, no canal cosmológico isolado, da distinção variacional estabelecida na Etapa 227.
