@@ -7,12 +7,14 @@ Requer SymPy. Importa o motor Jet da Etapa 151.
 Esta etapa deriva a cinemática escalar; ainda não o vértice completo.
 """
 import importlib.util
+import sys
 from pathlib import Path
 import sympy as sp
 
 source = Path(__file__).with_name("jatos_formais_u_etapa151.py")
 spec = importlib.util.spec_from_file_location("jatos151", source)
 mod = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = mod  # dataclasses exige registro durante exec_module
 spec.loader.exec_module(mod)
 Jet = mod.Jet
 
