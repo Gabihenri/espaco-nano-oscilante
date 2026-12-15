@@ -13,3 +13,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Quantização canônica dos modos escalares e diagnóstico adiabático](2026-12-15-quantizacao-canonica-modos-escalar-flrw.md)
 - [15/12/2026 — Transformações de Bogoliubov e dependência do estado quântico](2026-12-15-bogoliubov-estados-modos-escalar-flrw.md)
 - [15/12/2026 — Regularidade ultravioleta e condição de Hadamard](2026-12-15-regularidade-uv-hadamard-flrw.md)
+- [15/12/2026 — Subtração adiabática do tensor energia-momento](2026-12-15-subtracao-adiabatica-tensor-flrw.md)
