@@ -21,3 +21,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Quantização canônica e teste adiabático dos modos escalares](quantizacao-canonica-modos-escalar-flrw.md)
 - [Estados de Bogoliubov e dependência dos observáveis de dois pontos](bogoliubov-estados-modos-escalar-flrw.md)
 - [Regularidade ultravioleta, estados adiabáticos e condição de Hadamard](regularidade-uv-hadamard-flrw.md)
+- [Subtração adiabática do tensor energia-momento: estrutura e limites](subtracao-adiabatica-tensor-energia-momento-flrw.md)
