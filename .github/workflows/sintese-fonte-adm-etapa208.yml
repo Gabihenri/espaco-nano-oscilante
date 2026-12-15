@@ -1,0 +1,19 @@
+name: ADM source synthesis Etapa 208
+
+on:
+  push:
+    paths:
+      - "verificadores/sintese-fonte-adm-etapa208.py"
+      - ".github/workflows/sintese-fonte-adm-etapa208.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python verificadores/sintese-fonte-adm-etapa208.py
