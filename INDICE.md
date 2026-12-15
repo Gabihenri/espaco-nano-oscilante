@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 200 — Ação ADM completa tensor–escalar–escalar](diario_de_pesquisa/2026-12-15-etapa-200.md)
+- [Fundamento — ação cúbica ADM completa hQQ](fundamentos/vertice-adm-completo-hQQ-etapa200.md)
 - [Etapa 199 — Vértice direto tensor–escalar–escalar](diario_de_pesquisa/2026-12-15-etapa-199.md)
 - [Fundamento — vértice direto hQQ e projeção TT](fundamentos/vertice-direto-tensor-escalar-etapa199.md)
 - [Etapa 198 — Acoplamento ADM em tríades não colineares](diario_de_pesquisa/2026-12-15-etapa-198.md)
