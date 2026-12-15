@@ -26,12 +26,12 @@ x = (one-u)/(one+7*u)
 ybar = 4*(one+3*u).sqrt()/(one+7*u)
 rad = 25+58*u-51*u*u
 S0 = (569+143*u-80*sqrt3*rad.sqrt())/(230*(-one-7*u))
-R0 = (17-10*S0)/(8*sqrt3)
+R0 = (LazyJet.constant(17, N)-10*S0)/(8*sqrt3)
 a = 1/sqrt3
 b = sp.Rational(4,5)
 P = sp.Integer(1)
 Q = sp.Rational(7,10)
-den = a*R0-b*(Q-S0-x)
+den = a*R0-b*(LazyJet.constant(Q, N)-S0-x)
 sdotbar = b*P*S0*ybar/den
 
 def compare(label, lazy, eager):
