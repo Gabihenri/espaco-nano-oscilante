@@ -17,3 +17,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Integração numérica do fundo e dos modos escalares em FLRW](integracao-numerica-modos-escalar-flrw.md)
 - [Varredura de amplitude inicial e crescimento transitório dos modos escalares](varredura-amplitude-modos-escalar-flrw.md)
 - [Convergência numérica dos modos escalares em FLRW](convergencia-modos-escalar-flrw.md)
+- [Sensibilidade dos modos às condições iniciais clássicas](sensibilidade-condicoes-iniciais-modos-flrw.md)
