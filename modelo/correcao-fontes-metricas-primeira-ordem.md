@@ -1,72 +1,67 @@
-# Correção — fontes métricas de primeira ordem
+# Correção — fontes métricas de primeira ordem (componentes auditadas)
 
-**Etapa 17 — auditoria do tensor energia-momento.**
+**Etapa 17 — tensor energia-momento completo no modo axial.**
 
-## 1. Motivo da correção
+## 1. Convenções
 
-Nas etapas anteriores, a densidade e a pressão perturbadas foram calculadas variando o campo, mas omitindo a variação da métrica na contração \(g^{\mu\nu}\partial_\mu\chi\partial_\nu\chi\). Como os três campos de background têm gradientes espaciais não nulos, essa omissão altera as fontes das equações de Einstein 00 e do traço espacial.
-
-## 2. Cálculo
-
-Para três campos canônicos sem potencial:
+Três campos canônicos livres, \(\bar\chi^I=qx^I\), e gauge Newtoniano:
 \[
-T^\mu{}_\nu=\sum_I\partial^\mu\chi^I\partial_\nu\chi^I
--\delta^\mu{}_\nu\frac12\sum_I(\partial\chi^I)^2.
+ds^2=a^2[-(1+2\Psi)d\eta^2+(1-2\Phi)\delta_{ij}dx^idx^j].
 \]
-No gauge Newtoniano:
+Perturbação axial:
 \[
-g^{ij}=a^{-2}(1+2\Phi)\delta^{ij}+O(2).
-\]
-Com \(\bar\chi^I=qx^I\) e \(\delta\chi^1=X(\eta)\cos(kx)\), defina
-\[
+\delta\chi^1=X(\eta)\cos(kx),\quad
 D=\partial_x\delta\chi^1=-kX\sin(kx).
 \]
-A variação da quantidade cinética é
-\[
-\delta\left[\frac12\sum_I(\partial\chi^I)^2\right]
-=\frac{qD+3q^2\Phi}{a^2}.
-\]
 
-## 3. Fontes corrigidas
+## 2. Quantidade cinética
 
 \[
-\boxed{\delta\rho=\frac{qD+3q^2\Phi}{a^2}}
+\frac12\sum_I g^{\mu\nu}\partial_\mu\chi^I\partial_\nu\chi^I
+=\frac{3q^2}{2a^2}+\frac{qD+3q^2\Phi}{a^2}+O(2).
 \]
-\[
-\boxed{\delta p=-\frac{qD}{3a^2}-\frac{q^2\Phi}{a^2}}
-\]
-\[
-\boxed{\delta T^0{}_x=-\frac{qX'}{a^2}\cos(kx)},\qquad
-\boxed{\delta T_{0x}=qX'\cos(kx)}.
-\]
+A parcela \(3q^2\Phi/a^2\) é a contribuição da métrica à contração dos três gradientes de background.
 
-As componentes espaciais são:
+## 3. Componentes mistos e covariantes
+
+As componentes mistas de primeira ordem são:
 \[
-\delta T^x{}_x=\frac{qD-q^2\Phi}{a^2},\quad
-\delta T^y{}_y=\delta T^z{}_z=\frac{-qD-q^2\Phi}{a^2}.
+\delta T^0{}_0=-\frac{qD+3q^2\Phi}{a^2},
+\quad
+\delta T^0{}_x=-\frac{qX'}{a^2}\cos(kx),
 \]
-A parte sem traço permanece:
+\[
+\delta T^x{}_0=+\frac{qX'}{a^2}\cos(kx),
+\]
+\[
+\delta T^x{}_x=\frac{qD-q^2\Phi}{a^2},
+\quad
+\delta T^y{}_y=\delta T^z{}_z
+=\frac{-qD-q^2\Phi}{a^2}.
+\]
+Assim:
+\[
+\delta\rho=\frac{qD+3q^2\Phi}{a^2},
+\qquad
+\delta p=\frac{-qD/3-q^2\Phi}{a^2}.
+\]
+A componente covariante é
+\[
+\delta T_{0x}=qX'\cos(kx).
+\]
+Não se deve trocar \(T^0{}_x\), \(T^x{}_0\) e \(T_{0x}\): os sinais diferem.
+
+## 4. Tensão anisotrópica
+
+A parte espacial sem traço é
 \[
 \delta\Pi^i{}_j=\frac{qD}{a^2}
 \operatorname{diag}(4/3,-2/3,-2/3).
 \]
-Portanto, o resultado da tensão anisotrópica e a relação de escorregamento da etapa 15 não recebem essa correção isotrópica. Já as restrições 00 e 0i e a equação espacial de traço precisam usar as fontes completas.
+Os termos métricos proporcionais a \(\Phi\) cancelam no traço removido. Portanto, a fonte da equação sem traço não muda com a correção isotrópica.
 
-## 4. Consequência metodológica
+## 5. Estado da auditoria
 
-A equação de Klein–Gordon perturbada da etapa 16 continua contendo o acoplamento métrico:
-\[
-\delta\chi^{I\prime\prime}+2\mathcal H\delta\chi^{I\prime}
--\nabla^2\delta\chi^I-q\partial_I(\Psi-\Phi)=0.
-\]
-Mas a redução condicional obtida ao inserir apenas o escorregamento não pode ser promovida a solução do sistema. É necessário testar todas as equações com as fontes corrigidas.
+As expressões acima são componentes do tensor energia-momento linearizado para o modo axial. As equações de Einstein devem ser reescritas com essas componentes, mantendo índices consistentes. A relação de escorregamento deve ser interpretada com a definição explícita de anisotropia adotada na etapa 15.
 
-## 5. Estado
-
-- Tensão anisotrópica axial: confirmada inalterada em primeira ordem.
-- Densidade e pressão: corrigidas.
-- Componente de momento: registrada com índices covariantes e mistos explicitados.
-- Solução simultânea dos vínculos: ainda não demonstrada.
-- Estabilidade: não avaliada.
-
-Esta correção substitui as expressões incompletas para \(\delta\rho\) e \(\delta p\) usadas no protocolo anterior.
+A etapa não declara ainda a solução dos vínculos. A verificação da conservação covariante linear e da propagação das restrições é a próxima operação algébrica necessária.
