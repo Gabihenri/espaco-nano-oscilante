@@ -103,8 +103,8 @@ Logo
 Para obter uma estimativa explícita sem depender de cancelamentos entre canais, majoramos a soma dos coeficientes por \(|c_1|+|c_2|=2\). Isso fornece os envelopes
 \[
 |g_3|\lesssim
-\frac{4q_{\rm phys}}
-{\Lambda_{\rm EFT}^8(9/10)^{3/2}},
+\frac{8q_{\rm phys}}
+{\Lambda_{\rm EFT}^4(9/10)^{3/2}},
 \qquad
 |g_4|\lesssim
 \frac{2}
@@ -113,8 +113,8 @@ Para obter uma estimativa explícita sem depender de cancelamentos entre canais,
 Definindo escalas de power counting por \(|g_3|=\Lambda_3^{-2}\) e \(|g_4|=\Lambda_4^{-4}\), resulta
 \[
 \boxed{\Lambda_3\gtrsim
-\left[\frac{100(9/10)^{3/2}}4\right]^{1/2}b^{1/4}
-\simeq4.6201\,b^{1/4},}
+\left[\frac{100(9/10)^{3/2}}8\right]^{1/2}b^{1/4}
+\simeq3.2669\,b^{1/4},}
 \]
 \[
 \boxed{\Lambda_4\gtrsim
