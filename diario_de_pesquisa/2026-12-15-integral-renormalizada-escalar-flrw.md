@@ -24,3 +24,6 @@ Aumentar o corte de \(K=40\) para 60 mudou os resultados relativos em \(1.31\tim
 A conservação integrada foi testada por diferença central: em \(\Delta\eta=5\times10^{-4}\), o resíduo relativo foi \(3.08\times10^{-6}\). O verificador também controla positividade de \(W\), finitude do integrando em \(k=0\) e Wronskiano canônico.
 
 **Interpretação:** resultado numérico finito e convergente para um fundo e uma extensão de estado específicos. Não é solução autoconsistente de Einstein, não é estado Bunch–Davies, não determina constante cosmológica e não está ligado por ação demonstrada ao mecanismo nano-oscilante. Próxima investigação: dependência do estado e das condições finitas de renormalização.
+
+
+**CI final aprovada:** [run 49632757826](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49632757826). Reproduziu estabilidade do corte UV (diferenças relativas \(1.310\times10^{-6}\) para densidade e \(4.403\times10^{-7}\) para pressão), estabilidade de malha (\(1.406\times10^{-5}\), \(2.546\times10^{-5}\)), resíduo relativo de continuidade \(3.080\times10^{-6}\) no passo temporal mais fino e Wronskiano dentro de \(10^{-8}\).
