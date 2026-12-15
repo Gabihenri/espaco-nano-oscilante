@@ -15,3 +15,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Potencial quadrático: dinâmica e média das oscilações em FLRW](potencial-quadratico-oscilacoes-flrw.md)
 - [Perturbações lineares e estabilidade do campo escalar em FLRW](perturbacoes-lineares-estabilidade-escalar-flrw.md)
 - [Integração numérica do fundo e dos modos escalares em FLRW](integracao-numerica-modos-escalar-flrw.md)
+- [Varredura de amplitude inicial e crescimento transitório dos modos escalares](varredura-amplitude-modos-escalar-flrw.md)
