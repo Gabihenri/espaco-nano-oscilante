@@ -51,9 +51,9 @@ def main():
         wronskian = v*np.conjugate(vp)-np.conjugate(v)*vp
         if abs(wronskian-1j) > 1e-12:
             raise AssertionError("Canonical Wronskian check failed")
-        scaled.append(abs(residual)*kval**6)
+        scaled.append(abs(residual)*kval**4)
         print(f"k={kval:5.1f} W={w:.10f} residual={residual:+.6e} "
-              f"k^6|residual|={scaled[-1]:.8f} Wronskian={wronskian.imag:.12f}")
+              f"k^4|residual|={scaled[-1]:.8f} Wronskian={wronskian.imag:.12f}")
     # The first omitted adiabatic terms have six derivatives; in this
     # fixed smooth background the residual must decay at least as k^-4.
     if not (abs(RESIDUAL(1.0, 64.0, 1.0)) <
