@@ -1,0 +1,18 @@
+name: Direct tensor scalar vertex Etapa 199
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/vertice-direto-tensor-escalar-etapa199.py"
+      - ".github/workflows/vertice-direto-tensor-escalar-etapa199.yml"
+  workflow_dispatch:
+jobs:
+  tensor-response:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python verificadores/vertice-direto-tensor-escalar-etapa199.py
