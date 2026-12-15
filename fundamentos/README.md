@@ -24,3 +24,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Subtração adiabática do tensor energia-momento: estrutura e limites](subtracao-adiabatica-tensor-energia-momento-flrw.md)
 - [Integrandos espectrais de densidade e pressão e teste de conservação](integrandos-espectrais-conservacao-flrw.md)
 - [Expansão adiabática explícita dos contratermos de densidade e pressão — ordens 0, 2 e 4](expansao-adiabatica-rho-p-ordens-0-2-4.md)
+- [Integral renormalizada do escalar massivo em FLRW — teste numérico](integral-renormalizada-escalar-massivo-flrw.md)
