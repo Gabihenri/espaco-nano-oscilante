@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 183 — Comparação de Born com a solução numérica exata](diario_de_pesquisa/2026-12-15-etapa-183.md)
+- [Fundamento — comparação Born e solução exata](fundamentos/comparacao-born-solucao-exata-etapa183.md)
 - [Etapa 182 — Origem dinâmica possível do perfil gaussiano](diario_de_pesquisa/2026-12-15-etapa-182.md)
 - [Fundamento — origem dinâmica do perfil gaussiano de Bogoliubov](fundamentos/origem-dinamica-perfil-gaussiano-bogoliubov.md)
 - [Etapa 181 — Auditoria dimensional do setor Hadamard](diario_de_pesquisa/2026-12-15-etapa-181.md)
