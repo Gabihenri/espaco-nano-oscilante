@@ -59,6 +59,7 @@ class Dual:
         x=self.coerce(x)
         return Dual(self.value*x.value,self.derivative*x.value+self.value*x.derivative)
     __rmul__=__mul__
+    def __truediv__(self,x): return self*self.coerce(x).inverse()
     def inverse(self):
         v=self.value.inverse()
         return Dual(v,-v*self.derivative*v)
