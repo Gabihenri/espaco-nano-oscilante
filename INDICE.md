@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 192 — Evolução numérica dos modos escalares e tensoriais](diario_de_pesquisa/2026-12-15-etapa-192.md)
+- [Fundamento — evolução de perturbações cosmológicas](fundamentos/evolucao-modos-perturbacoes-etapa192.md)
 - [Etapa 191 — Estabilidade linear da solução FLRW escalar](diario_de_pesquisa/2026-12-15-etapa-191.md)
 - [Fundamento — ação quadrática, modos escalares e tensoriais](fundamentos/estabilidade-linear-escalar-etapa191.md)
 - [Etapa 190 — Geometria FLRW monotônica e escalar canônico global](diario_de_pesquisa/2026-12-15-etapa-190.md)
