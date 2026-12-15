@@ -87,3 +87,5 @@ class Stage222Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+# CI trigger: verifier versioned after workflow registration.
