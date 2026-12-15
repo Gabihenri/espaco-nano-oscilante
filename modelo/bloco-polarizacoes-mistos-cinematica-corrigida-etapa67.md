@@ -14,7 +14,7 @@ O cálculo usa o gerador da etapa 54, com contato e trocas s,t,u. Todos os estad
 Definindo \(c=\cos\theta\), \(R=\sqrt{1677}\):
 \[
 \mathcal M(TL_z\to TL_z)=
--\frac{8P_z(c)}{2132325(43c+2+R)},
+\frac{8P_z(c)}{2132325(43c+2+R)},
 \]
 onde
 \[
@@ -27,7 +27,7 @@ P_z(c)={}&1416825c^4-1415445c^3+59220Rc^3-5844Rc^2\\
 Para a polarização transversal no plano:
 \[
 \mathcal M(TL_t\to TL_t)=
--\frac{8P_t(c)}{2132325(1677c^2-8c+82Rc+1673)},
+\frac{8P_t(c)}{2132325(1677c^2-8c+82Rc+1673)},
 \]
 com
 \[
