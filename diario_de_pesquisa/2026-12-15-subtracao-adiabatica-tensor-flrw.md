@@ -15,4 +15,4 @@ Foi criado um verificador simbólico-numérico no fundo de teste \(a(\eta)=\eta^
 
 Referências principais: Sasaki (2020), Apêndice C; estudo de regularização adiabática em Robertson–Walker (2020); Pla–Winstanley (2023).
 
-**Resultado:** estrutura de quarta ordem documentada; CI deverá confirmar a recorrência. O cálculo completo dos integrandos espectrais, sua subtração e a conservação do tensor renormalizado permanecem como tarefa seguinte.
+**Resultado:** a CI `49629064543` aprovou a recorrência WKB4 corrigida, a positividade de (W_k) na amostra e o Wronskiano. O resíduo observado decai como (k^{-4}) no fundo de teste. A primeira execução identificou fatores incorretos na implementação de (W^{(2)}) e no sinal de (W^{(4)}); ambos foram corrigidos antes da aprovação. O cálculo completo dos integrandos espectrais, sua subtração e a conservação do tensor renormalizado permanecem como tarefa seguinte.
