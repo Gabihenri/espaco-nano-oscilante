@@ -41,9 +41,7 @@ def deltaB1(momentum, polarization):
 
 def deltaB2(ka, ea, wa, kb, eb, wb):
     # Cross term bilinear in two distinct external waves.
-    spatial = -(ka*kb.T + kb*ka.T)*(ea.dot(eb))
-    temporal = wa*wb*(ea*eb.T + eb*ea.T)
-    return spatial + temporal
+    return (wa*wb - ka.dot(kb))*(ea*eb.T + eb*ea.T)
 
 def cubic_vertex(a, b, q_internal, e_internal, omega_internal):
     legs = [
