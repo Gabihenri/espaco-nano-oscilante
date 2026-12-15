@@ -76,3 +76,8 @@ Esse caso não é oscilatório, não seleciona uma escala nanométrica e não ge
 ## 6. Próximo teste
 
 Calcular explicitamente as componentes médias de energia, pressão e tensão anisotrópica para o triplo oscilatório, mantendo a dependência temporal de \(a(t)\), e então estimar a amplitude das perturbações métricas induzidas. A média deve ser definida antes de qualquer comparação com FLRW.
+
+
+## Correção posterior — fluxo das ondas viajantes
+
+A média temporal/espacial de fase de uma onda viajante não anula seu fluxo de momento. Para \(\chi=A\cos(kx-\omega t)\), \(\langle T_{0x}\rangle=-A^2\omega k/2\). Portanto, a afirmação de que a média de fases poderia por si só zerar esse fluxo era incompleta. O cancelamento exige população balanceada de sentidos de propagação ou um ansatz estacionário. Ver etapa 9 do diário.
