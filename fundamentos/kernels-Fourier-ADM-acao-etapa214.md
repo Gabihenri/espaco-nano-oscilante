@@ -77,3 +77,30 @@ São mantidos os dois triângulos de modos de 90° e 45°. Nenhum fator é ajust
 ## 6. Limites
 
 A reconstrução é planar, clássica e em fundo fixo. A soma usa os modos \(\pm\mathbf p,\pm\mathbf q\), sem modo zero. A consistência entre kernels e grade verifica a tradução computacional, mas não constitui prova de equivalência entre as derivações. A identidade final ainda requer reduzir a diferença entre os kernels variacionais e geométricos usando as restrições lineares e as equações de movimento escalares.
+
+
+## 7. Resultado da CI e correção encontrada
+
+A primeira execução dos kernels identificou uma inconsistência importante no verificador de referência da Etapa 212. Na construção em espaço real do bloco extrínseco, o termo \(-\operatorname{tr}(X)X_{ij}\) estava dentro do laço sobre o índice contraído \(m\), sendo subtraído três vezes. A expressão matemática pretendida contém essa subtração uma única vez. O erro foi corrigido no verificador-base da Etapa 212; a expressão derivada no fundamento da Etapa 205 não foi alterada.
+
+Após a correção, os kernels de Fourier reproduzem as extrações em grade:
+- erro relativo dos três blocos geométricos: entre \(10^{-15}\) e \(3\times10^{-15}\);
+- erro relativo dos quatro coeficientes variacionais \(A_{\rm direto},A_{\rm shift},A_{\rm grav},B\): abaixo de \(1.5\times10^{-15}\);
+- erro do bloco extrínseco comparado diretamente à FFT da construção em grade: abaixo de \(1.2\times10^{-15}\);
+- coeficientes de Fourier de \(X\) conferidos independentemente: erro absoluto abaixo de \(1.5\times10^{-19}\).
+
+Com a implementação corrigida, a discrepância total entre as formulações é:
+| Tríade | Desvio relativo máximo |
+|---|---:|
+| 90° | \(0.9840739\%\) |
+| 45° | \(0.5870830\%\) |
+
+A CI \`49667803953\` terminou com sucesso. Ela valida a consistência das reconstruções de Fourier com as respectivas implementações em espaço real e registra os desvios corrigidos. Não prova identidade entre as fontes ADM e variacional.
+
+## 8. Reavaliação
+
+**Erro localizado e corrigido:** multiplicação tripla do termo de traço no bloco extrínseco do verificador numérico da Etapa 212.
+
+**Derivado e verificado numericamente:** os kernels explícitos reproduzem os três blocos geométricos e os quatro coeficientes da ação dentro da precisão numérica reportada.
+
+**Ainda aberto:** a diferença residual subpercentual entre as fontes totais. O próximo passo deve comparar os kernels completos após usar explicitamente as restrições lineares e a equação de movimento escalar, sem ajustar normalizações. Os resultados de 2.44% e 1.83% das Etapas 212–213 são históricos e foram superados pela correção aqui registrada.
