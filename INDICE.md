@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 224 — Identidade off-shell completa de B na tríade de Fourier](diario_de_pesquisa/2026-12-15-etapa-224.md)
+- [Fundamento — identidade off-shell de B na tríade](fundamentos/identidade-off-shell-B-triade-etapa224.md)
 - [Etapa 223 — Auditoria off-shell/on-shell da derivada temporal de B](diario_de_pesquisa/2026-12-15-etapa-223.md)
 - [Fundamento — auditoria off-shell de B](fundamentos/auditoria-off-shell-B-etapa223.md)
 - [Etapa 222 — Decomposição analítica do resíduo ADM–ação e termo de fronteira](diario_de_pesquisa/2026-12-15-etapa-222.md)
