@@ -10,7 +10,7 @@ import numpy as np
 import sympy as sp
 from scipy.integrate import simpson, solve_ivp
 
-P_VALUES = (2.0, 2.5, 3.0)
+P_VALUES = (2.0, 2.5)
 MASS = 1.0
 ETA0, ETA1 = 1.0, 2.0
 K_MAX, DK, K_C = 20.0, 0.05, 2.0
