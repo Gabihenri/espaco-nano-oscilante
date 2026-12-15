@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 213 — Diagnóstico por blocos da discrepância ADM–ação](diario_de_pesquisa/2026-12-15-etapa-213.md)
+- [Fundamento — diagnóstico da discrepância não direta](fundamentos/diagnostico-discrepancia-ADM-acao-etapa213.md)
 - [Etapa 212 — Comparação modo a modo entre fonte ADM e ação cúbica](diario_de_pesquisa/2026-12-15-etapa-212.md)
 - [Fundamento — comparação da fonte geométrica e variacional](fundamentos/comparacao-fonte-ADM-acao-etapa212.md)
 - [Etapa 211 — Auditoria termo a termo e fechamento da fonte ADM TT](diario_de_pesquisa/2026-12-15-etapa-211.md)
