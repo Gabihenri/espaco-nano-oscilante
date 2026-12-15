@@ -41,6 +41,12 @@ A base angular restrita é:
 
 Para os estados finais, as direções transversais são transportadas para a base perpendicular aos momentos finais. Ainda falta o estado misto simetrizado \(TT_{yz}\).
 
+## 3. Status de auditoria das amplitudes
+
+**Ressalva introduzida na etapa 53:** os seis coeficientes numéricos registrados abaixo ainda não têm uma derivação computacional independente reproduzível no verificador da etapa 52. O script anterior recebe as frações racionais como dados e verifica somente a matriz resultante, a simetria e seus autovalores. Ele não reconstrói os vértices cúbicos, o contato quártico e as três trocas.
+
+Consequentemente, a tabela abaixo deve ser tratada como **provisória e não validada de ponta a ponta**, não como resultado estabelecido. A correção de (D_{ab}^{IJ}) é necessária, mas por si só não demonstra que todos os coeficientes foram recalculados corretamente.
+
 ## 3. Amplitudes árvore recalculadas
 
 | Entrada | Amplitude em unidades \(k^4/b\) |
