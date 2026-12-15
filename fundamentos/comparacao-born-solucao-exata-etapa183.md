@@ -44,20 +44,20 @@ A conservação canônica exige \(|\alpha_q|^2-|\beta_q|^2=1\).
 
 Integração com SciPy solve_ivp, método DOP853, tolerâncias relativas \(2\times10^{-11}\) e absolutas \(2\times10^{-13}\). A faixa principal é \(0.25\le q\le2\), evitando interpretar erros relativos em caudas UV onde \(\beta\) se torna extremamente pequeno.
 
-| amplitude \(b\) | maior erro relativo em \(|\beta|\), \(0.25\le q\le2\) |
+| amplitude \\(b\\) | maior erro relativo complexo de \\(\\beta_q\\), \\(0.25\\le q\\le2\\) |
 |---:|---:|
 | 0,01 | 0,83% |
 | 0,05 | 4,12% |
 | 0,10 | 8,21% |
 | 0,20 | 16,25% |
 
-Para \(b=0.01\), os erros relativos nos cinco valores \(q=(0.25,0.5,1,1.5,2)\) são aproximadamente 0,82%, 0,45%, 0,33%, 0,41% e 0,74%. Para \(b=0.05\), são aproximadamente 4,11%, 2,26%, 1,64%, 2,05% e 3,68%.
+A diferença de módulo isolada é muito menor: os máximos em \\(0.25\\le q\\le2\\) são 0,0032%, 0,080%, 0,320% e 1,26%, respectivamente. Portanto, a discrepância complexa é dominada pela fase induzida pelo espalhamento. Para \\(b=0.01\\), os erros relativos complexos nos cinco valores \\(q=(0.25,0.5,1,1.5,2)\\) são aproximadamente 0,82%, 0,45%, 0,33%, 0,41% e 0,74%. Para \\(b=0.05\\), são aproximadamente 4,11%, 2,26%, 1,64%, 2,05% e 3,68%.
 
 O resíduo \(\big||\alpha|^2-|\beta|^2-1\big|\) permaneceu abaixo de \(2\times10^{-8}\) nos testes automatizados. A ampliação do intervalo de integração de \(8s\) para \(12s\) alterou \(\beta\) em menos de \(2\times10^{-9}\) no caso de controle \((q,b)=(0.25,0.05)\).
 
 ## 5. Interpretação
 
-**Demonstrado numericamente para este pulso e esta faixa:** a aproximação de Born reproduz o coeficiente complexo de Bogoliubov (incluindo a fase) com erro inferior a 1% para \(b=0.01\), e inferior a 5% para \(b=0.05\), na faixa \(0.25\le q\le2\). A identidade canônica é preservada pela integração dentro da tolerância dos testes.
+**Demonstrado numericamente para este pulso e esta faixa:** a aproximação de Born reproduz o coeficiente complexo de Bogoliubov, incluindo sua fase com erro inferior a 1% para \(b=0.01\), e inferior a 5% para \(b=0.05\), na faixa \(0.25\le q\le2\). A identidade canônica é preservada pela integração dentro da tolerância dos testes.
 
 **Aproximação:** a discrepância absoluta entre a solução numérica e Born apresenta comportamento compatível com termo omitido de ordem \(b^2\) no regime fraco. A validade não é uniforme em \(q\): na cauda UV, o valor de \(\beta\) é muito pequeno e o erro relativo deixa de ser uma métrica estável.
 
