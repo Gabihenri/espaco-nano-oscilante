@@ -22,3 +22,5 @@ jobs:
 # Re-run after correcting report formatting in the verifier.
 
 # Re-run after repairing the verifier's Python line break.
+
+# Final validation after recording measured residuals and CI corrections.
