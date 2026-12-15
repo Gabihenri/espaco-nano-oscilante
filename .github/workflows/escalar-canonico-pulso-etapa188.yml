@@ -1,0 +1,19 @@
+name: Canonical scalar pulse compatibility Etapa 188
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/escalar-canonico-pulso-etapa188.py"
+      - ".github/workflows/escalar-canonico-pulso-etapa188.yml"
+  workflow_dispatch:
+
+jobs:
+  scalar-compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python verificadores/escalar-canonico-pulso-etapa188.py
