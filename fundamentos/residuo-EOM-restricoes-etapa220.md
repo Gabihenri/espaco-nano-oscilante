@@ -57,3 +57,22 @@ Os valores quantitativos, os máximos e os tempos correspondentes são registrad
 **Verificado numericamente:** fechamento das EOM por diferenças finitas independentes, fechamento das restrições lineares e persistência do resíduo ADM–ação.
 
 **Não demonstrado:** identidade analítica entre as duas fontes, redução por redefinição de variável, equivalência de fronteira ou interpretação física do resíduo.
+
+
+## 8. Resultados quantitativos e histórico de CI
+
+A execução final da auditoria, CI \`49671269264\`, concluiu os três testes com sucesso.
+
+Foram avaliados 20 pares modo-tempo (dois modos escalares em cinco instantes, para cada uma das duas configurações):
+- resíduo relativo máximo da EOM escalar por diferenças finitas: \(4.21\times10^{-7}\);
+- diferença relativa máxima entre \(\dot Q\) por diferenças finitas e a derivada fornecida pelo integrador: \(4.06\times10^{-8}\);
+- resíduo da restrição de lapse: zero nos pontos testados, à precisão de máquina;
+- resíduo relativo da restrição de shift: máximo \(2.54\times10^{-16}\).
+
+A comparação das fontes, usando a malha comum \(t\in[-3,3]\), \(\Delta t=0.01\) e \(\dot B\) analítico, reproduziu:
+- 90°: resíduo absoluto máximo \(1.6891530\times10^{-7}\), em \(t=0.26\), equivalente a \(0.9801743\%\) da escala máxima geométrica;
+- 45°: resíduo absoluto máximo \(5.0389380\times10^{-8}\), em \(t=0.10\), equivalente a \(0.5847567\%\).
+
+**Interpretação:** o resíduo das fontes é muitas ordens de grandeza maior que o erro numérico observado na EOM e nas restrições. Portanto, ele não é explicado por erro de integração ou por falha numérica no fechamento das restrições lineares. Isso ainda não exclui uma diferença analítica proporcional às EOM ou gerada por integração por partes/redefinição de variável; tal identidade precisa ser derivada, não inferida apenas por avaliação numérica.
+
+**Histórico de validação:** as primeiras execuções falharam por problemas no próprio verificador (ordem de argumentos, intervalo temporal incompatível com a normalização de referência e quebra de linha literal na edição do Python). Esses problemas foram corrigidos; a execução final acima é a validação aprovada. Os resultados de execuções falhas não foram usados como evidência científica.
