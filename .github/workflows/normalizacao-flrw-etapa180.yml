@@ -1,0 +1,26 @@
+name: Normalizacao FLRW e escala comovel
+
+on:
+  push:
+    paths:
+      - "verificadores/normalizacao_flrw_etapa180.py"
+      - ".github/workflows/normalizacao-flrw-etapa180.yml"
+  pull_request:
+    paths:
+      - "verificadores/normalizacao_flrw_etapa180.py"
+      - ".github/workflows/normalizacao-flrw-etapa180.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cinematic-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testar invariantes cinemáticos
+        run: python verificadores/normalizacao_flrw_etapa180.py
