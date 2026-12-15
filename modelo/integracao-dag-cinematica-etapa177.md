@@ -21,3 +21,18 @@ O workflow compara, coeficiente a coeficiente e por simplificação simbólica e
 ## Limites
 
 A validação, se aprovada, cobre somente a cinemática escalar indicada. Não valida polarizações, derivadas angulares, vértices (V_L,V_R), coeficientes físicos (c_4,c_6,c_8), nem desempenho. O DAG não deve ainda substituir o motor canônico no cálculo do vértice.
+
+
+## Resultado observado
+
+A execução corrigida do GitHub Actions (run `49608117484`, job `152769622765`) terminou com sucesso. Os logs registram igualdade exata dos sete coeficientes de cada uma das seis séries: `x`, `ybar`, `S0`, `R0`, `den` e `sdotbar`. Também passaram as verificações de `D(0)=2√3/3≠0` e do termo constante de `Sdot/z`.
+
+A primeira execução falhou antes das comparações porque o teste escreveu subtrações entre escalar Python e `LazyJet`, operação ainda não implementada na interface. O adaptador do teste foi corrigido promovendo explicitamente os escalares a jatos constantes. A execução posterior, no commit `ff555a028ea239044b42611349656d3cbb3815f1`, passou. Isso é correção do adaptador, não alteração da matemática nem do motor canônico.
+
+## Classificação
+
+**Verificado simbolicamente por comparação exata:** equivalência dos coeficientes cinemáticos listados, até ordem (u^6), nos seis objetos comparados.
+
+**Ainda não verificado:** polarizações, derivadas angulares completas, vértices (V_L,V_R), coeficientes físicos (c_4,c_6,c_8), equivalência do fluxo completo e desempenho.
+
+A implementação física canônica permanece preservada; o DAG continua experimental e isolado.
