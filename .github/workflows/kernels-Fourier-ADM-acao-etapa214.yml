@@ -26,3 +26,5 @@ jobs:
 # Re-run with direct FFT control of the extrinsic block.
 
 # Re-run with Fourier coefficient audit for X.
+
+# Re-run after fixing the trace(X) subtraction loop in the reference verifier.
