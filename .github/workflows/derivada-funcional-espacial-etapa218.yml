@@ -18,3 +18,5 @@ jobs:
       - run: python verificadores/derivada-funcional-espacial-etapa218.py
 
 # Trigger CI after indexing Etapa 218.
+
+# Final verification after recording Etapa 218 results.
