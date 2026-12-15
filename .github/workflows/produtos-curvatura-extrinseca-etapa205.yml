@@ -1,0 +1,19 @@
+name: ADM extrinsic curvature products Etapa 205
+
+on:
+  push:
+    paths:
+      - "verificadores/produtos-curvatura-extrinseca-etapa205.py"
+      - ".github/workflows/produtos-curvatura-extrinseca-etapa205.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python verificadores/produtos-curvatura-extrinseca-etapa205.py
