@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 189 — Reconstrução local do potencial escalar](diario_de_pesquisa/2026-12-15-etapa-189.md)
+- [Fundamento — potencial local e singularidade na fronteira](fundamentos/reconstrucao-potencial-local-escalar-etapa189.md)
 - [Etapa 188 — Incompatibilidade com campo escalar canônico](diario_de_pesquisa/2026-12-15-etapa-188.md)
 - [Fundamento — teorema de incompatibilidade do escalar canônico](fundamentos/incompatibilidade-escalar-canonico-pulso-etapa188.md)
 - [Etapa 187 — Reconstrução da fonte material do pulso FLRW](diario_de_pesquisa/2026-12-15-etapa-187.md)
