@@ -1,0 +1,22 @@
+name: Dados quanticos comuns em geometrias FLRW
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/dados_cauchy_comuns_geometrias_flrw.py"
+      - ".github/workflows/dados-cauchy-comuns-geometrias-flrw.yml"
+  workflow_dispatch:
+jobs:
+  common-cauchy-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy scipy sympy
+      - name: Compare common initial quantum data
+        working-directory: verificadores
+        run: python dados_cauchy_comuns_geometrias_flrw.py
