@@ -16,3 +16,5 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy
       - run: python verificadores/vertice-direto-tensor-escalar-etapa199.py
+
+# CI trigger apos inclusao do verificador da Etapa 199.
