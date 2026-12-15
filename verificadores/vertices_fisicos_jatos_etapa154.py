@@ -45,7 +45,11 @@ def vec_div(v,c): return tuple(x/c for x in v)
 def vec_dot(v,w): return alg.dot(v,w)
 def vec_norm(v): return alg.norm(v)
 def vec_normalize(v): return alg.normalize(v)
-def zero_coeffs(j): return all(sp.simplify(c)==0 for c in j.c)
+def zero_coeffs(j):
+    # Denest nested algebraic radicals before testing exact zero.
+    # `simplify` alone leaves nonzero-looking expressions such as
+    # sqrt(73-40*sqrt(3)) even when they equal 4*sqrt(3)-5.
+    return all(sp.simplify(sp.sqrtdenest(c)) == 0 for c in j.c)
 
 # Signed analytic branch: y=z*ybar(u).
 x=pj(kin.x)
