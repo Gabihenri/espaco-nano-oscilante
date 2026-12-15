@@ -23,3 +23,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Evolução temporal das diferenças entre estados quânticos](2026-12-15-evolucao-temporal-diferencas-estados.md)
 - [15/12/2026 — Dependência geométrica das diferenças entre estados quânticos](2026-12-15-dependencia-geometrica-estados.md)
 - [15/12/2026 — Resposta geométrica com dados quânticos iniciais comuns em FLRW](2026-12-15-dados-cauchy-comuns-geometrias.md)
+- [15/12/2026 — Convergência numérica da resposta geométrica FLRW](2026-12-15-convergencia-resposta-geometrica.md)
