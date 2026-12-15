@@ -76,3 +76,10 @@ A comparação mostra que os dados WKB4 e WKB6 diferem da referência nos modos 
 ## Reprodutibilidade
 
 Verificador: verificadores/referencia_hadamard_evolucao_flrw.py. Workflow: .github/workflows/referencia-hadamard-evolucao-flrw.yml. CI: [49642106201 — success](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49642106201).
+
+
+## Referências matemáticas
+
+- K.-T. Pirk, “Hadamard states and adiabatic vacua”, *Physical Review D* 48, 3779–3783 (1993), DOI [10.1103/PhysRevD.48.3779](https://doi.org/10.1103/PhysRevD.48.3779). Para Robertson–Walker espacialmente plano, a classe de vácuos adiabáticos de campo escalar é Hadamard se e somente se de ordem infinita.
+- W. Junker e E. Schrohe, “Adiabatic vacuum states on general spacetime manifolds: Definition, construction, and physical properties”, *Annales Henri Poincaré* 3, 1113–1181 (2002), DOI [10.1007/s000230200001](https://doi.org/10.1007/s000230200001). Formulação por wavefront sets de Sobolev e construção de estados adiabáticos.
+- M. J. Radzikowski, “Micro-local approach to the Hadamard condition in quantum field theory on curved space-time”, *Communications in Mathematical Physics* 179, 529–553 (1996), DOI [10.1007/BF02100096](https://doi.org/10.1007/BF02100096). Caracterização microlocal da condição Hadamard e propagação de singularidades.
