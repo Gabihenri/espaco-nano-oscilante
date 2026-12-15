@@ -55,6 +55,14 @@ def assert_dual_zero(value, label):
                     raise AssertionError((label, part_name, parity_name, n, reduced))
 
 
+def assert_pjet_zero(value, label):
+    for parity_name, jet in (("par", value.even), ("ímpar", value.odd)):
+        for n, coeff in enumerate(jet.c):
+            reduced = sp.simplify(sp.sqrtdenest(coeff))
+            if reduced != 0:
+                raise AssertionError((label, parity_name, n, reduced))
+
+
 def compare_numeric(coefficients):
     """Compara c4,c6,c8 do jato com derivação independente mpmath da Etapa 156."""
     source = HERE / "comparacao_numerica_assinada_etapa156.py"
@@ -83,7 +91,7 @@ if __name__ == "__main__":
 
     F_scalar = left_scalar.derivative * right_scalar.value
     F_matrix = left_matrix.derivative * right_matrix.value
-    assert_dual_zero(F_scalar - F_matrix, "F escalar - matricial")
+    assert_pjet_zero(F_scalar - F_matrix, "F escalar - matricial")
 
     if not algebra.pzero(F_scalar.odd):
         raise AssertionError("F deveria ser par em z.")
