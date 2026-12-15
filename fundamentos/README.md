@@ -34,3 +34,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Convergência numérica da resposta geométrica FLRW](convergencia-resposta-geometrica-flrw.md)
 - [Sensibilidade à ordem adiabática da preparação em FLRW](sensibilidade-ordem-wkb-geometrias-flrw.md)
 - [Admissibilidade UV: comparação WKB2 e WKB4](admissibilidade-uv-comparacao-wkb2-wkb4.md)
+- [Recorrência WKB de sexta ordem e admissibilidade UV](recorrencia-wkb6-admissibilidade-uv-flrw.md)
