@@ -1,0 +1,21 @@
+name: Recorrencia WKB4 e estrutura de subtracao adiabática
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/recorrencia_wkb4_subtracao_flrw.py"
+      - ".github/workflows/recorrencia-wkb4-subtracao-flrw.yml"
+  workflow_dispatch:
+jobs:
+  wkb4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip sympy numpy
+      - name: Verify WKB recursion
+        run: python verificadores/recorrencia_wkb4_subtracao_flrw.py
