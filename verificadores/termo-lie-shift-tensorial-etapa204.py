@@ -67,6 +67,8 @@ class LieShiftTests(unittest.TestCase):
         modes=np.fft.fftfreq(n,d=1/n)
         KX,KY=np.meshgrid(modes,modes,indexing="ij")
         def deriv(field,axis):
+            if axis==2:
+                return np.zeros_like(field)
             F=np.fft.fft2(field)
             wave=KX if axis==0 else KY
             return np.fft.ifft2(1j*wave*F)
