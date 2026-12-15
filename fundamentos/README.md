@@ -12,3 +12,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Perturbação conforme espaço-temporal e restrição hamiltoniana](perturbacao-conforme-espaco-temporal-restricao-hamiltoniana.md)
 - [Restrições de momento e condições de energia no ansatz dinâmico](restricoes-momento-condicoes-energia-ansatz-dinamico.md)
 - [Ação de campo escalar canônico e referência FLRW](acao-campo-escalar-canonico-flrw.md)
+- [Potencial quadrático: dinâmica e média das oscilações em FLRW](potencial-quadratico-oscilacoes-flrw.md)
