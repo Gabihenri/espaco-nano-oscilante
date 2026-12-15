@@ -11,10 +11,10 @@ Omega2=sp.Function("Omega2_s")(t)
 G=sp.Function("G_rs")(t)
 qd=sp.diff(q,t); qdd=sp.diff(q,t,2)
 C=G*alpha
-E=-qdd-3*H*qd-Omega2*q
+E=qdd+3*H*qd+Omega2*q
 Lraw=sp.expand(C*E)
-J=-C*qd
-Lbulk=sp.expand(sp.diff(C,t)*qd-3*H*C*qd-C*Omega2*q)
+J=C*qd
+Lbulk=sp.expand(-sp.diff(C,t)*qd+3*H*C*qd+C*Omega2*q)
 
 def EL(L,x):
     xd=sp.diff(x,t); xdd=sp.diff(x,t,2)
@@ -25,7 +25,7 @@ class Stage228Tests(unittest.TestCase):
         self.assertEqual(sp.simplify(Lraw-(Lbulk+sp.diff(J,t))),0)
     def test_q_euler_derivative_matches_reduced_form(self):
         self.assertEqual(sp.simplify(EL(Lraw,q)-EL(Lbulk,q)),0)
-        expected=-C*Omega2-sp.diff(sp.diff(C,t)-3*H*C,t)
+        expected=C*Omega2+sp.diff(sp.diff(C,t)-3*H*C,t)
         self.assertEqual(sp.simplify(EL(Lraw,q)-expected),0)
     def test_lapse_slot_variation_returns_mode_eom(self):
         self.assertEqual(sp.simplify(sp.diff(Lraw,alpha)-G*E),0)
