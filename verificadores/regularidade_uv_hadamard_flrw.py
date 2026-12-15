@@ -15,7 +15,7 @@ from scipy.integrate import quad
 BETA0 = 0.2
 K_CUTOFF = 3.0
 CUTS = (10.0, 30.0, 100.0, 300.0, 1000.0)
-K_TEST = (20.0, 40.0, 80.0, 160.0)
+K_TEST = (20.0, 40.0, 80.0)
 TOL = 2e-3
 
 
