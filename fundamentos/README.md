@@ -14,3 +14,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Ação de campo escalar canônico e referência FLRW](acao-campo-escalar-canonico-flrw.md)
 - [Potencial quadrático: dinâmica e média das oscilações em FLRW](potencial-quadratico-oscilacoes-flrw.md)
 - [Perturbações lineares e estabilidade do campo escalar em FLRW](perturbacoes-lineares-estabilidade-escalar-flrw.md)
+- [Integração numérica do fundo e dos modos escalares em FLRW](integracao-numerica-modos-escalar-flrw.md)
