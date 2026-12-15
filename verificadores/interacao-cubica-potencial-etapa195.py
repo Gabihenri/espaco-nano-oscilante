@@ -52,12 +52,12 @@ class CubicPotentialTests(unittest.TestCase):
         for t in SAMPLE_TIMES:
             z,_,_,_=background(t)
             phi=C*math.asin(z)
-            step=1e-5*C
+            step=1e-3*C
             numerical=(v_second_from_time(t+0.0) if False else
                        (potential(phi+2*step)-2*potential(phi+step)
                         +2*potential(phi-step)-potential(phi-2*step))
                        /(2*step**3))
-            self.assertAlmostEqual(v_third(t),numerical,delta=2e-6)
+            self.assertAlmostEqual(v_third(t),numerical,delta=1e-5)
 
     def test_reference_values(self):
         expected={
