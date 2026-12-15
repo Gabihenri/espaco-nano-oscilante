@@ -121,10 +121,13 @@ def main():
                 value, reference = cutoff_results[cutoff][key][index], ref[key][index]
                 rel = abs(value - reference) / max(abs(reference), 1e-12)
                 max_cutoff_rel = max(max_cutoff_rel, rel)
+        max_rel_at_cutoff = max(
+            abs(cutoff_results[cutoff][key][i] - ref[key][i])
+            / max(abs(ref[key][i]), 1e-12)
+            for key in STATES for i in (0, 1)
+        )
         print(f"MAX RELATIVE CUTOFF DIFFERENCE K={cutoff}: "
-              f"{max(abs(cutoff_results[cutoff][key][i]-ref[key][i])/"
-                    max(abs(ref[key][i]),1e-12)
-                    for key in STATES for i in (0,1)):.3e}")
+              f"{max_rel_at_cutoff:.3e}")
 
     # Gaussian excitations are already negligible at K=12.
     beta12 = 0.3 * np.exp(-(12.0 / K_C) ** 2)
