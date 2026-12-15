@@ -18,3 +18,5 @@ jobs:
       - run: python verificadores/comparacao-ADM-acao-etapa212.py
 
 # Trigger validation after indexing Etapa 212.
+
+# Re-run after decomposing the comparison and documenting the first result.
