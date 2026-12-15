@@ -16,3 +16,5 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy
       - run: python verificadores/auditoria-fonte-adm-TT-etapa211.py
+
+# Re-trigger validation after indexing Etapa 211.
