@@ -41,7 +41,7 @@ def evaluate(t):
             s = mp.matrix([S*mp.cos(ang), S*mp.sin(ang), 0])
             r = mp.matrix([-P+q[0]-s[0], q[1]-s[1], 0])
             return b*mp.sqrt(dot(r,r))+a*S-a*(P+Q)
-        S = mp.findroot(energy, (mp.mpf("0.2"), mp.mpf("0.8")))
+        S = mp.findroot(energy, (mp.mpf("0.4"), mp.mpf("0.6")))
         s = mp.matrix([S*mp.cos(ang), S*mp.sin(ang), 0])
         p = mp.matrix([-P,0,0])
         r = mp.matrix([p[i]+q[i]-s[i] for i in range(3)])
