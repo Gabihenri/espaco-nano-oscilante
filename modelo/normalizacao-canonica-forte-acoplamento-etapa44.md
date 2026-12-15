@@ -104,7 +104,7 @@ Para obter uma estimativa explícita sem depender de cancelamentos entre canais,
 \[
 |g_3|\lesssim
 \frac{4q_{\rm phys}}
-{\Lambda_{\rm EFT}^4(9/10)^{3/2}},
+{\Lambda_{\rm EFT}^8(9/10)^{3/2}},
 \qquad
 |g_4|\lesssim
 \frac{2}
