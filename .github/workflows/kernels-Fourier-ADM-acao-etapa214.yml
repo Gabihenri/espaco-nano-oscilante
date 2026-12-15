@@ -18,3 +18,5 @@ jobs:
       - run: python verificadores/kernels-Fourier-ADM-acao-etapa214.py
 
 # Re-run after indexing Etapa 214.
+
+# Re-run after correcting Fourier convolution indexing.
