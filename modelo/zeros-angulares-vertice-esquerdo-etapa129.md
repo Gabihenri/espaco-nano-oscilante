@@ -2,7 +2,7 @@
 
 ## 1. Estado inicial
 
-Branch \`main\`; HEAD inicial verificado: \`41be5b956012fcd29a26fb3ade1b51695231d75a\`. Foram relidos o relatório e o verificador da Etapa 128 e a identidade de \(V_R\) da Etapa 127.
+Branch `main`; HEAD inicial verificado: `41be5b956012fcd29a26fb3ade1b51695231d75a`. Foram relidos o relatório e o verificador da Etapa 128 e a identidade de \(V_R\) da Etapa 127.
 
 Esta etapa classifica os zeros angulares do vértice esquerdo na curva longitudinal \(D_L=0\), sem extrapolar para outros canais ou polarizações.
 
