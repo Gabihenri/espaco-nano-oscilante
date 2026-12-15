@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 208 — Síntese provisória da fonte ADM](diario_de_pesquisa/2026-12-15-etapa-208.md)
+- [Fundamento — síntese dos blocos TT da fonte ADM](fundamentos/sintese-fonte-adm-etapa208.md)
 - [Etapa 207 — Curvatura espacial e projeção TT](diario_de_pesquisa/2026-12-15-etapa-207.md)
 - [Fundamento — bloco de Ricci espacial](fundamentos/curvatura-espacial-tensorial-etapa207.md)
 - [Etapa 206 — Hessiano covariante do lapse](diario_de_pesquisa/2026-12-15-etapa-206.md)
