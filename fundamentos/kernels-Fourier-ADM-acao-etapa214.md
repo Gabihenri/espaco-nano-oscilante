@@ -1,0 +1,79 @@
+# Kernels de Fourier explícitos: ADM versus ação — Etapa 214
+
+## 1. Estado de partida
+
+HEAD verificado: \`ca78655fe0a3a590c8c0dfd6619db334076918a5\`. A Etapa 213 mostrou que o desvio total ADM–ação persiste após refinamento temporal. A CI da Etapa 213 (\`49666456879\`) foi concluída com sucesso.
+
+## 2. Objetivo
+
+Reescrever, sem diferenças espaciais em grade, os blocos das duas formulações como convoluções discretas de modos complexos. Para cada campo cossenoidal, os coeficientes em \(+\mathbf p\) e \(-\mathbf p\) são metade da amplitude real. A saída é \(\mathbf k=\mathbf p+\mathbf q\), e a contração é feita com a mesma polarização TT unitária.
+
+## 3. Kernels geométricos
+
+Para cada modo escalar \(\mathbf r\), com coeficientes de Fourier \(\chi_{\mathbf r},\alpha_{\mathbf r},Q_{\mathbf r}\):
+\[
+\beta^i_{\mathbf r}=\frac{i r_i}{a^2}\chi_{\mathbf r},\quad
+E^{(1)}_{ij,\mathbf r}=r_ir_j\chi_{\mathbf r}-a^2H\alpha_{\mathbf r}\delta_{ij},
+\]
+\[
+X_{ij,\mathbf r}=\frac{r_ir_j}{a^2}\chi_{\mathbf r}-H\alpha_{\mathbf r}\delta_{ij}.
+\]
+O kernel de Lie para o par ordenado \((\mathbf r,\mathbf s)\):
+\[
+L_{ij}(\mathbf r,\mathbf s)=
+-\frac{\mathbf r\cdot\mathbf s}{a^2}\chi_{\mathbf r}E_{ij,\mathbf s}
+-\frac{s_j s_m}{a^2}\chi_{\mathbf s}E_{im,\mathbf r}
+-\frac{s_i s_m}{a^2}\chi_{\mathbf s}E_{mj,\mathbf r}.
+\]
+O kernel extrínseco:
+\[
+B_{ij}(\mathbf r,\mathbf s)=a^2\left[
+2X_{im,\mathbf r}X_{mj,\mathbf s}
+-\operatorname{tr}(X_{\mathbf r})X_{ij,\mathbf s}
++H\alpha_{\mathbf r}X_{ij,\mathbf s}\right].
+\]
+O kernel de matéria:
+\[
+M_{ij}(\mathbf r,\mathbf s)=-\kappa r_i s_j Q_{\mathbf r}Q_{\mathbf s}.
+\]
+Somam-se todos os pares ordenados \(\mathbf r+\mathbf s=\mathbf k\) e contrai-se com \(e_{ij}\). Como \(e\) é TT, a contração equivale à aplicação do projetor TT seguida da contração.
+
+## 4. Kernels variacionais
+
+A ação é reconstruída diretamente em Fourier, com os modos do tensor \(+\mathbf k\) e \(-\mathbf k\), cada um com coeficiente \(e_{ij}/2\). Para \(G_{ij,\mathbf g}\) denotar esse coeficiente tensorial, o kernel misto geométrico da ação usa:
+\[
+R_{ij}(\mathbf g,\mathbf v)=\frac{\chi_{\mathbf v}}{a^2}\left[
+-G_{i\ell,\mathbf g}v_\ell v_j
+-\frac12(g_iG_{mj,\mathbf g}+g_jG_{mi,\mathbf g}-g_mG_{ij,\mathbf g})v_m
+\right],
+\]
+\[
+S_{ij,\mathbf r}=\frac{r_ir_j}{a^2}\chi_{\mathbf r}.
+\]
+A contribuição estática gravitacional usa
+\[
+\frac{a^3}{2\kappa}
+\left[4H\alpha_{\mathbf r}\operatorname{tr}R
++2\operatorname{tr}(S R)-2\operatorname{tr}S\operatorname{tr}R\right],
+\]
+somada sobre \(\mathbf g+\mathbf v+\mathbf r=0\). A contribuição de velocidade é
+\[
+B_{\rm ação}=\frac{a^3}{2\kappa}
+\sum_{\mathbf g+\mathbf r+\mathbf s=0}
+[-2\alpha_{\mathbf r}\operatorname{tr}(T_{\mathbf g}S_{\mathbf s})],
+\quad T_{\mathbf g}=G_{\mathbf g}/2.
+\]
+Os termos direto e matéria–shift são convoluções análogas da ação da Etapa 200. A fonte variacional é \(8\kappa a^{-3}(A-\dot B)\), com derivada temporal calculada depois da reconstrução de \(B(t)\).
+
+## 5. Teste de independência de representação
+
+O verificador compara:
+1. os kernels geométricos com a extração espacial em grade da Etapa 212;
+2. os kernels variacionais com os coeficientes da densidade de ação calculados em espaço real;
+3. a discrepância total obtida pelas duas representações.
+
+São mantidos os dois triângulos de modos de 90° e 45°. Nenhum fator é ajustado. A CI deve exigir que as duas implementações de cada lado coincidam; a diferença entre os lados permanece um resultado aberto, não um critério de aprovação por proximidade.
+
+## 6. Limites
+
+A reconstrução é planar, clássica e em fundo fixo. A soma usa os modos \(\pm\mathbf p,\pm\mathbf q\), sem modo zero. A consistência entre kernels e grade verifica a tradução computacional, mas não constitui prova de equivalência entre as derivações. A identidade final ainda requer reduzir a diferença entre os kernels variacionais e geométricos usando as restrições lineares e as equações de movimento escalares.
