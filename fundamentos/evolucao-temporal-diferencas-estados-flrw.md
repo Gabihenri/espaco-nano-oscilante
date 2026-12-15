@@ -61,3 +61,39 @@ A razão \(w_\Delta=\Delta p/\Delta\rho\), quando \(\Delta\rho\neq0\), pode vari
 - Fundo \(a(\eta)=\eta^2\) prescrito, não solução da equação semiclassica com esses estados.
 - Não há ainda ação covariante do setor nano-oscilante nem conexão com uma escala nanométrica física.
 
+
+## 6. Resultados e auditoria
+
+A execução final da CI **49635378878** foi aprovada: [GitHub Actions](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49635378878).
+
+A derivada temporal da densidade foi calculada analiticamente a partir da equação modal:
+\[
+q_k=v_k'-\mathcal H v_k,\qquad
+q_k'=v_k''-\mathcal H'v_k-\mathcal H v_k',
+\]
+\[
+v_k''=-\left(k^2+\eta^4-\frac{2}{\eta^2}\right)v_k.
+\]
+Com essa derivada, o maior resíduo relativo da conservação integrada, entre os seis estados e todo o intervalo, foi:
+\[
+\max\frac{|\Delta\rho'+3\mathcal H(\Delta\rho+\Delta p)|}
+{\max(|\Delta\rho'|,|3\mathcal H(\Delta\rho+\Delta p)|,10^{-14})}
+=8.665\times10^{-12}.
+\]
+O erro máximo do Wronskiano foi \(1.257\times10^{-13}\).
+
+Como diagnóstico, a derivada por diferenças finitas centrais apresentou resíduo relativo máximo de \(2.227\times10^{-1}\) na malha de 81 pontos e \(5.566\times10^{-2}\) na de 161 pontos. A redução é compatível com o erro de diferenciação, mas esse diagnóstico não foi usado como prova de conservação: a validação final usa a derivada analítica dos modos.
+
+A integração modal também foi repetida com tolerâncias \(2\times10^{-11}\) e \(2\times10^{-12}\). As diferenças nas grandezas integradas ficaram abaixo da precisão exibida pelo relatório (impressas como zero). As malhas temporais encaixadas avaliam a mesma solução densa nos pontos comuns; isso é consistência de amostragem, não uma integração independente.
+
+Valores ilustrativos para \(b=0.1,\theta=0\):
+| \(\eta\) | \(\Delta\rho\) | \(\Delta p\) |
+|---:|---:|---:|
+| 1.0 | \(+2.853006\times10^{-2}\) | \(-7.973950\times10^{-3}\) |
+| 1.2 | \(+8.648711\times10^{-3}\) | \(+4.146155\times10^{-3}\) |
+| 1.5 | \(+1.501306\times10^{-4}\) | \(+1.540553\times10^{-3}\) |
+| 2.0 | \(-3.542048\times10^{-5}\) | \(-1.414752\times10^{-4}\) |
+
+As diferenças podem diminuir e mudar de sinal ao longo da evolução. A razão \(w_\Delta=\Delta p/\Delta\rho\) torna-se numericamente mal condicionada quando \(\Delta\rho\) se aproxima de zero; não deve ser interpretada como equação de estado física nesses pontos. Nos seis casos examinados, não há comportamento persistente universal \(w_\Delta=-1\).
+
+A primeira execução da CI falhou porque o critério de conservação usava uma derivada por diferenças finitas cuja precisão era insuficiente. A correção foi metodológica: derivar \(\rho'\) diretamente das equações dos modos e manter a diferença finita apenas como diagnóstico. A CI final acima passou sem relaxar a identidade física.
