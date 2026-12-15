@@ -29,7 +29,7 @@ class Stage228Tests(unittest.TestCase):
         self.assertEqual(sp.simplify(EL(Lraw,q)-expected),0)
     def test_lapse_slot_variation_returns_mode_eom(self):
         self.assertEqual(sp.simplify(sp.diff(Lraw,alpha)-G*E),0)
-        self.assertEqual(sp.simplify(sp.diff(Lbulk,alpha)-G*E),0)
+        self.assertEqual(sp.simplify(EL(Lbulk,alpha)-G*E),0)
     def test_on_shell_density_does_not_imply_zero_q_variation(self):
         q_on={qdd:-3*H*qd-Omega2*q}
         self.assertNotEqual(sp.simplify(EL(Lraw,q).subs(q_on)),0)
