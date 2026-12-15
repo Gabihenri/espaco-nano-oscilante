@@ -158,6 +158,8 @@ class Stage214Tests(unittest.TestCase):
             self.assertLess(r["geom_kernel_error_by_block"][2],2e-8)
             self.assertLess(max(r["action_kernel_error_by_block"]),2e-8)
             self.assertLess(abs(r["kernel_total_mismatch"]-r["realspace_total_mismatch"]),2e-8)
+            limit=0.011 if label=="90deg" else 0.0065
+            self.assertLess(r["kernel_total_mismatch"],limit)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
