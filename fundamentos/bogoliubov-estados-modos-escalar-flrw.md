@@ -70,8 +70,8 @@ Para as fases amostradas, os fatores são independentes de \(k\) e do fundo:
 
 | \(r=|\beta|\) | \(\theta=0\) | \(\theta=\pi/2\) | \(\theta=\pi\) |
 |---:|---:|---:|---:|
-| 0,1 | 1,2210 | 1,0100 | 0,8190 |
-| 0,5 | 2,6180 | 1,2500 | 0,3820 |
+| 0,1 | 1,2210 | 1,0200 | 0,8190 |
+| 0,5 | 2,6180 | 1,5000 | 0,3820 |
 
 Os valores da tabela são arredondados a quatro casas. A fase \(\theta=\pi/2\) produz \(1+r^2\), não exatamente 1. O contraste entre fases mostra que preservar o Wronskiano não preserva o espectro de dois pontos.
 
