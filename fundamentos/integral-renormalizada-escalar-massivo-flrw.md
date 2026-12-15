@@ -115,6 +115,20 @@ Com \(\Delta\eta=5\times10^{-4}\), o resíduo relativo foi \(3.08\times10^{-6}\)
 
 A CI final reproduz esses testes e seus limites.
 
+
+
+## 4A. Auditoria da CI
+
+A execução GitHub Actions **49632757826** foi concluída com sucesso. Reproduziu:
+- diferença relativa entre cortes \(K=40\) e 60: \(1.310\times10^{-6}\) para \(\rho\), \(4.403\times10^{-7}\) para \(p\);
+- diferença relativa entre malhas \(\Delta k=0.05\) e 0.025: \(1.406\times10^{-5}\) para \(\rho\), \(2.546\times10^{-5}\) para \(p\);
+- resíduo relativo de continuidade \(3.080\times10^{-6}\) para \(\Delta\eta=5\times10^{-4}\);
+- preservação do Wronskiano dentro da tolerância \(10^{-8}\), positividade da frequência inicial e finitude do integrando no ponto \(k=0\).
+
+O resíduo de continuidade por diferença central caiu de \(2.210\times10^{-5}\) para \(3.080\times10^{-6}\) ao reduzir o passo temporal pela metade. O teste não substitui uma identidade simbólica do tensor integrado, mas é compatível com a conservação dentro do erro numérico observado.
+
+Workflow: [execução 49632757826](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49632757826).
+
 ## 5. Interpretação
 
 Neste exemplo, a subtração UV de ordens 0, 2 e 4, a quadratura e a conservação integrada são numericamente compatíveis. Os valores negativos encontrados são propriedades deste fundo, estado inicial, prescrição de subtração e instante. Não são uma previsão universal nem uma constante cosmológica.
