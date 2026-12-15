@@ -12,3 +12,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Sensibilidade dos modos às condições iniciais clássicas](2026-12-15-sensibilidade-condicoes-iniciais-modos-flrw.md)
 - [15/12/2026 — Quantização canônica dos modos escalares e diagnóstico adiabático](2026-12-15-quantizacao-canonica-modos-escalar-flrw.md)
 - [15/12/2026 — Transformações de Bogoliubov e dependência do estado quântico](2026-12-15-bogoliubov-estados-modos-escalar-flrw.md)
+- [15/12/2026 — Regularidade ultravioleta e condição de Hadamard](2026-12-15-regularidade-uv-hadamard-flrw.md)
