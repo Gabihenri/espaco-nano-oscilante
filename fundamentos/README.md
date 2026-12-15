@@ -36,3 +36,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Admissibilidade UV: comparação WKB2 e WKB4](admissibilidade-uv-comparacao-wkb2-wkb4.md)
 - [Recorrência WKB de sexta ordem e admissibilidade UV](recorrencia-wkb6-admissibilidade-uv-flrw.md)
 - [Critério de Hadamard e limite das preparações WKB finitas](criterio-hadamard-limite-wkb-finito.md)
+- [Referência Hadamard por evolução FLRW suave](referencia-hadamard-evolucao-flrw-suave.md)
