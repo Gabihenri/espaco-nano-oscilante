@@ -32,3 +32,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Estados excitados Hadamard em FLRW](2026-12-15-estados-excitados-hadamard-flrw.md)
 - [15/12/2026 — Evolução temporal de estados excitados Hadamard em FLRW](2026-12-15-evolucao-temporal-estados-hadamard.md)
 - [15/12/2026 — Expansão em amplitude de estados Hadamard](2026-12-15-expansao-amplitude-estados-hadamard.md)
+- [15/12/2026 — Média uniforme de fase dos estados Hadamard](2026-12-15-media-fase-estados-hadamard.md)
