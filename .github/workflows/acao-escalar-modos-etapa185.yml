@@ -1,0 +1,19 @@
+name: Scalar action FLRW mode checks Etapa 185
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/acao-escalar-potencial-modos-etapa185.py"
+      - ".github/workflows/acao-escalar-modos-etapa185.yml"
+  workflow_dispatch:
+
+jobs:
+  algebraic-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python verificadores/acao-escalar-potencial-modos-etapa185.py
