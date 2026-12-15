@@ -66,3 +66,24 @@ O verificador:
 ## 5. Escopo e cautelas
 
 O cálculo continua no fundo FLRW fixo, com modos escalares clássicos, setor planar e gauge espacialmente plano. A derivada analítica usa a equação linear dos modos e as restrições lineares. A consistência com diferença finita valida a implementação da derivada, não a ação cúbica nem a completude geométrica. A redução algébrica do resíduo ainda depende de verificar convenções, equações de fundo e possíveis termos de fronteira. Não é inferida nova física nem backreaction.
+
+
+## 6. Resultado da CI
+
+A execução \`49668396891\` concluiu com sucesso. A derivada analítica passou no controle independente de cinco pontos. Comparando-a à derivada por spline no mesmo intervalo:
+- 90°: diferença relativa máxima \(2.2047\times10^{-7}\);
+- 45°: diferença relativa máxima \(6.0269\times10^{-7}\).
+
+Com \(\dot B\) analítico e passo temporal \(0.01\), o resíduo ADM–ação ficou:
+| Tríade | Resíduo relativo máximo | Resíduo absoluto máximo |
+|---|---:|---:|
+| 90° | \(0.9801743\%\) | \(1.68915\times10^{-7}\) |
+| 45° | \(0.5847567\%\) | \(5.03894\times10^{-8}\) |
+
+A escala de referência é o máximo absoluto da fonte geométrica no intervalo. Os resultados são consistentes com os valores da Etapa 214; a diferença de algumas milésimas de ponto percentual decorre do passo temporal e da avaliação da derivada.
+
+## 7. Conclusão
+
+**Verificado:** a derivada analítica de \(B\) concorda com a derivada de cinco pontos e com a spline em nível melhor que \(10^{-6}\) relativo. A derivada temporal de \(B\) não explica o resíduo subpercentual.
+
+**Ainda aberto:** o resíduo não foi reduzido a zero nem identificado como combinação explícita das equações de movimento/restrições. A próxima auditoria deve comparar a variação funcional da ação hQQ, incluindo todos os termos espaciais e temporais, com a equação ADM antes de impor soluções numéricas; em particular, revisar a definição geométrica de \(R^i{}_j\), o tratamento dos índices e a integração por partes no setor \(B\).
