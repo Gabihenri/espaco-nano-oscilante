@@ -174,8 +174,8 @@ def scalar_vertex_dual(waves, t):
         bracket = (
             2 * ddot(ki, ei) * ddot(ej, ek)
             + t * (
-                ddot(ei, ej) * ddot(ki, kk)
-                + ddot(ei, ek) * ddot(ki, kj)
+                ddot(ei, ej) * ddot(ki, ek)
+                + ddot(ei, ek) * ddot(ki, ej)
             )
         )
         total = total + 4j * C * bracket
