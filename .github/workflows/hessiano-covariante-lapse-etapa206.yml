@@ -1,0 +1,19 @@
+name: Covariant lapse Hessian Etapa 206
+
+on:
+  push:
+    paths:
+      - "verificadores/hessiano-covariante-lapse-etapa206.py"
+      - ".github/workflows/hessiano-covariante-lapse-etapa206.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python verificadores/hessiano-covariante-lapse-etapa206.py
