@@ -12,15 +12,15 @@ assert sp.simplify(b*R0 + a*t0 - a*(P+Q)) == 0
 assert sp.simplify(R0 - 2*a*P/(a+b)) == 0
 
 # On-shell energy conservation implies b|r|-aP = a(Q-|s|).
-# Hence D_L = a^2[(Q-|s|)^2-|q-s|^2] = 2a^2 Q(t-|s|)
+# Thus D_L = a^2[(Q-|s|)^2-|q-s|^2] = 2a^2 Q(t-|s|)
 # for q=(Q,0), s=(t,y).
-t_y = t0 + c*y**2  # sufficient local ansatz: implicit symmetry gives t'(0)=0
+T = sp.symbols("T", positive=True, real=True)
+t_y = T + c*y**2  # implicit-function symmetry gives t'(0)=0
 s_norm = sp.sqrt(t_y**2 + y**2)
 D_local = sp.simplify(a**2*((Q-s_norm)**2 - ((Q-t_y)**2+y**2)))
-D_identity = sp.simplify(D_local - 2*a**2*Q*(t_y-s_norm))
-assert D_identity == 0
+assert sp.simplify(D_local - 2*a**2*Q*(t_y-s_norm)) == 0
 leading = sp.simplify(sp.limit(D_local/y**2, y, 0))
-assert sp.simplify(leading + a**2*Q/t0) == 0
+assert sp.simplify(leading + a**2*Q/T) == 0
 
 # A concrete admissible non-COM instance.
 aval = 1/sp.sqrt(3)
