@@ -57,14 +57,14 @@ class Stage226Tests(unittest.TestCase):
 
     def test_reduced_residual_has_independent_mode_velocity_terms(self):
         for expr in REDUCED.values():
-            self.assertNotEqual(sp.factor(sp.expand(expr).coeff(Qpd,Qq)),0)
-            self.assertNotEqual(sp.factor(sp.expand(expr).coeff(Qp,Qqd)),0)
-            self.assertNotEqual(sp.factor(sp.expand(expr).coeff(Qpd,Qqd)),0)
+            self.assertNotEqual(sp.factor(sp.Poly(sp.expand(expr),Qp,Qpd,Qq,Qqd).coeff_monomial(Qpd*Qq)),0)
+            self.assertNotEqual(sp.factor(sp.Poly(sp.expand(expr),Qp,Qpd,Qq,Qqd).coeff_monomial(Qp*Qqd)),0)
+            self.assertNotEqual(sp.factor(sp.Poly(sp.expand(expr),Qp,Qpd,Qq,Qqd).coeff_monomial(Qpd*Qqd)),0)
 
     def test_reduction_is_exact_substitution(self):
         for name in ('90deg','45deg'):
             reduced, original, bg=residual(name)
-            self.assertEqual(sp.factor(original.subs(bg)-reduced),0)
+            self.assertTrue(sp.simplify(original.subs(bg)-reduced) == 0)
 
 if __name__=='__main__':
     print('Background identities (Friedmann, Raychaudhuri, Klein-Gordon):',
