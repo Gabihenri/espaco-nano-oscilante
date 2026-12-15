@@ -113,7 +113,7 @@ Para obter uma estimativa explícita sem depender de cancelamentos entre canais,
 Definindo escalas de power counting por \(|g_3|=\Lambda_3^{-2}\) e \(|g_4|=\Lambda_4^{-4}\), resulta
 \[
 \boxed{\Lambda_3\gtrsim
-\left[\frac{100(9/10)^{3/2}}4\right]^{1/4}b^{1/4}
+\left[\frac{100(9/10)^{3/2}}4\right]^{1/2}b^{1/4}
 \simeq4.6201\,b^{1/4},}
 \]
 \[
