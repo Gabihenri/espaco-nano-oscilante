@@ -44,7 +44,7 @@ W_k^{(2)}=
 \[
 \begin{aligned}
 W_k^{(4)}={}&
-\frac{(W_k^{(2)})^2}{2\omega_k}
+-\frac{(W_k^{(2)})^2}{2\omega_k}
 -\frac{(W_k^{(2)})''}{4\omega_k^2}
 +\frac{\omega_k''W_k^{(2)}}{4\omega_k^3}\\
 &+\frac{3\omega_k'(W_k^{(2)})'}{4\omega_k^3}
