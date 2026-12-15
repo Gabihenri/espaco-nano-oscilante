@@ -83,3 +83,12 @@ O resultado não é ainda uma matriz multicanal completa e não fornece um limit
 ## Próxima etapa
 
 Calcular os canais \(LT\) e as conversões \(TL\leftrightarrow LT\), comparando as amplitudes após a troca dos rótulos e dos momentos. Em seguida completar as entradas que conectam os estados mistos à sub-base \(TT\) e \(LL\).
+
+
+## Correção posterior — auditoria cinemática da etapa 66
+
+A amplitude do canal puramente transversal TT antissimétrico permanece válida: os dois estados têm velocidades iguais e momentos opostos de mesmo módulo.
+
+**Os resultados dos canais mistos TL desta etapa ficam invalidados.** O estado misto foi parametrizado com módulos k e p diferentes para os dois momentos, embora em um estado de centro de massa os vetores espaciais devam ser opostos e ter o mesmo módulo. Assim, o par usado não conservava momento espacial. A função de amplitude não impunha essa conservação automaticamente.
+
+Não usar a expressão TL_z para TL_z, sua reciprocidade ou a regra de seleção desta etapa. Ver a correção em modelo/correcao-cinematica-mistos-etapa66.md.
