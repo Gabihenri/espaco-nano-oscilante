@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 228 — Decomposição variacional do canal EOM associado ao shift](diario_de_pesquisa/2026-12-15-etapa-228.md)
+- [Fundamento — decomposição variacional do canal shift](fundamentos/decomposicao-variacional-canal-shift-etapa228.md)
 - [Etapa 227 — Identidade funcional de Euler–Lagrange para resíduos EOM](diario_de_pesquisa/2026-12-15-etapa-227.md)
 - [Fundamento — identidade funcional de Euler–Lagrange](fundamentos/identidade-funcional-euler-lagrange-etapa227.md)
 - [Etapa 226 — Redução do resíduo estático pelas equações de fundo](diario_de_pesquisa/2026-12-15-etapa-226.md)
