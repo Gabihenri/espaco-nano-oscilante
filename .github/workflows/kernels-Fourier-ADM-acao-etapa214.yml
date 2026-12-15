@@ -22,3 +22,5 @@ jobs:
 # Re-run after correcting Fourier convolution indexing.
 
 # Re-run after separating the two scalar Fourier factors.
+
+# Re-run with direct FFT control of the extrinsic block.
