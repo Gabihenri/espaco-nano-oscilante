@@ -18,3 +18,5 @@ jobs:
       - run: python verificadores/orcamento-termo-a-termo-etapa216.py
 
 # Trigger CI after indexing Etapa 216.
+
+# Final CI after recording numerical results.
