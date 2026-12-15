@@ -280,10 +280,20 @@ def main():
     assert_pjet_same(got_value, ref_value, "dual valor")
     assert_pjet_same(got_derivative, ref_derivative, "dual derivada")
 
+    # Recorrências formais lazy: inverso, divisão, raiz e derivada.
+    f0 = Jet((2, 1, sp.sqrt(3), 2, 0, 1))
+    lf0 = LazyJet.from_reference(f0)
+    assert_same(lf0.inverse(), f0.inverse(), "inverso")
+    assert_same(lf0 / LazyJet.constant(2, f0.order), f0 / 2, "divisão")
+    g0 = Jet((2, 1 + sp.sqrt(3), 3 - sp.sqrt(3), 2, 0, 1))
+    assert_same(LazyJet.from_reference(g0).sqrt(), g0.sqrt(), "raiz formal")
+    assert_same(lf0.derivative(), f0.derivative(), "derivada formal")
+
     print("PASS: DAG independente — soma e convolução coincidem exatamente com Jet.")
     print("PASS: produto par/ímpar coincide exatamente com a álgebra de referência.")
     print("PASS: regra do produto Dual coincide exatamente em dados exatos.")
-    print("Limite: sem inverso, raiz, derivada angular ou vértices físicos; nenhum ganho de desempenho medido.")
+    print("PASS: inverso, divisão, raiz formal e derivada coincidem coeficiente a coeficiente.")
+    print("Limite: sem integração cinemática, derivada angular ou vértices físicos; nenhum ganho de desempenho medido.")
 
 
 if __name__ == "__main__":
