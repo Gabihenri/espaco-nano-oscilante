@@ -1,0 +1,21 @@
+name: Perfil Gaussiano Born Etapa 182
+
+on:
+  push:
+    paths:
+      - "verificadores/perfil_gaussiano_born_etapa182.py"
+      - ".github/workflows/perfil-gaussiano-born-etapa182.yml"
+  workflow_dispatch:
+
+jobs:
+  born-profile-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: python -m pip install numpy scipy
+      - name: Testar perfil gaussiano
+        run: python verificadores/perfil_gaussiano_born_etapa182.py
