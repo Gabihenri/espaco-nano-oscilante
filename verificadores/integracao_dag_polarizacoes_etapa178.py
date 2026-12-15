@@ -43,9 +43,6 @@ def pinverse(a):
     d=(a.even*a.even-u*a.odd*a.odd).inverse()
     return LP(a.even*d,-a.odd*d)
 
-def pdiv(a,b):
-    return a*(pinverse(b) if isinstance(b,LP) else pconst(b).coerce_inverse())
-
 def norm(v):
     sq=dot(v,v)
     assert all(sp.simplify(c)==0 for c in sq.odd.materialize().c), "norma não par"
@@ -80,7 +77,7 @@ S0=(569+143*u-80*sqrt3*rad.sqrt())/(230*(-ONE-7*u))
 xP=pjet(x)
 yP=pjet(Z,ybar)
 SP=pjet(S0)
-q=(sp.Rational(7,10)*xP,sp.Rational(7,10)*yP,pconst(0))
+q=(xP*sp.Rational(7,10),yP*sp.Rational(7,10),pconst(0))
 p=(pconst(-1),pconst(0),pconst(0))
 s=(SP*xP,SP*yP,pconst(0))
 r=vsub(vadd(p,q),s)
@@ -119,7 +116,7 @@ def compare_gram(waves, label):
                 ("ke",dot(ki,ej),physical.alg.dot(ki,ej)),
                 ("ee",dot(ei,ej),physical.alg.dot(ei,ej)),
             ):
-                compare_pjet(a,b,f"{label}/{name}-{i+1}{j+1}")
+                compare_pjet(a,b.value,f"{label}/{name}-{i+1}{j+1}")
 
 dag_left=[(p,None,ep),(vneg(r),None,emr),(qi,None,eint)]
 dag_right=[(q,None,eq),(vneg(s),None,ems),(vneg(qi),None,eint)]
