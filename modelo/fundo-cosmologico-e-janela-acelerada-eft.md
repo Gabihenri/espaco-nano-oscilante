@@ -85,14 +85,14 @@ Ausência de instabilidade de gradiente requer
 \]
 As velocidades são
 \[
-c_T^2=1-\frac{2y}{f},\qquad
-c_L^2=1-\frac{4(x+y)}{f}.
+c_T^2=1+\frac{2y}{f},\qquad
+c_L^2=1+\frac{4(x+y)}{f}.
 \]
 Para velocidades positivas, as duas condições de gradiente acima devem ser estritas.
 
 Se, adicionalmente, exigirmos neste modelo truncado velocidades não superiores à unidade, com \(f<0\), obtemos
 \[
-y\le0,\qquad x+y\le0.
+y\ge0,\qquad x+y\ge0.
 \]
 Essa última exigência é uma condição adicional adotada para explorar uma região subluminal no limite local; não é consequência necessária da ausência de ghosts/gradientes e não substitui uma análise causal da completude UV.
 
@@ -107,7 +107,7 @@ Então
 f=-0.48<0,
 \]
 \[
-c_T^2=c_L^2=\frac{11}{12}\simeq0.9167.
+c_T^2=c_L^2=\frac{13}{12}\simeq1.0833.
 \]
 As três desigualdades cinética/gradiente são satisfeitas. Também temos
 \[
