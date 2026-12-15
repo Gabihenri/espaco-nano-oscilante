@@ -4,11 +4,17 @@ import importlib.util, sys
 from pathlib import Path
 import sympy as sp
 
-source=Path(__file__).with_name("jatos_formais_u_etapa151.py")
-spec=importlib.util.spec_from_file_location("jet151_etapa153",source)
-module=importlib.util.module_from_spec(spec)
-sys.modules[spec.name]=module
-spec.loader.exec_module(module)
+# Reuse the exact Jet class already loaded by the kinematics module.
+# Loading the same source under a second module name creates a distinct
+# Python class, which breaks isinstance-based coercion in PJet.
+if "jatos151" in sys.modules:
+    module=sys.modules["jatos151"]
+else:
+    source=Path(__file__).with_name("jatos_formais_u_etapa151.py")
+    spec=importlib.util.spec_from_file_location("jatos151",source)
+    module=importlib.util.module_from_spec(spec)
+    sys.modules[spec.name]=module
+    spec.loader.exec_module(module)
 Jet=module.Jet
 N=6
 ZERO=Jet.constant(0,N)
