@@ -1,0 +1,22 @@
+name: Assintotica ultravioleta da media de fase Hadamard
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/estados_hadamard_excitados_flrw.py"
+      - "verificadores/assintotica_uv_media_fase_hadamard.py"
+      - ".github/workflows/assintotica-uv-media-fase-hadamard.yml"
+  workflow_dispatch:
+jobs:
+  uv-asymptotics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip numpy scipy
+      - name: Test ultraviolet asymptotics
+        working-directory: verificadores
+        run: python assintotica_uv_media_fase_hadamard.py
