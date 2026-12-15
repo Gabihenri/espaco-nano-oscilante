@@ -15,3 +15,18 @@ WKB2 e WKB4 são estados iniciais diferentes. Logo, sua diferença é sensibilid
 ## Validações
 
 O verificador audita positividade da frequência inicial, Wronskiano, reconstrução dos dados físicos, continuidade analítica e igualdade dos observáveis iniciais entre os fundos dentro de cada ordem. Resultados e conclusão serão acrescentados após a CI.
+
+
+## Resultado da CI
+
+A execução [49638192438](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49638192438) foi aprovada.
+
+- \(W^{[2]}_{\min}=0.4992104340\); \(W^{[4]}_{\min}=1.000000000\), ambos positivos.
+- Erro máximo do Wronskiano: \(4.441\times10^{-16}\).
+- Reconstrução dos dados físicos comuns: \(8.882\times10^{-16}\).
+- Resíduo relativo máximo da continuidade analítica: \(3.578\times10^{-11}\).
+- Desacordo geométrico inicial máximo dentro de cada preparação: \(1.416\times10^{-15}\).
+
+Maior diferença absoluta entre as respostas WKB2 e WKB4, agregando seis estados e dois fundos: \(3.52488132\times10^{-1}\) em \(\eta=1\), \(4.19597754\times10^{-2}\) em \(\eta=1.2\), \(3.80627835\times10^{-3}\) em \(\eta=1.5\) e \(2.14823951\times10^{-3}\) em \(\eta=2\).
+
+A preparação adiabática influencia quantitativamente a resposta. WKB2 e WKB4 são estados diferentes, portanto não se trata de erro numérico. Nenhum deles é declarado estado Hadamard exato; a escolha física continua sem derivação a partir do mecanismo nano-oscilante.
