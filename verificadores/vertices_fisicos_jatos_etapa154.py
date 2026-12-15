@@ -34,7 +34,7 @@ Q=sp.Rational(7,10)
 def pj(even,odd=None):
     return PJet(even,Z if odd is None else odd)
 def dconst(value):
-    return Dual.constant(value)
+    return Dual(value,PJet.constant(0)) if isinstance(value,PJet) else Dual.constant(value)
 def dfrom(value,derivative):
     return Dual(value,derivative)
 def vec_add(v,w): return tuple(x+y for x,y in zip(v,w))
