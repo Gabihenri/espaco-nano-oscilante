@@ -20,3 +20,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Dependência do tensor renormalizado em estados quânticos](2026-12-15-dependencia-estado-tensor-renormalizado.md)
 - [15/12/2026 — Ambiguidades finitas locais da renormalização em FLRW](2026-12-15-ambiguidades-finitas-renormalizacao.md)
 - [15/12/2026 — Convergência das diferenças entre estados quânticos](2026-12-15-convergencia-diferencas-estados.md)
+- [15/12/2026 — Evolução temporal das diferenças entre estados quânticos](2026-12-15-evolucao-temporal-diferencas-estados.md)
