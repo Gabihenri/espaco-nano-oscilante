@@ -87,6 +87,30 @@ O verificador:
 
 A integração usa \(k=8,16,32\) e dados iniciais WKB4 em \(\eta=0.8\). O teste de conservação dos modos exatos tem tolerância numérica \(2\times10^{-5}\). O defeito do kernel subtraído é reportado como diagnóstico; não é forçado a zero, pois a frequência truncada não é uma solução exata da equação dos modos.
 
+
+
+## 4A. Resultados da execução CI final e ressalva sobre a subtração
+
+A execução final 49629882125 foi aprovada. A identidade simbólica de conservação resultou exatamente zero. Para os modos exatos, o defeito relativo numérico foi:
+
+| \(k\) | Defeito de conservação do modo exato |
+|---:|---:|
+| 8 | \(1.504159\times10^{-6}\) |
+| 16 | \(1.471286\times10^{-6}\) |
+| 32 | \(1.463645\times10^{-6}\) |
+
+O diagnóstico dos kernels WKB brutos, normalizado pela escala do modo exato não subtraído, foi:
+
+| \(k\) | Defeito bruto WKB / escala exata |
+|---:|---:|
+| 8 | \(4.292837\times10^{-6}\) |
+| 16 | \(5.946470\times10^{-8}\) |
+| 32 | \(2.080856\times10^{-9}\) |
+
+A redução é compatível com melhora UV do truncamento nesta amostra. **Não demonstra conservação exata dos contratermos renormalizados.** O teste usa os kernels construídos com \(W^{(0)}+W^{(2)}+W^{(4)}\) sem reexpandir explicitamente cada produto e separar os graus adiabáticos. Esse procedimento permanece obrigatório antes de afirmar conservação após subtração.
+
+A execução anterior falhou por um nome de variável obsoleto no diagnóstico; foi corrigido e a execução seguinte passou. A aprovação final corresponde ao código corrigido.
+
 ## 5. O que ainda não foi demonstrado
 
 Esta etapa não calcula uma integral convergente de \(\langle T_{\mu\nu}\rangle_{\rm ren}\) em \(k\in[0,\infty)\). Permanecem:
