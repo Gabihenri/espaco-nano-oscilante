@@ -6,7 +6,7 @@ Executar da raiz:
 Requer SymPy e os verificadores das Etapas 151–153.
 O cálculo permanece formal, truncado em u^6.
 """
-import importlib.util, sys
+import importlib.util, sys, os
 from pathlib import Path
 import sympy as sp
 
@@ -102,13 +102,16 @@ waves_right=[
     (vec_neg(s),-a*ns,ems),
     (vec_neg(qi),-omega,eint),
 ]
-print("ETAPA154: ondas montadas; iniciando vértice esquerdo matricial", flush=True)
-VL=alg.vertex3(waves_left,dconst(t))
-print("ETAPA154: vértice esquerdo concluído; iniciando vértice direito", flush=True)
-VR=alg.vertex3(waves_right,dconst(t))
-print("ETAPA154: vértice direito concluído; iniciando produto F", flush=True)
-F=VL.derivative*VR.value
-print("ETAPA154: produto F concluído", flush=True)
+if os.environ.get("ENO_SKIP_PHYSICAL_MATRIX", "0") == "1":
+    print("ETAPA154: vértices matriciais omitidos por solicitação do diagnóstico isolado", flush=True)
+else:
+    print("ETAPA154: ondas montadas; iniciando vértice esquerdo matricial", flush=True)
+    VL=alg.vertex3(waves_left,dconst(t))
+    print("ETAPA154: vértice esquerdo concluído; iniciando vértice direito", flush=True)
+    VR=alg.vertex3(waves_right,dconst(t))
+    print("ETAPA154: vértice direito concluído; iniciando produto F", flush=True)
+    F=VL.derivative*VR.value
+    print("ETAPA154: produto F concluído", flush=True)
 
 if __name__=="__main__":
     # Independent checks against the scalar kinematics of Etapa 152.
