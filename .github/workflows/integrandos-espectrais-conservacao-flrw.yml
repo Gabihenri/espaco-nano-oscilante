@@ -1,0 +1,21 @@
+name: Integrandos espectrais e conservacao por modo em FLRW
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/integrandos_espectrais_conservacao_flrw.py"
+      - ".github/workflows/integrandos-espectrais-conservacao-flrw.yml"
+  workflow_dispatch:
+jobs:
+  spectral-conservation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip sympy numpy scipy
+      - name: Verify spectral kernels and conservation
+        run: python verificadores/integrandos_espectrais_conservacao_flrw.py
