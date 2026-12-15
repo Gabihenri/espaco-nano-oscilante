@@ -30,3 +30,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Critério de Hadamard e limite das preparações WKB finitas](2026-12-15-criterio-hadamard-wkb-finito.md)
 - [15/12/2026 — Referência Hadamard por evolução FLRW suave](2026-12-15-referencia-hadamard-flrw-suave.md)
 - [15/12/2026 — Estados excitados Hadamard em FLRW](2026-12-15-estados-excitados-hadamard-flrw.md)
+- [15/12/2026 — Evolução temporal de estados excitados Hadamard em FLRW](2026-12-15-evolucao-temporal-estados-hadamard.md)
