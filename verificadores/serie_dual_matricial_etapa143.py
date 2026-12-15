@@ -31,14 +31,14 @@ def negc(x):
     return tuple(-v for v in x)
 
 def mulc(x, y):
-    return tuple(sp.simplify(sum(x[j]*y[k-j] for j in range(k+1)))
+    return tuple(sp.expand(sum(x[j]*y[k-j] for j in range(k+1)))
                  for k in range(N))
 
 def invc(x):
     assert sp.simplify(x[0]) != 0
     out = [1/x[0]]
     for k in range(1, N):
-        out.append(sp.simplify(-sum(x[j]*out[k-j]
+        out.append(sp.expand(-sum(x[j]*out[k-j]
                                     for j in range(1, k+1))/x[0]))
     return tuple(out)
 
@@ -50,7 +50,7 @@ def sqrtc(x):
     out = [sp.sqrt(x[0])]
     for k in range(1, N):
         known = sum(out[j]*out[k-j] for j in range(1, k))
-        out.append(sp.simplify((x[k]-known)/(2*out[0])))
+        out.append(sp.expand((x[k]-known)/(2*out[0])))
     return tuple(out)
 
 class DualSeries:
@@ -151,13 +151,11 @@ zero = DualSeries(0)
 one = DualSeries(1)
 p = [DualSeries(-1),zero,zero]
 q = [Q*x,Q*y,zero]
-s = [S*x,S*y,zero]
-sdot = [Sdot*x-S*y,Sdot*y+S*x,zero]
+s = [DualSeries((S*x).v,(Sdot*x-S*y).v),
+     DualSeries((S*y).v,(Sdot*y+S*x).v),zero]
 
 r = vec_sub(vec_add(p,q),s)
 qi = vec_sub(q,s)
-rdot = vec_scale(DualSeries(-1),sdot)
-qidot = vec_scale(DualSeries(-1),sdot)
 
 nr = dsqrt(dot(r,r))
 ni = dsqrt(dot(qi,qi))
@@ -193,9 +191,9 @@ for i in range(3):
     term = 2*trace(Ai)*trace(Djk)+2*DualSeries(coeffs(t_expr))*trace(mat_mul(Ai,Djk))
     total = total+term
 
-c0 = sp.simplify(total.d[0])
-c1 = sp.simplify(total.d[1])
-c2 = sp.simplify(total.d[2]/I)
+c0 = sp.simplify(sp.sqrtdenest(sp.expand(total.d[0])))
+c1 = sp.simplify(sp.expand(total.d[1]))
+c2 = sp.simplify(sp.sqrtdenest(sp.expand(total.d[2]/I)))
 A_exact = -sp.Rational(1094656,2645)+sp.Rational(391424,1587)*sqrt3
 
 assert c0 == 0
@@ -203,6 +201,7 @@ assert c1 == 0
 assert sp.simplify(c2-A_exact) == 0
 
 print("PASS: independent matrix/dual-series implementation.")
+print("The angular derivative of s is explicitly propagated into r and q_i.")
 print("c0 =",c0)
 print("c1 =",c1)
 print("c2/i =",A_exact)
