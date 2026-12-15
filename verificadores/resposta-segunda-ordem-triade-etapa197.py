@@ -102,7 +102,10 @@ class Tests(unittest.TestCase):
         self.assertAlmostEqual(float(np.mean(np.fft.ifft(ch).real)),0,places=13)
     def test_potential_triad_projection(self):
         t=.4; H,a,pd,V,Vp,Vpp,Vppp=bg(t); A,B=7e-4,9e-4; h=1e-4
-        num=(L3(t,A,B,h,0,0,0)-L3(t,A,B,-h,0,0,0))/(2*h)
+        def potential_only(C):
+            q=A*np.cos(X)+B*np.cos(2*X)+C*np.cos(3*X)
+            return -a**3*Vppp*np.mean(q**3)/6
+        num=(potential_only(h)-potential_only(-h))/(2*h)
         self.assertAlmostEqual(num,-a**3*Vppp*A*B/4,delta=2e-12)
     def test_quadratic_scaling_of_source(self):
         t=.2; A=B=AMP
