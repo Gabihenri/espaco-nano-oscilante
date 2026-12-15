@@ -10,3 +10,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Cálculo controlado: métrica conforme periódica em Minkowski](calculo-conforme-periodico-minkowski.md)
 - [Média escalar com volume próprio no ansatz conforme](media-escalar-volume-proprio-ansatz-conforme.md)
 - [Perturbação conforme espaço-temporal e restrição hamiltoniana](perturbacao-conforme-espaco-temporal-restricao-hamiltoniana.md)
+- [Restrições de momento e condições de energia no ansatz dinâmico](restricoes-momento-condicoes-energia-ansatz-dinamico.md)
