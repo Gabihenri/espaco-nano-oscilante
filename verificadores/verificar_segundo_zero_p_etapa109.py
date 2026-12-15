@@ -1,4 +1,4 @@
-"Etapa 109 — segundo zero de M1 e auditoria Laurentiana.
+"""Etapa 109 — segundo zero de M1 e auditoria Laurentiana.
 
 Reconstrói a amplitude completa no corte da etapa 108, determina
 exatamente o segundo zero p_* de M1(p), e calcula M0..M7 nesse ponto.
