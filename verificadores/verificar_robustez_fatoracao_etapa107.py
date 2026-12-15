@@ -27,8 +27,8 @@ assert all(coef > 0 for coef in Ht.all_coeffs())
 
 # O ajuste é interior e positivo para 1/sqrt(3)<b<1.
 assert sp.simplify(gstar.subs(b,t+1/r3)) != 0
-assert sp.factor(sp.diff(C1,g).subs(g,gstar)) == sp.factor(-96*r3*(3*b**2-1)**2/D0)
-assert sp.factor(sp.diff(C1,g,2)) == sp.factor(-192*H/D0)
+assert sp.simplify(sp.diff(C1,g).subs(g,gstar) + 96*r3*(3*b**2-1)**2/D0) == 0
+assert sp.simplify(sp.diff(C1,g,2) + 192*H/D0) == 0
 
 # Expansão exata em delta = g-g*(b).
 expanded = sp.factor(C1.subs(g,gstar+delta))
@@ -39,7 +39,7 @@ expected = sp.factor(
 assert sp.simplify(expanded-expected) == 0
 
 # O zero do coeficiente é exatamente g=g* no ramo: H,D0,g* > 0.
-assert sp.factor(C1/(g*(gstar-g))) == sp.factor(96*H/D0)
+assert sp.simplify(C1/(g*(gstar-g)) - 96*H/D0) == 0
 assert sp.factor(D0) == (3*b-r3)**2*(3*b+r3)**3
 
 print("PASS: H(t+1/sqrt(3)) tem coeficientes estritamente positivos.")
