@@ -1,0 +1,21 @@
+name: Convergencia dos modos escalares FLRW
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/convergencia_modos_escalar_flrw.py"
+      - ".github/workflows/convergencia-modos-escalar-flrw.yml"
+  workflow_dispatch:
+jobs:
+  convergence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy scipy
+      - name: Run convergence checks
+        run: python verificadores/convergencia_modos_escalar_flrw.py
