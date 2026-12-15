@@ -18,3 +18,5 @@ jobs:
       - run: python verificadores/confronto-pareado-ADM-acao-etapa217.py
 
 # Trigger CI after indexing Etapa 217.
+
+# Final verification after recording Etapa 217 measurements.
