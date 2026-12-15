@@ -18,3 +18,5 @@ jobs:
       - run: python verificadores/residuo-EOM-restricoes-etapa220.py
 
 # Trigger validation after indexing Etapa 220.
+
+# Re-run after correcting report formatting in the verifier.
