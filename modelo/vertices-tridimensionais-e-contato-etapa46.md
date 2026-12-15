@@ -111,7 +111,7 @@ onde a soma percorre as três partições não ordenadas
 
 Escolhemos o segundo ponto:
 \[
-c_1=\\frac12,\\quad c_2=1,\quad \Lambda_{\rm EFT}^4=100b,\quad
+c_1=\frac12,\quad c_2=1,\quad \Lambda_{\rm EFT}^4=100b,\quad
 f=-\frac9{20},\quad Z=\frac9{10}.
 \]
 As velocidades são
@@ -165,7 +165,7 @@ A amplitude total exige somar
 +\mathcal M_t^{(L)}+\mathcal M_t^{(T)}
 +\mathcal M_u^{(L)}+\mathcal M_u^{(T)},
 \]
-com os vértices cúbicos \(V_3\), propagadores projetados e as cinemáticas consistentes com as velocidades \(c_L,c_T\). Os canais de troca podem interferir construtivamente ou destrutivamente com o contato. O valor \(1.11612\,k^4/b\) não é a amplitude completa.
+com os vértices cúbicos \(V_3\), propagadores projetados e as cinemáticas consistentes com as velocidades \(c_L,c_T\). Os canais de troca podem interferir construtivamente ou destrutivamente com o contato. O valor \(0.837092\,k^4/b\) não é a amplitude completa.
 
 Também permanecem fora deste cálculo: expansão do fundo durante o espalhamento, perturbações métricas, operadores de derivadas superiores, loops e análise de ondas parciais em um meio com velocidades distintas.
 
