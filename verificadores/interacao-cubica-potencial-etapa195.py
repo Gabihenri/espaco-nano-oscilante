@@ -70,7 +70,7 @@ class CubicPotentialTests(unittest.TestCase):
         }
         for t,(m2,dimensionless_v3,e3) in expected.items():
             self.assertAlmostEqual(mass_squared(t),m2,delta=2e-7)
-            self.assertAlmostEqual(v_third(t)*C,dimensionless_v3,delta=2e-7)
+            self.assertAlmostEqual(v_third(t),dimensionless_v3,delta=2e-7)
             self.assertAlmostEqual(epsilon3(t),e3,delta=2e-7)
 
     def test_cubic_coupling_vanishes_asymptotically(self):
@@ -93,5 +93,5 @@ if __name__ == "__main__":
     print("t/T | M_Q^2 | C V''' | epsilon_3")
     for t in SAMPLE_TIMES:
         print(f"{t:5.1f} | {mass_squared(t):+.8f} | "
-              f"{C*v_third(t):+.8f} | {epsilon3(t):.8f}")
+              f"{v_third(t):+.8f} | {epsilon3(t):.8f}")
     unittest.main(verbosity=2)
