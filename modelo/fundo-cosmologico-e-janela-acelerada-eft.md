@@ -121,7 +121,7 @@ Portanto, para \(\Lambda=0\), o fundo tem
 \[
 \frac{\ddot a}{a}=0.01\frac{b}{M_{\rm Pl}^2}>0
 \]
-naquela época, enquanto os modos longitudinais e transversais do cálculo local têm velocidades positivas e subluminais.
+naquela época, enquanto os modos longitudinais e transversais do cálculo local têm velocidades positivas, porém superluminais neste truncamento.
 
 Esse exemplo demonstra apenas que as desigualdades algébricas do limite local e a condição de aceleração podem coexistir em um ponto do espaço de parâmetros. Como \(x,y\propto a^{-2}\), a região pode não persistir durante toda a evolução. Não foi demonstrado que as perturbações gravitacionais acopladas sejam saudáveis, nem que a EFT permaneça abaixo do cutoff ao longo da história.
 
@@ -131,7 +131,7 @@ Esse exemplo demonstra apenas que as desigualdades algébricas do limite local e
 - equações de Friedmann e Raychaudhuri com a fonte EFT;
 - conservação \(\dot\rho+3H(\rho+p)=0\);
 - critério de aceleração;
-- existência de um ponto ilustrativo que satisfaz as desigualdades locais de ghost/gradiente e subluminalidade.
+- existência de um ponto ilustrativo que satisfaz as desigualdades locais de ghost/gradiente e aceleração; ele não satisfaz a condição adicional de subluminalidade.
 
 **Ainda não verificado:**
 - matriz cinética completa após eliminar lapse e shift;
