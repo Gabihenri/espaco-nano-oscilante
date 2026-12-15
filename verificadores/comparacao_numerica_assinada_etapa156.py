@@ -80,10 +80,160 @@ def vertices(z, theta=0):
         (-qi, -omega, eint)], t)
     return vl, vr
 
-def F(z):
+class DualMP:
+    """Dual numérico x + eps*x' com eps²=0."""
+    __slots__ = ("value", "derivative")
+
+    def __init__(self, value, derivative=0):
+        self.value = value
+        self.derivative = derivative
+
+    @staticmethod
+    def coerce(other):
+        return other if isinstance(other, DualMP) else DualMP(other)
+
+    def __add__(self, other):
+        other = self.coerce(other)
+        return DualMP(self.value + other.value,
+                      self.derivative + other.derivative)
+    __radd__ = __add__
+
+    def __neg__(self):
+        return DualMP(-self.value, -self.derivative)
+
+    def __sub__(self, other):
+        return self + (-self.coerce(other))
+
+    def __rsub__(self, other):
+        return self.coerce(other) - self
+
+    def __mul__(self, other):
+        other = self.coerce(other)
+        return DualMP(self.value * other.value,
+                      self.derivative * other.value
+                      + self.value * other.derivative)
+    __rmul__ = __mul__
+
+    def inverse(self):
+        inv = 1 / self.value
+        return DualMP(inv, -self.derivative * inv * inv)
+
+    def __truediv__(self, other):
+        return self * self.coerce(other).inverse()
+
+    def __rtruediv__(self, other):
+        return self.coerce(other) / self
+
+
+def dual_sqrt(x):
+    x = DualMP.coerce(x)
+    root = mp.sqrt(x.value)
+    return DualMP(root, x.derivative / (2 * root))
+
+
+def dconst(x):
+    return DualMP(x, 0)
+
+
+def vadd(v, w):
+    return tuple(x + y for x, y in zip(v, w))
+
+
+def vsub(v, w):
+    return tuple(x - y for x, y in zip(v, w))
+
+
+def vneg(v):
+    return tuple(-x for x in v)
+
+
+def vscale(c, v):
+    return tuple(c * x for x in v)
+
+
+def ddot(v, w):
+    out = dconst(0)
+    for x, y in zip(v, w):
+        out = out + x * y
+    return out
+
+
+def dnorm(v):
+    return dual_sqrt(ddot(v, v))
+
+
+def scalar_vertex_dual(waves, t):
+    """Identidade escalar da Etapa 158, agora sobre duais numéricos."""
+    total = dconst(0)
+    for i in range(3):
+        j, k = [n for n in range(3) if n != i]
+        ki, wi, ei = waves[i]
+        kj, wj, ej = waves[j]
+        kk, wk, ek = waves[k]
+        C = wj * wk - ddot(kj, kk)
+        bracket = (
+            2 * ddot(ki, ei) * ddot(ej, ek)
+            + t * (
+                ddot(ei, ej) * ddot(ki, kk)
+                + ddot(ei, ek) * ddot(ki, kj)
+            )
+        )
+        total = total + 4j * C * bracket
+    return total
+
+
+def F_nested_reference(z):
+    """Implementação antiga, mantida apenas para checagem pontual."""
     vl0, vr0 = vertices(z, mp.mpf(0))
     vlprime = mp.diff(lambda th: vertices(z, th)[0], mp.mpf(0))
-    return vlprime*vr0
+    return vlprime * vr0
+
+
+def F(z):
+    """F(z)=d_theta(VL)|0 * VR(0), com derivada angular por duais."""
+    u = z * z
+    t = -1 - u
+    x = (1 - u) / (1 + 7*u)
+    y = 4*z*mp.sqrt(1 + 3*u)/(1 + 7*u)
+    rad = 25 + 58*u - 51*u*u
+    S0 = (569 + 143*u - 80*mp.sqrt(3)*mp.sqrt(rad))/(-230*(1 + 7*u))
+    ybar = 4*mp.sqrt(1 + 3*u)/(1 + 7*u)
+    R0 = (17 - 10*S0)/(8*mp.sqrt(3))
+    denominator = a*R0 - b*(Q - S0 - x)
+    Sdot = z*b*P*S0*ybar/denominator
+
+    p = (dconst(-P), dconst(0), dconst(0))
+    q = (dconst(Q*x), dconst(Q*y), dconst(0))
+    # s_theta = (Sdot*x-S0*y, Sdot*y+S0*x, 0), including scale and rotation.
+    s = (
+        DualMP(S0*x, Sdot*x - S0*y),
+        DualMP(S0*y, Sdot*y + S0*x),
+        dconst(0),
+    )
+    r = vsub(vadd(p, q), s)
+    qi = vsub(q, s)
+    nr, ns, ni = dnorm(r), dnorm(s), dnorm(qi)
+
+    ep = (dconst(-1), dconst(0), dconst(0))
+    eq = (dconst(x), dconst(y), dconst(0))
+    emr = (r[1]/nr, -r[0]/nr, dconst(0))
+    ems = (s[0]/ns, s[1]/ns, dconst(0))
+    eint = tuple(component/ni for component in qi)
+    omega = b*nr - a*P
+
+    waves_left = [
+        (p, dconst(a*P), ep),
+        (vneg(r), -b*nr, emr),
+        (qi, omega, eint),
+    ]
+    waves_right = [
+        (q, dconst(a*Q), eq),
+        (vneg(s), -a*ns, ems),
+        (vneg(qi), -omega, eint),
+    ]
+    vl = scalar_vertex_dual(waves_left, dconst(t))
+    vr = scalar_vertex_dual(waves_right, dconst(t))
+    return vl.derivative * vr.value
 
 # Reference values N_L'(0) from the Etapa 133 independent evaluator.
 samples = [
