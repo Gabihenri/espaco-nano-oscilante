@@ -20,7 +20,7 @@ def d(expr, n=1):
 # Iterative WKB solution of v'' + (k^2 + m^2 a^2 - a''/a)v = 0.
 W2 = (sp.Rational(3, 8)/OMEGA**2 * (d(OMEGA)/OMEGA)**2
       - sp.Rational(1, 4)/OMEGA**2 * d(OMEGA, 2)/OMEGA
-      - sp.Rational(1, 2)/OMEGA**2 * d(A, 2)/A)
+      - sp.Rational(1, 2)/OMEGA * d(A, 2)/A)
 W4 = (W2**2/(2*OMEGA)
       - d(W2, 2)/(4*OMEGA**2)
       + d(OMEGA, 2)*W2/(4*OMEGA**3)
