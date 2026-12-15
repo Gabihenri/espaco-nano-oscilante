@@ -36,7 +36,7 @@ assert recurrence == 0
 # O numerador angular de <G_uu> reduz a 2*pi*I1(eps).
 # A média final divide pelo volume 2*pi*I0(3 eps).
 weighted_Guu = eps * k**2 * I1 / sp.besseli(0, 3 * eps)
-assert weighted_Guu.subs(eps, sp.Rational(1, 10)).is_positive
+assert float(weighted_Guu.subs({eps: sp.Rational(1, 10), k: 1}).evalf()) > 0
 
 print("PASS: R*dV_gamma e uma derivada periodica; <R>_gamma = 0.")
 print("PASS: recorrencia de Bessel reduz a media de G_uu.")
