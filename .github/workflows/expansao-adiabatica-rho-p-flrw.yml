@@ -1,0 +1,21 @@
+name: Expansao adiatica explicita rho p ordens 0 2 4
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/expansao_adiabatica_rho_p_flrw.py"
+      - ".github/workflows/expansao-adiabatica-rho-p-flrw.yml"
+  workflow_dispatch:
+jobs:
+  adiabatic-kernels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependency
+        run: python -m pip install --upgrade pip mpmath
+      - name: Verify explicit adiabatic kernels
+        run: python verificadores/expansao_adiabatica_rho_p_flrw.py
