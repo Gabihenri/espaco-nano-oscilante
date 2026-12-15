@@ -18,18 +18,17 @@ Q2u = sp.factor(1+r**2+2*r*c)
 # Exact endpoint norms and positive lower bounds on [-1,1].
 assert sp.factor(Q2t.subs(c,1)-(cT-cL)**2/(cL+cT)**2) == 0
 assert sp.factor(Q2u.subs(c,-1)-(cT-cL)**2/(cL+cT)**2) == 0
-assert sp.factor(Q2t-(1-r)**2) == 2*r*(1-c)
-assert sp.factor(Q2u-(1-r)**2) == 2*r*(1+c)
+assert sp.simplify(Q2t-(1-r)**2-2*r*(1-c)) == 0
+assert sp.simplify(Q2u-(1-r)**2-2*r*(1+c)) == 0
 assert sp.factor(1-r-(cT-cL)/(cL+cT)) == 0
 # Thus Q_t and Q_u are nonzero uniformly on [-1,1] for fixed cT>cL>0.
 
 # At Q_s=0 the L/T denominators coincide, so the summed propagator
 # has no direction-dependent projector:
 DLs = sp.Integer(4)*cL**2
-DTs = sp.Integer(4)*cT**2
-# At zero spatial momentum the dispersion denominators are Omega^2,
-# independent of mode speed. For Omega_s=2*cL:
-DLs = DTs = 4*cL**2
+DTs = sp.Integer(4)*cL**2
+# At zero spatial momentum the dispersion denominators are Omega_s^2,
+# independent of mode speed. For Omega_s=2*cL, both equal 4*cL^2.
 assert sp.simplify(DLs-DTs) == 0
 
 # Nonresonant t/u denominators: verify endpoint bounds from Etapa 92.
