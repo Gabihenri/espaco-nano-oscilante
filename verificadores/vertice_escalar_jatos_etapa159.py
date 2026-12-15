@@ -38,8 +38,8 @@ def scalar_vertex3(waves, t):
         bracket = (
             2 * algebra.dot(ki, ei) * algebra.dot(ej, ek)
             + t * (
-                algebra.dot(ei, ej) * algebra.dot(ki, kk)
-                + algebra.dot(ei, ek) * algebra.dot(ki, kj)
+                algebra.dot(ei, ej) * algebra.dot(ki, ek)
+                + algebra.dot(ei, ek) * algebra.dot(ki, ej)
             )
         )
         # Multiplique pelo Dual primeiro: SymPy não deve tentar converter Dual.
