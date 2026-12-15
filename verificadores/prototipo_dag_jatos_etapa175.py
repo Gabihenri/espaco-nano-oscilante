@@ -63,6 +63,12 @@ class Expr:
 
     __rmul__ = __mul__
 
+    def __truediv__(self, other):
+        return Expr("div", (self, Expr.coerce(other)))
+
+    def sqrt(self):
+        return Expr("sqrt", (self,))
+
     def materialize(self):
         if self.op == "const":
             return self.args[0]
@@ -72,6 +78,10 @@ class Expr:
             return self.args[0].materialize() * self.args[1].materialize()
         if self.op == "neg":
             return -self.args[0].materialize()
+        if self.op == "div":
+            return self.args[0].materialize() / self.args[1].materialize()
+        if self.op == "sqrt":
+            return sp.sqrt(self.args[0].materialize())
         raise ValueError(self.op)
 
 
@@ -126,6 +136,39 @@ class LazyJet:
         return LazyJet(tuple(out))
 
     __rmul__ = __mul__
+
+    def inverse(self):
+        a = self.c
+        if a[0].op == "const" and sp.simplify(a[0].args[0]) == 0:
+            raise ZeroDivisionError("termo constante nulo")
+        b = [Expr.coerce(1) / a[0]]
+        for n in range(1, self.order + 1):
+            acc = Expr.coerce(0)
+            for k in range(1, n + 1):
+                acc = acc + a[k] * b[n-k]
+            b.append(-acc / a[0])
+        return LazyJet(tuple(b))
+
+    def __truediv__(self, other):
+        return self * self.coerce(other).inverse()
+
+    def sqrt(self):
+        a = self.c
+        if a[0].op == "const" and sp.simplify(a[0].args[0]) == 0:
+            raise ValueError("termo constante nulo")
+        b0 = a[0].sqrt()
+        b = [b0]
+        for n in range(1, self.order + 1):
+            acc = Expr.coerce(0)
+            for k in range(1, n):
+                acc = acc + b[k] * b[n-k]
+            b.append((a[n] - acc) / (2 * b0))
+        return LazyJet(tuple(b))
+
+    def derivative(self):
+        if self.order == 0:
+            return LazyJet((0,))
+        return LazyJet(tuple((k+1) * self.c[k+1] for k in range(self.order)))
 
     def materialize(self):
         return Jet(tuple(x.materialize() for x in self.c))
