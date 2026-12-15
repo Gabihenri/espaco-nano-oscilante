@@ -55,3 +55,29 @@ Cinco instantes interiores no intervalo \([-3,3]\), com \(h=2\times10^{-4}\). O 
 **Verificado numericamente:** concordância entre a extração real-espacial e a convolução Fourier para \(B\), e entre a derivada de cinco pontos e a expressão analítica para \(\dot B\), conforme resultados da CI.
 
 **Em aberto:** a discrepância total ADM–ação; a redução dessa discrepância módulo equações lineares; e a comparação das fronteiras temporais sob as mesmas condições variacionais. O teste não demonstra equivalência completa nem descarta termos de fronteira em outros setores.
+
+
+## 6. Resultados da CI
+
+Execução \`49670402351\`: três testes concluídos com sucesso.
+
+Em ambas as tríades e nos cinco instantes:
+- \(B_{\rm real}\) concorda com a convolução Fourier com erro relativo máximo da ordem de \(4.5\times10^{-16}\);
+- a derivada centrada de cinco pontos concorda com \(\dot B\) analítico com erro relativo máximo observado \(4.90\times10^{-9}\).
+
+Alguns exemplos:
+- 90°, \(t=0.3\): \(B=-5.5042362682\times10^{-9}\), \(\dot B=-2.9425907037\times10^{-8}\);
+- 45°, \(t=0.3\): \(B=1.8088884062\times10^{-9}\), \(\dot B=7.4727912686\times10^{-9}\).
+
+No controle de fronteira para a tríade de 90°:
+\[
+B(-3)=5.8821315009\times10^{-12},\qquad
+B(3)=2.9458110049\times10^{-9}.
+\]
+Logo, \(B\) não é identicamente nulo nos extremos escolhidos. Ao integrar \(B\dot h\) por partes, surge \([Bh]_{-3}^{3}\). Esse termo só pode ser omitido sob condições de fronteira apropriadas para a variação e para a equivalência entre ações; não deve ser descartado apenas por conveniência algébrica.
+
+## 7. Conclusão
+
+A contribuição temporal \(-\dot B\) foi confirmada por uma extração real-espacial independente e por diferenciação numérica de cinco pontos. Portanto, a implementação de \(B\) e sua derivada analítica não explicam o resíduo subpercentual anterior.
+
+O resultado de fronteira é uma cautela variacional concreta, não a identificação da origem do resíduo: com \(\delta h=0\) nas extremidades, o termo de fronteira não altera as equações de Euler–Lagrange, embora permaneça na relação entre os funcionais de ação. A discrepância entre as fontes ADM e variacional continua em aberto e exige comparação sob condições de contorno explicitamente fixadas.
