@@ -60,3 +60,28 @@ A diferença entre estados cancela os contratermos locais comuns, mas não fixa 
 - Não há ação covariante do setor nano-oscilante.
 - Os limites numéricos testam apenas o fundo, massa, perfil gaussiano e parâmetros indicados.
 
+
+## 6. Resultados e CI
+
+A execução final **49634486670** foi aprovada: [GitHub Actions](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49634486670).
+
+Na malha mais fina \(K=20,\Delta k=0.025\), as diferenças estado–referência foram:
+
+| \(b\) | \(\theta\) | \(\Delta\rho\) | \(\Delta p\) |
+|---:|---:|---:|---:|
+| 0.1 | \(0\) | \(+8.648686\times10^{-3}\) | \(+4.146104\times10^{-3}\) |
+| 0.1 | \(\pi/2\) | \(+1.468253\times10^{-3}\) | \(+8.880219\times10^{-3}\) |
+| 0.1 | \(\pi\) | \(-7.729165\times10^{-3}\) | \(-3.766597\times10^{-3}\) |
+| 0.3 | \(0\) | \(+2.882000\times10^{-2}\) | \(+1.360112\times10^{-2}\) |
+| 0.3 | \(\pi/2\) | \(+7.192793\times10^{-3}\) | \(+2.793306\times10^{-2}\) |
+| 0.3 | \(\pi\) | \(-2.054431\times10^{-2}\) | \(-1.018555\times10^{-2}\) |
+
+O maior erro relativo da malha nominal \(\Delta k=0.05\), comparada à malha \(\Delta k=0.025\), foi \(1.385\times10^{-5}\), abaixo do limite \(2\times10^{-3}\). O maior erro da malha mais grosseira \(\Delta k=0.1\) foi \(1.131\times10^{-4}\).
+
+Para os cortes \(K=12,16,20,24,32\), comparados a \(K=40\), a maior diferença relativa entre todos os estados e componentes foi \(1.786\times10^{-15}\) (em \(K=12\)). O perfil de excitação no corte 12 vale:
+\[
+|\beta_{12}|_{\max}=0.3e^{-36}\simeq6.98\times10^{-17}.
+\]
+Os Wronskianos tiveram erro máximo da ordem de \(2.44\times10^{-15}\).
+
+A primeira execução da CI falhou antes de executar o cálculo, por erro de sintaxe na formatação de uma mensagem do verificador. O erro foi corrigido; a execução final acima executou todos os controles e passou. Isso foi falha de instrumentação, não divergência numérica.
