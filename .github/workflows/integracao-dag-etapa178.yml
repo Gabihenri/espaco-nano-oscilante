@@ -1,5 +1,5 @@
 name: Polarizações e produtos escalares DAG — Etapa 178
-run-name: Validação DAG de polarizações e contrações
+run-name: Etapa 178 — execução após revisão do verificador
 
 on:
   push:
