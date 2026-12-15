@@ -59,8 +59,13 @@ def wronskian(x, xp, y, yp):
     return x*yp - xp*y
 
 def main():
-    # By construction C2, C4 and C6 are the successive Riccati
-    # coefficients; W^(2n)=-C_(2n)/(2 omega) cancels each one.
+    # Exact symbolic checks that each recursively defined coefficient vanishes.
+    for residual in (C2 + 2*OMEGA*W2,
+                     C4 + 2*OMEGA*W4,
+                     C6 + 2*OMEGA*W6):
+        if sp.simplify(residual) != 0:
+            raise AssertionError("Adiabatic Riccati coefficient did not cancel")
+    # W^(2n)=-C_(2n)/(2 omega) cancels each successive coefficient.
     v4, vp4, w4 = initial_data(F4)
     v6, vp6, w6 = initial_data(F6)
     alpha = wronskian(v6, vp6, np.conjugate(v4), np.conjugate(vp4))/1j
