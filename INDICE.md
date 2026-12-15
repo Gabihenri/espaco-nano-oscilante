@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 202 — Auditoria geométrica independente do setor tensorial](diario_de_pesquisa/2026-12-15-etapa-202.md)
+- [Fundamento — equação geométrica ADM e projetor TT](fundamentos/auditoria-geometrica-tensorial-etapa202.md)
 - [Etapa 201 — Resposta tensorial da ação ADM completa hQQ](diario_de_pesquisa/2026-12-15-etapa-201.md)
 - [Fundamento — resposta tensorial ADM completa](fundamentos/resposta-tensorial-adm-etapa201.md)
 - [Etapa 200 — Ação ADM completa tensor–escalar–escalar](diario_de_pesquisa/2026-12-15-etapa-200.md)
