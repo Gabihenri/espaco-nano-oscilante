@@ -64,7 +64,7 @@ cubic = sp.simplify(
 expected_cubic = -I*sp.Float(
     "0.12518782713848707719529014671745784431838246281263638",80
 )
-assert abs(complex(sp.N(cubic-expected_cubic,50))) < 1e-45
+assert sp.N(sp.Abs(cubic-expected_cubic),60) < sp.Float("1e-45",60)
 
 print("General on-shell V_L =", sp.factor(expected))
 print("For a^2=1/3: V_L =", sp.factor(expected_a))
