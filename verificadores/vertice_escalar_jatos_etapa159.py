@@ -70,6 +70,16 @@ def compare_numeric(coefficients):
     numeric = load("numeric_signed_etapa156", source)
     mp.mp.dps = 75
     checks = []
+    # Checagem pontual da nova derivada angular dual contra a rotina
+    # histórica mp.diff(theta), sem usá-la no cálculo dos coeficientes.
+    for z in (mp.mpf("0.1"), mp.mpf("0.3")):
+        dual_value = numeric.F(z)
+        nested_value = numeric.F_nested_reference(z)
+        discrepancy = abs(dual_value - nested_value)
+        if discrepancy > mp.mpf("1e-55"):
+            raise AssertionError(("derivada angular dual vs referência", z, discrepancy))
+        print(f"  checagem dual(theta) em z={z}: erro={mp.nstr(discrepancy, 8)}", flush=True)
+
     for power, jet_index in ((4, 2), (6, 3), (8, 4)):
         exact_jet = coefficients[jet_index]
         numeric_value = mp.diff(numeric.F, mp.mpf(0), power) / mp.factorial(power)
