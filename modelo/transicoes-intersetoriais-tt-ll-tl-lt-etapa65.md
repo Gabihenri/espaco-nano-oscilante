@@ -55,3 +55,10 @@ A tentativa de automatizar alguns reversos na mesma execução excedeu o tempo d
 ## Próxima etapa
 
 Auditar cada reverso com convenções físicas de momento e polarização consistentes; em seguida completar a matriz de nove canais, impondo Bose apenas depois de verificar explicitamente as relações angulares.
+
+
+## Correção posterior — auditoria cinemática da etapa 66
+
+**As 12 amplitudes mistas desta etapa ficam invalidadas.** Nos estados TL e LT, os dois momentos espaciais foram construídos com módulos diferentes k e p. Para um estado de centro de massa de duas partículas, os momentos devem ser p e −p, com o mesmo módulo, ainda que as velocidades e energias individuais sejam diferentes. A lista de quatro pernas usada na etapa 65, portanto, não satisfazia conservação do momento espacial. O montador de diagramas não detectava essa inconsistência por conta própria.
+
+Não usar os zeros, não zeros, nem relações inferidas desta etapa como elementos físicos da matriz. O recálculo com cinemática correta começa em modelo/correcao-cinematica-mistos-etapa66.md.
