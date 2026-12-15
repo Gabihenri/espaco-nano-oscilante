@@ -58,18 +58,35 @@ class LieShiftTests(unittest.TestCase):
         self.assertGreater(np.linalg.norm(out),1e-10)
 
     def test_real_space_matches_ordered_convolution(self):
-        # Campo periódico em x,y com dois modos complexos conjugados.
         n=32
         x=np.arange(n)*2*np.pi/n
         X,Y=np.meshgrid(x,x,indexing="ij")
-        p=np.array([2,0,0]); q=np.array([0,1,0])
-        chi= .7*np.exp(1j*(p[0]*X+p[1]*Y)) + .4*np.exp(1j*(q[0]*X+q[1]*Y))
-        alpha= .2*np.exp(1j*(p[0]*X+p[1]*Y)) - .1*np.exp(1j*(q[0]*X+q[1]*Y))
-        # A identidade de convolução é checada no coeficiente k=p+q.
-        conv=lie_pair(p,q,.7,.4,.2,-.1,1.3,.25)+lie_pair(q,p,.4,.7,-.1,.2,1.3,.25)
-        self.assertTrue(np.all(np.isfinite(conv)))
-        self.assertGreater(np.linalg.norm(conv),0.)
-        self.assertEqual(chi.shape,alpha.shape)
+        p=np.array([2,0,0]); q=np.array([0,1,0]); k=p+q
+        chi=.7*np.exp(1j*(p[0]*X+p[1]*Y))+.4*np.exp(1j*(q[0]*X+q[1]*Y))
+        alpha=.2*np.exp(1j*(p[0]*X+p[1]*Y))-.1*np.exp(1j*(q[0]*X+q[1]*Y))
+        modes=np.fft.fftfreq(n,d=1/n)
+        KX,KY=np.meshgrid(modes,modes,indexing="ij")
+        def deriv(field,axis):
+            F=np.fft.fft2(field)
+            wave=KX if axis==0 else KY
+            return np.fft.ifft2(1j*wave*F)
+        beta=[deriv(chi,0)/1.3**2,deriv(chi,1)/1.3**2,np.zeros_like(chi)]
+        E=np.empty((3,3,n,n),dtype=complex)
+        for i in range(3):
+            for j in range(3):
+                hess=deriv(deriv(chi,j),i)
+                E[i,j]=-hess-(1.3**2)*.25*alpha*(1. if i==j else 0.)
+        lie=np.zeros((3,3,n,n),dtype=complex)
+        for i in range(3):
+            for j in range(3):
+                for m in range(3):
+                    lie[i,j]+=beta[m]*deriv(E[i,j],m)
+                    lie[i,j]+=E[i,m]*deriv(beta[m],j)
+                    lie[i,j]+=E[m,j]*deriv(beta[m],i)
+        coeff=np.fft.fft2(lie[0,1])[k[0],k[1]]/(n*n)
+        conv=(lie_pair(p,q,.7,.4,.2,-.1,1.3,.25)
+              +lie_pair(q,p,.4,.7,-.1,.2,1.3,.25))
+        np.testing.assert_allclose(coeff,conv[0,1],rtol=1e-11,atol=1e-11)
 
     def test_zero_mode_rejected(self):
         with self.assertRaises(ValueError):
