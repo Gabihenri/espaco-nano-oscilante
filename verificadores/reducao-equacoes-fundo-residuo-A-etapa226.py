@@ -57,9 +57,9 @@ class Stage226Tests(unittest.TestCase):
 
     def test_reduced_residual_has_independent_mode_velocity_terms(self):
         for expr in REDUCED.values():
-            self.assertNotEqual(sp.factor(expr.coeff(Qpd,Qq)),0)
-            self.assertNotEqual(sp.factor(expr.coeff(Qp,Qqd)),0)
-            self.assertNotEqual(sp.factor(expr.coeff(Qpd,Qqd)),0)
+            self.assertNotEqual(sp.factor(sp.expand(expr).coeff(Qpd,Qq)),0)
+            self.assertNotEqual(sp.factor(sp.expand(expr).coeff(Qp,Qqd)),0)
+            self.assertNotEqual(sp.factor(sp.expand(expr).coeff(Qpd,Qqd)),0)
 
     def test_reduction_is_exact_substitution(self):
         for name in ('90deg','45deg'):
