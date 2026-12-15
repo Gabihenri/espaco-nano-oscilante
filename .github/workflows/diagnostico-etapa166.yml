@@ -1,0 +1,28 @@
+name: Diagnóstico numérico Etapa 166
+
+on:
+  push:
+    paths:
+      - "verificadores/diagnostico_tempos_etapa166.py"
+      - ".github/workflows/diagnostico-etapa166.yml"
+      - "verificadores/comparacao_numerica_assinada_etapa156.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico-numerico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependência
+        run: python -m pip install --upgrade pip mpmath
+      - name: Medir comparação dual/aninhada e coeficientes
+        run: python -u verificadores/diagnostico_tempos_etapa166.py
