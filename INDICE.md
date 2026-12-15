@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 215 — Derivada analítica de B e resíduo ADM–ação](diario_de_pesquisa/2026-12-15-etapa-215.md)
+- [Fundamento — derivada analítica do coeficiente B](fundamentos/derivada-analitica-B-etapa215.md)
 - [Etapa 214 — Kernels explícitos de Fourier ADM versus ação](diario_de_pesquisa/2026-12-15-etapa-214.md)
 - [Fundamento — reconstrução dos kernels de Fourier](fundamentos/kernels-Fourier-ADM-acao-etapa214.md)
 - [Etapa 213 — Diagnóstico por blocos da discrepância ADM–ação](diario_de_pesquisa/2026-12-15-etapa-213.md)
