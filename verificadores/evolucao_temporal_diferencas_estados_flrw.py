@@ -1,25 +1,14 @@
 #!/usr/bin/env python3
-"""Time evolution and conservation of differences between FLRW quantum states.
-
-The common adiabatic subtraction cancels between states. We therefore
-integrate the exact state-minus-reference mode stress integrands directly.
-Background: a(eta)=eta**2, m=1, eta in [1, 2].
-"""
+"""Time evolution and analytic conservation of FLRW state differences."""
 import numpy as np
 from scipy.integrate import simpson
 
 from integral_renormalizada_escalar_flrw import integrate_modes
 
-K_MAX = 20.0
-DK = 0.05
-ETA_MIN = 1.0
-ETA_MAX = 2.0
-K_C = 2.0
-STATES = tuple(
-    (b, phase)
-    for b in (0.1, 0.3)
-    for phase in (0.0, np.pi / 2.0, np.pi)
-)
+K_MAX, DK = 20.0, 0.05
+ETA_MIN, ETA_MAX, K_C = 1.0, 2.0, 2.0
+STATES = tuple((b, ph) for b in (0.1, 0.3)
+               for ph in (0.0, np.pi / 2.0, np.pi))
 
 
 def bogoliubov(y, ks, amplitude, phase):
@@ -27,140 +16,143 @@ def bogoliubov(y, ks, amplitude, phase):
     v, vp = y[:nk], y[nk:]
     beta = amplitude * np.exp(-(ks / K_C) ** 2) * np.exp(1j * phase)
     alpha = np.sqrt(1.0 + np.abs(beta) ** 2)
-    vt = alpha * v + beta * np.conjugate(v)
-    vpt = alpha * vp + beta * np.conjugate(vp)
-    return np.concatenate((vt, vpt))
+    return np.concatenate((alpha*v + beta*np.conjugate(v),
+                           alpha*vp + beta*np.conjugate(vp)))
 
 
-def exact_integrands(eta, ks, y):
+def exact_integrands_and_rho_derivative(eta, ks, y):
     nk = len(ks)
     v, vp = y[:nk], y[nk:]
     a = eta**2
     h = 2.0 / eta
     omega2 = ks**2 + a**2
     c = ks**2 / 3.0 + a**2
-    covd = vp - h * v
-    prefactor = ks**2 / (4.0 * np.pi**2 * a**4)
-    rho = prefactor * (np.abs(covd)**2 + omega2 * np.abs(v)**2)
-    pressure = prefactor * (np.abs(covd)**2 - c * np.abs(v)**2)
-    return rho, pressure
-
-
-def state_difference(eta, ks, y_reference, amplitude, phase):
-    y_state = bogoliubov(y_reference, ks, amplitude, phase)
-    rho_ref, p_ref = exact_integrands(eta, ks, y_reference)
-    rho_state, p_state = exact_integrands(eta, ks, y_state)
-    return (
-        float(simpson(rho_state - rho_ref, x=ks)),
-        float(simpson(p_state - p_ref, x=ks)),
+    pref = ks**2 / (4.0 * np.pi**2 * a**4)
+    q = vp - h*v
+    # v''=-(k^2+a^2-a''/a)v and q'=v''-H'v-Hv'.
+    vpp = -(ks**2 + eta**4 - 2.0/eta**2)*v
+    hp = -2.0/eta**2
+    qp = vpp - hp*v - h*vp
+    rho_core = np.abs(q)**2 + omega2*np.abs(v)**2
+    pressure_core = np.abs(q)**2 - c*np.abs(v)**2
+    omega2p = 4.0*eta**3
+    rho_core_p = (
+        2.0*np.real(qp*np.conjugate(q))
+        + omega2p*np.abs(v)**2
+        + 2.0*omega2*np.real(vp*np.conjugate(v))
     )
+    # d(a^-4)/deta = -4 H_conf a^-4.
+    rho = pref*rho_core
+    pressure = pref*pressure_core
+    rho_prime = pref*(rho_core_p - 4.0*h*rho_core)
+    return rho, pressure, rho_prime
+
+
+def state_difference(eta, ks, yref, amplitude, phase):
+    ys = bogoliubov(yref, ks, amplitude, phase)
+    rr, pr, dr = exact_integrands_and_rho_derivative(eta, ks, yref)
+    rs, ps, ds = exact_integrands_and_rho_derivative(eta, ks, ys)
+    return tuple(float(simpson(s-r, x=ks))
+                 for s, r in ((rs, rr), (ps, pr), (ds, dr)))
 
 
 def calculate_history(n_time):
-    ks, sol, _ = integrate_modes(
-        K_MAX, DK, ETA_MAX, dense_output=True
-    )
+    ks, sol, _ = integrate_modes(K_MAX, DK, ETA_MAX, dense_output=True)
     etas = np.linspace(ETA_MIN, ETA_MAX, n_time)
-    history = {}
-    max_wronskian = 0.0
+    history, max_w = {}, 0.0
     for b, phase in STATES:
-        drhos, dpressures = [], []
+        rho, pressure, rho_prime = [], [], []
         for eta in etas:
             y = sol.sol(eta)
             nk = len(ks)
             v, vp = y[:nk], y[nk:]
-            w = v * np.conjugate(vp) - np.conjugate(v) * vp
-            max_wronskian = max(
-                max_wronskian, float(np.max(np.abs(w - 1j)))
-            )
-            drho, dp = state_difference(eta, ks, y, b, phase)
-            drhos.append(drho)
-            dpressures.append(dp)
-        history[(b, phase)] = (
-            np.asarray(drhos), np.asarray(dpressures)
-        )
-    return etas, history, max_wronskian
+            w = v*np.conjugate(vp) - np.conjugate(v)*vp
+            max_w = max(max_w, float(np.max(np.abs(w-1j))))
+            dr, dp, drp = state_difference(eta, ks, y, b, phase)
+            rho.append(dr); pressure.append(dp); rho_prime.append(drp)
+        history[(b, phase)] = tuple(np.asarray(z) for z in
+                                    (rho, pressure, rho_prime))
+    return etas, history, max_w
 
 
-def conservation_error(etas, history):
-    hconf = 2.0 / etas
-    worst = 0.0
-    per_state = {}
-    for key, (rho, pressure) in history.items():
-        derivative = np.gradient(rho, etas, edge_order=2)
-        term_a = derivative
-        term_b = 3.0 * hconf * (rho + pressure)
-        residual = term_a + term_b
-        scale = np.maximum(
-            np.maximum(np.abs(term_a), np.abs(term_b)), 1e-14
-        )
-        # Exclude endpoints where one-sided differentiation is less accurate.
-        rel = np.abs(residual[2:-2]) / scale[2:-2]
-        value = float(np.max(rel))
-        per_state[key] = value
-        worst = max(worst, value)
+def residuals(etas, history):
+    h = 2.0/etas
+    worst, per_state = 0.0, {}
+    for key, (rho, pressure, rho_prime) in history.items():
+        term = 3.0*h*(rho+pressure)
+        residual = rho_prime + term
+        scale = np.maximum(np.maximum(np.abs(rho_prime), np.abs(term)), 1e-14)
+        rel = float(np.max(np.abs(residual)/scale))
+        per_state[key] = rel
+        worst = max(worst, rel)
     return worst, per_state
 
 
+def finite_difference_residual(etas, history):
+    h = 2.0/etas
+    worst = 0.0
+    for rho, pressure, _ in history.values():
+        derivative = np.gradient(rho, etas, edge_order=2)
+        term = 3.0*h*(rho+pressure)
+        scale = np.maximum(np.maximum(np.abs(derivative), np.abs(term)), 1e-14)
+        rel = np.abs(derivative+term)/scale
+        worst = max(worst, float(np.max(rel[2:-2])))
+    return worst
+
+
 def main():
-    print("State-difference evolution on a(eta)=eta^2, m=1")
-    print(f"eta=[{ETA_MIN},{ETA_MAX}], K={K_MAX}, dk={DK}, k_c={K_C}")
-    print("Common adiabatic subtraction cancels; exact differences integrated.")
+    print("State-difference evolution: a(eta)=eta^2, m=1, eta in [1,2]")
+    print(f"K={K_MAX}, dk={DK}, Gaussian beta with kc={K_C}")
+    ec, hc, wc = calculate_history(81)
+    ef, hf, wf = calculate_history(161)
+    if not np.array_equal(ec, ef[::2]):
+        raise AssertionError("Temporal grids are not nested")
 
-    etas_coarse, coarse, w1 = calculate_history(81)
-    etas_fine, fine, w2 = calculate_history(161)
-    if not np.array_equal(etas_coarse, etas_fine[::2]):
-        raise AssertionError("Time grids are not nested as expected")
+    analytic_max, per_state = residuals(ef, hf)
+    fd_coarse = finite_difference_residual(ec, hc)
+    fd_fine = finite_difference_residual(ef, hf)
+    print(f"Maximum Wronskian error: {max(wc,wf):.3e}")
+    print(f"Analytic conservation residual (relative): {analytic_max:.3e}")
+    print(f"Finite-difference residual, 81 points: {fd_coarse:.3e}")
+    print(f"Finite-difference residual, 161 points: {fd_fine:.3e}")
+    for key, value in per_state.items():
+        print(f"  analytic b={key[0]:.1f}, theta={key[1]/np.pi:.2f}pi: {value:.3e}")
 
-    err_coarse, _ = conservation_error(etas_coarse, coarse)
-    err_fine, per_state = conservation_error(etas_fine, fine)
-    print(f"Max Wronskian error: {max(w1,w2):.3e}")
-    print(f"Max relative conservation residual, 81 points: {err_coarse:.3e}")
-    print(f"Max relative conservation residual, 161 points: {err_fine:.3e}")
-    print("Per-state fine-grid conservation residuals:")
-    for (b, phase), value in per_state.items():
-        print(f"  b={b:.1f}, theta={phase/np.pi:.2f}pi: {value:.3e}")
-
-    # Check that every state difference is resolved and evolves.
-    for key, (rho, pressure) in fine.items():
-        if max(np.max(np.abs(rho)), np.max(np.abs(pressure))) < 1e-8:
-            raise AssertionError(f"Unresolved state difference: {key}")
-        if np.ptp(rho) < 1e-8 or np.ptp(pressure) < 1e-8:
-            raise AssertionError(f"Expected temporal evolution not resolved: {key}")
-
-    # Nested-grid interpolation-free comparison at shared eta values.
     max_time_refinement = 0.0
     for key in STATES:
-        for idx, name in ((0, "rho"), (1, "p")):
-            coarse_values = coarse[key][idx]
-            fine_values = fine[key][idx][::2]
-            scale = max(float(np.max(np.abs(fine_values))), 1e-12)
-            rel = float(np.max(np.abs(coarse_values - fine_values)) / scale)
+        for idx, label in ((0, "rho"), (1, "p")):
+            cvals, fvals = hc[key][idx], hf[key][idx][::2]
+            scale = max(float(np.max(np.abs(fvals))), 1e-12)
+            rel = float(np.max(np.abs(cvals-fvals))/scale)
             max_time_refinement = max(max_time_refinement, rel)
-            print(f"TIME GRID {key} {name}: relative difference={rel:.3e}")
+            print(f"TIME GRID {key} {label}: {rel:.3e}")
 
-    if max(w1, w2) > 1e-8:
+    if max(wc,wf) > 1e-8:
         raise AssertionError("Canonical Wronskian condition failed")
-    if err_fine > 2e-2:
-        raise AssertionError(f"Conservation residual too large: {err_fine:.3e}")
-    if err_fine >= err_coarse:
-        raise AssertionError("Conservation residual did not improve on refinement")
+    if analytic_max > 2e-8:
+        raise AssertionError(f"Analytic conservation failed: {analytic_max:.3e}")
+    if fd_fine >= fd_coarse:
+        raise AssertionError("Finite-difference diagnostic did not improve")
     if max_time_refinement > 2e-3:
         raise AssertionError(f"Time-grid refinement failed: {max_time_refinement:.3e}")
+    for key, (rho, pressure, _) in hf.items():
+        if np.ptp(rho) < 1e-8 or np.ptp(pressure) < 1e-8:
+            raise AssertionError(f"Temporal evolution unresolved: {key}")
 
-    print("\nSelected temporal samples (fine grid):")
+    print("\nSelected samples:")
     for target in (1.0, 1.2, 1.5, 2.0):
-        i = int(np.argmin(np.abs(etas_fine - target)))
-        print(f"eta={etas_fine[i]:.2f}")
+        i = int(np.argmin(np.abs(ef-target)))
+        print(f"eta={ef[i]:.2f}")
         for key in STATES:
-            rho, pressure = fine[key]
+            rho, pressure, _ = hf[key]
             print(f"  b={key[0]:.1f}, theta={key[1]/np.pi:.2f}pi: "
-                  f"delta_rho={rho[i]:+.8e}, delta_p={pressure[i]:+.8e}")
+                  f"delta_rho={rho[i]:+.9e}, delta_p={pressure[i]:+.9e}, "
+                  f"w_delta={pressure[i]/rho[i]:+.7f}")
 
-    print("\nPASS: time evolution, nested-grid refinement, canonical Wronskian,")
-    print("      and relative conservation residual improve with refinement.")
-    print("LIMIT: one prescribed FLRW background and selected Gaussian states;")
-    print("       no exact Hadamard proof, absolute vacuum energy, or backreaction.")
+    print("\nPASS: analytic conservation, Wronskian, temporal-grid refinement,")
+    print("      and finite-difference residual improvement.")
+    print("LIMIT: fixed FLRW background and chosen Gaussian states; no backreaction.")
+    print("LIMIT: finite-time WKB4 reference is not proved exactly Hadamard.")
 
 
 if __name__ == "__main__":
