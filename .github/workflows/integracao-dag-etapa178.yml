@@ -1,0 +1,30 @@
+name: Polarizações e produtos escalares DAG — Etapa 178
+run-name: Validação DAG de polarizações e contrações
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/integracao_dag_polarizacoes_etapa178.py"
+      - ".github/workflows/integracao-dag-etapa178.yml"
+      - "verificadores/prototipo_dag_jatos_etapa175.py"
+      - "verificadores/jatos_cinematicos_u_etapa152.py"
+      - "verificadores/vertices_fisicos_jatos_etapa154.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  polarization-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar SymPy
+        run: python -m pip install sympy
+      - name: Comparar vetores, polarizações e produtos escalares
+        run: python -u verificadores/integracao_dag_polarizacoes_etapa178.py
