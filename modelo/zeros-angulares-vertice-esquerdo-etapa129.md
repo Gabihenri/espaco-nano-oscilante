@@ -51,7 +51,7 @@ Para qualquer escolha dos coeficientes, \(\sin\delta=0\) dá zeros de \(V_L\) em
 
 Em \(\delta=0\),
 \[
-H(1)=-2(a^2+1)c_1+(2a^2-4)c_2.
+H(1)=-2(a^2+1)c_1+(a^2-3)c_2.
 \]
 Para \(a^2=1/3\), \(H(1)=-\frac83(c_1+c_2)\). Logo, se \(c_1+c_2\ne0\), o zero em \(\delta=0\) é genericamente simples, pois \(\sin\delta\sim\delta\) e os demais fatores são não nulos.
 
