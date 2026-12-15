@@ -57,7 +57,7 @@ O resíduo \(\big||\alpha|^2-|\beta|^2-1\big|\) permaneceu abaixo de \(2\times10
 
 ## 5. Interpretação
 
-**Demonstrado numericamente para este pulso e esta faixa:** a aproximação de Born reproduz o módulo do coeficiente de Bogoliubov com erro inferior a 1% para \(b=0.01\), e inferior a 5% para \(b=0.05\), na faixa \(0.25\le q\le2\). A identidade canônica é preservada pela integração dentro da tolerância dos testes.
+**Demonstrado numericamente para este pulso e esta faixa:** a aproximação de Born reproduz o coeficiente complexo de Bogoliubov (incluindo a fase) com erro inferior a 1% para \(b=0.01\), e inferior a 5% para \(b=0.05\), na faixa \(0.25\le q\le2\). A identidade canônica é preservada pela integração dentro da tolerância dos testes.
 
 **Aproximação:** a discrepância absoluta entre a solução numérica e Born apresenta comportamento compatível com termo omitido de ordem \(b^2\) no regime fraco. A validade não é uniforme em \(q\): na cauda UV, o valor de \(\beta\) é muito pequeno e o erro relativo deixa de ser uma métrica estável.
 
