@@ -63,13 +63,16 @@ def main():
 
     worst_cons=max(x[2] for x in fine.values())
     worst_norm=max(x[3] for x in fine.values())
-    max_stepdiff=0.0
-    max_griddiff=0.0
+    max_step_abs=0.0
+    max_grid_abs=0.0
+    signal_scale=max(max(abs(x[idx]) for x in fine.values())
+                     for idx in (0,1))
     for key,val in fine.items():
         for idx in (0,1):
-            scale=max(abs(val[idx]),1e-11)
-            max_stepdiff=max(max_stepdiff,abs(val[idx]-refined[key][idx])/scale)
-            max_griddiff=max(max_griddiff,abs(val[idx]-coarse[key][idx])/scale)
+            max_step_abs=max(max_step_abs,abs(val[idx]-refined[key][idx]))
+            max_grid_abs=max(max_grid_abs,abs(val[idx]-coarse[key][idx]))
+    max_stepdiff=max_step_abs/signal_scale
+    max_griddiff=max_grid_abs/signal_scale
 
     # Representative trajectory b=.1, theta=0.
     print("Representative trajectory b=0.1, theta=0:")
@@ -81,8 +84,10 @@ def main():
     print(f"Maximum analytic continuity residual: {worst_cons:.3e}")
     print(f"Maximum excited-state Wronskian/Bogoliubov error: {worst_norm:.3e}")
     print(f"Reference Wronskian fine/refined: {wf:.3e}/{wr:.3e}")
-    print(f"Relative change max_step reduced by factor four: {max_stepdiff:.3e}")
-    print(f"Relative change dk=.05 -> .025: {max_griddiff:.3e}")
+    print(f"Maximum absolute change under max_step refinement: {max_step_abs:.3e}")
+    print(f"Maximum absolute change under dk refinement: {max_grid_abs:.3e}")
+    print(f"Changes normalized by global signal scale {signal_scale:.3e}: "
+          f"ODE={max_stepdiff:.3e}, grid={max_griddiff:.3e}")
 
     if max(wf,wr,worst_norm)>2e-8:
         raise AssertionError("Wronskian or canonical normalization failed")
