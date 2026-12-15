@@ -17,7 +17,7 @@ g4_coeff = sp.Rational(2, 1) / (Lambda4_over_b * Z**2)
 Lambda3 = sp.simplify((1/g3_coeff)**sp.Rational(1, 2))
 Lambda4 = sp.simplify((1/g4_coeff)**sp.Rational(1, 4))
 
-assert sp.simplify(Lambda3**4 - sp.Rational(100,4)*Z**sp.Rational(3,2)) == 0
+assert sp.simplify(Lambda3**2 - sp.Rational(100,4)*Z**sp.Rational(3,2)) == 0
 assert sp.simplify(Lambda4**4 - sp.Rational(100,2)*Z**2) == 0
 
 eps = sp.Rational(1, 10**6)  # b^(1/4)/M_Pl
