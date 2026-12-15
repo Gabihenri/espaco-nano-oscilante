@@ -92,7 +92,8 @@ def grid_extrinsic_source(t,p,q,sp,sq,e):
     for i in range(3):
         for j in range(3):
             for m in range(3):
-                Z[i,j]+=2*X[i,m]*X[m,j]-trX*X[i,j]
+                Z[i,j]+=2*X[i,m]*X[m,j]
+            Z[i,j]-=trX*X[i,j]
             Z[i,j]+=H*alpha*X[i,j]
             Z[i,j]*=a*a
     kout=p+q
