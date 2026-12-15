@@ -95,9 +95,9 @@ No canal \(s\), \(\mathbf Q_s=0\). A perna interna não possui derivada espacial
 
 Nos canais \(t,u\), \(\Omega=0\), \(Q^2=2k^2\). A corrente interna é puramente longitudinal para essa geometria; suas projeções transversais, tanto no plano como na direção \(z\), anulam-se. Em cada canal:
 \[
-V_{3,L}^{(1)}=\frac{112\sqrt5}{2025}i\sqrt{\frac{k^4}{b}},
+V_{3,L}^{(1)}=\frac{112\sqrt5}{2025}i\frac{k^3}{\sqrt b},
 \qquad
-V_{3,L}^{(2)}=-\frac{112\sqrt5}{2025}i\sqrt{\frac{k^4}{b}},
+V_{3,L}^{(2)}=-\frac{112\sqrt5}{2025}i\frac{k^3}{\sqrt b},
 \]
 quando os fatores dimensionais são restaurados, isto é, cada vértice escala como \(k^3/\sqrt b\). O denominador longitudinal é
 \[
