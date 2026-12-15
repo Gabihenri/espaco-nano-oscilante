@@ -45,7 +45,7 @@ def beta_born(q, b):
 def relative_error(q, b, extent=10.0):
     _, beta = solve_bogoliubov(q, b, extent=extent)
     born = beta_born(q, b)
-    return abs(abs(beta)-born)/abs(beta), abs(beta), born
+    return abs(beta-born)/abs(beta), abs(beta), born
 
 
 class TestBornAgainstExact(unittest.TestCase):
@@ -65,8 +65,8 @@ class TestBornAgainstExact(unittest.TestCase):
         q = 1.0
         _, beta1 = solve_bogoliubov(q, 0.005)
         _, beta2 = solve_bogoliubov(q, 0.010)
-        d1 = abs(abs(beta1)-beta_born(q, 0.005))
-        d2 = abs(abs(beta2)-beta_born(q, 0.010))
+        d1 = abs(beta1-beta_born(q, 0.005))
+        d2 = abs(beta2-beta_born(q, 0.010))
         self.assertGreater(d2/d1, 3.2)
         self.assertLess(d2/d1, 4.8)
 
