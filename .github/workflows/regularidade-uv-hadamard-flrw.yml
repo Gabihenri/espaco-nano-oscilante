@@ -1,0 +1,21 @@
+name: Regularidade UV e estados adiabaticos FLRW
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/regularidade_uv_hadamard_flrw.py"
+      - ".github/workflows/regularidade-uv-hadamard-flrw.yml"
+  workflow_dispatch:
+jobs:
+  uv-regularity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy scipy
+      - name: Check WKB UV expansion and excitation integrals
+        run: python verificadores/regularidade_uv_hadamard_flrw.py
