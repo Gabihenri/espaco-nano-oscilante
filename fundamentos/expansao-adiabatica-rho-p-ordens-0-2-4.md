@@ -92,6 +92,25 @@ quando os kernels são derivados e reexpandidos consistentemente. O verificador 
 
 Também testa a expansão: constrói uma família local em que \(a\) permanece fixo no ponto de avaliação e \(a'\), \(a''\) escalam como \(\lambda,\lambda^2\). A diferença entre o kernel WKB bruto e a soma explícita das ordens 0+2+4 deve ser \(O(\lambda^6)\). O teste mede essa lei para densidade e pressão.
 
+
+
+## 4A. Resultados da CI final
+
+A execução 49631082847 foi aprovada. Para \(a(\eta)=\eta^2\), \(m=1\), os resíduos de conservação de cada ordem (0, 2 e 4) foram avaliados em nove pares \((\eta,k)\), com \(\eta\in\{0.8,1.0,1.2\}\) e \(k\in\{3,8,16\}\). O maior resíduo absoluto dos termos entre parênteses, antes do fator comum \(k^2/(4\pi^2a^4)\), foi \(3.155\times10^{-30}\).
+
+Na família local de escala de derivadas, a diferença entre os kernels WKB brutos e a expansão explícita 0+2+4 foi:
+
+| \(\lambda\) | Resto da densidade | Resto da pressão |
+|---:|---:|---:|
+| 0,40 | \(4.648372\times10^{-9}\) | \(8.580781\times10^{-8}\) |
+| 0,20 | \(1.053083\times10^{-10}\) | \(1.370959\times10^{-9}\) |
+| 0,10 | \(1.772670\times10^{-12}\) | \(2.153884\times10^{-11}\) |
+| 0,05 | \(2.819454\times10^{-14}\) | \(3.370033\times10^{-13}\) |
+
+Ao reduzir \(\lambda\) pela metade no último intervalo, os restos diminuíram por fatores 62,873 e 63,913, respectivamente, próximos de \(2^6=64\). Isso confirma numericamente o resto de sexta ordem para o teste local escolhido.
+
+A validação é específica ao fundo e à família de escala testados. Não constitui, sozinha, prova geral para qualquer FLRW nem substitui a derivação covariante e a integral regulada.
+
 ## 5. Interpretação e limites
 
 A conservação por ordem é um teste interno importante, mas não substitui:
