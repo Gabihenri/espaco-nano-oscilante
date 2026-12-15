@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 210 — Restrições ADM de segunda ordem e fechamento TT](diario_de_pesquisa/2026-12-15-etapa-210.md)
+- [Fundamento — contribuição das restrições de segunda ordem ao setor TT](fundamentos/restricoes-segunda-ordem-setor-TT-etapa210.md)
 - [Etapa 209 — Operador linear tensorial na equação ADM](diario_de_pesquisa/2026-12-15-etapa-209.md)
 - [Fundamento — derivação e normalização do operador tensorial](fundamentos/operador-linear-tensorial-adm-etapa209.md)
 - [Etapa 208 — Síntese provisória da fonte ADM](diario_de_pesquisa/2026-12-15-etapa-208.md)
