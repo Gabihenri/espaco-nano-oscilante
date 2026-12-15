@@ -16,17 +16,21 @@ A comparação é algébrica e coeficiente a coeficiente até u^6, usando simpli
 
 Esta etapa não testa frequências, duais angulares, (V_L,V_R), o produto físico F, nem desempenho. Um resultado aprovado não autoriza substituir o motor físico canônico.
 
-## Auditoria da execução anterior
+## Auditoria das execuções
 
-A execução 49608660357 terminou com conclusão `cancelled`, não com falha algébrica. Os logs mostram que a instalação do SymPy terminou e que diversas comparações de componentes de vetores e polarizações produziram PASS. Contudo, o limite de cinco minutos encerrou o processo durante as comparações de polarizações; não chegou à conclusão global do script. Portanto, não se declara equivalência completa aprovada nem reprovada.
+A execução 49608660357 terminou com conclusão `cancelled`, não com falha algébrica. Os logs mostram que a instalação do SymPy terminou e que diversas comparações de componentes de vetores e polarizações produziram PASS. O limite de cinco minutos encerrou o processo durante as comparações; não chegou à conclusão global do script.
 
-## Correção operacional
+O workflow foi atualizado para timeout de 20 minutos no commit `1f1bb0f3aa09167d7576c535764ed3bcb85f93f4`. A execução 49611343734 também terminou como `cancelled`, após aproximadamente vinte minutos. O ambiente e as dependências foram preparados corretamente. O script emitiu PASS para os seis componentes dos vetores de onda dos dois lados e para as três componentes da polarização e_left_1; em seguida emitiu PASS para a componente par de e_left_2/componente-0. Não apareceu divergência algébrica antes do cancelamento, mas o processo não alcançou as demais polarizações nem as contrações de Gram e não imprimiu a mensagem final de aprovação.
 
-O workflow foi atualizado para timeout de 20 minutos no commit `1f1bb0f3aa09167d7576c535764ed3bcb85f93f4`. A alteração não modifica o verificador nem a construção física; apenas permite que a validação exata termine. A execução disparada por essa atualização deve ser inspecionada antes de qualquer declaração de equivalência.
+A leitura do verificador identifica como ponto de custo o caminho `compare_pjet → compare_jet → sp.simplify(sp.sqrtdenest(x-y))`, aplicado a coeficientes já materializados a partir da árvore simbólica. O log isolado não prova que esse seja o único gargalo, mas a interrupção ocorreu nessa comparação, após os PASS indicados. Aumentar novamente o timeout sem alterar o método não é uma correção justificada.
+
+## Próxima ação técnica
+
+Antes de declarar equivalência, instrumentar/profiling por coeficiente e estudar uma estratégia de comparação exata que preserve a semântica algébrica, reduza a materialização repetida e evite simplificação simbólica genérica desnecessária. A otimização deve ser validada contra casos exatos conhecidos e não pode substituir igualdade por tolerância numérica. Não alterar o modelo físico canônico. Só depois executar novamente o conjunto integral.
 
 ## Classificação
 
-- **Demonstrado:** a execução anterior iniciou corretamente o verificador e concluiu com sucesso várias comparações exatas parciais, conforme os logs.
+- **Demonstrado:** preparação do ambiente; PASS parcial para os componentes listados nos logs das execuções 49608660357 e 49611343734.
 - **Em aberto:** igualdade completa de todos os vetores, polarizações e contrações escalares até u^6.
 - **Não demonstrado nesta etapa:** equivalência de frequências, duais angulares, amplitudes V_L/V_R e produto físico F.
 - **Sem alegação de originalidade:** trata-se de integração e verificação computacional interna do modelo.
