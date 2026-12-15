@@ -79,53 +79,48 @@ e os quárticos a
 \]
 Os fatores numéricos e contrações de índices dependem do canal de espalhamento; por isso, as escalas abaixo são estimativas conservadoras de power counting, não limites rigorosos de unitariedade.
 
-## 4. Aplicação ao segundo ponto
+## 4. Aplicação consistente ao segundo ponto
 
-Usamos
+O ponto estudado na etapa 42 é
 \[
-x=\frac1{200},\quad y=\frac1{100},\quad
-c_1=c_2=1,\quad \Lambda=0.
+x=\frac{c_1b}{\Lambda_{\rm EFT}^4}=\frac1{200},\qquad
+y=\frac{c_2b}{\Lambda_{\rm EFT}^4}=\frac1{100}.
 \]
-Como \(y=b/\Lambda_{\rm EFT}^4=1/100\),
+Como \(y/x=2\), escolhemos \(c_1=1/2\), \(c_2=1\), e
 \[
-\Lambda_{\rm EFT}^4=100b,\qquad
-\Lambda_{\rm EFT}=\sqrt{10}\,b^{1/4},
+\Lambda_{\rm EFT}^4=100b.
 \]
-e
+A escolha anterior \(c_1=c_2=1\) era incompatível com \(x\ne y\) e foi corrigida nesta auditoria. Agora:
 \[
-f=-\frac9{20},\qquad -2f=\frac9{10}.
-\]
-Logo
-\[
-\pi_c=\sqrt{\frac9{10}}\,\pi.
+f=-\frac12+6x+2y=-\frac9{20},\qquad Z=-2f=\frac9{10}.
 \]
 
-Para obter uma estimativa explícita sem depender de cancelamentos entre canais, majoramos a soma dos coeficientes por \(|c_1|+|c_2|=2\). Isso fornece os envelopes
+Para um envelope conservador dos coeficientes dos operadores, usamos
+\(2(|c_1|+|c_2|)=3\), não 4. As escalas de power counting correspondentes são estimadas por
 \[
-|g_3|\lesssim
-\frac{8q_{\rm phys}}
-{\Lambda_{\rm EFT}^4(9/10)^{3/2}},
-\qquad
-|g_4|\lesssim
-\frac{2}
-{\Lambda_{\rm EFT}^4(9/10)^2}.
+|g_3|\lesssim\frac{6q_{\rm phys}}
+{\Lambda_{\rm EFT}^4Z^{3/2}},\qquad
+|g_4|\lesssim\frac{3}
+{\Lambda_{\rm EFT}^4Z^2}.
 \]
-Definindo escalas de power counting por \(|g_3|=\Lambda_3^{-2}\) e \(|g_4|=\Lambda_4^{-4}\), resulta
+Definindo \(|g_3|=\Lambda_3^{-2}\) e
+\(|g_4|=\Lambda_4^{-4}\), resulta
 \[
 \boxed{\Lambda_3\gtrsim
-\left[\frac{100(9/10)^{3/2}}8\right]^{1/2}b^{1/4}
-\simeq3.2669\,b^{1/4},}
+\left[\frac{100Z^{3/2}}6\right]^{1/2}b^{1/4}
+\simeq3.77230\,b^{1/4},}
 \]
 \[
 \boxed{\Lambda_4\gtrsim
-\left[\frac{100(9/10)^2}2\right]^{1/4}b^{1/4}
-\simeq2.5227\,b^{1/4}.}
+\left[\frac{100Z^2}3\right]^{1/4}b^{1/4}
+=3^{3/4}b^{1/4}
+\simeq2.27951\,b^{1/4}.}
 \]
-O menor envelope estimado é o quártico. Adotamos, apenas para o teste de hierarquia,
+Adotamos provisoriamente o menor envelope,
 \[
-\Lambda_{\rm pc}=2.5227\,b^{1/4}.
+\Lambda_{\rm pc}=2.27951\,b^{1/4}.
 \]
-O símbolo \(\gtrsim\) aqui expressa a escala obtida pelo envelope escolhido; não é uma prova rigorosa de unitariedade. Canais específicos podem ter coeficientes menores ou maiores após diagonalização e normalização dos modos longitudinais/transversais.
+É power counting dos operadores deste truncamento, não prova de unitariedade; a etapa 46 calcula um vértice de contato específico.
 
 ## 5. Comparação com Hubble
 
@@ -137,7 +132,7 @@ Portanto
 \[
 \boxed{
 \frac{H}{\Lambda_{\rm pc}}
-\simeq0.2732015\frac{b^{1/4}}{M_{\rm Pl}}.
+\simeq0.3023471\frac{b^{1/4}}{M_{\rm Pl}}.
 }
 \]
 No exemplo ilustrativo \(b^{1/4}/M_{\rm Pl}=10^{-6}\),
@@ -146,7 +141,7 @@ H/\Lambda_{\rm pc}\simeq2.7320\times10^{-7}.
 \]
 Escolhendo \(p_{\rm phys}=\sqrt{H\Lambda_{\rm pc}}\):
 \[
-\boxed{p_{\rm phys}/H\simeq1913.2,\qquad
+\boxed{p_{\rm phys}/H\simeq1818.6,\qquad
 p_{\rm phys}/\Lambda_{\rm pc}\simeq5.227\times10^{-4}.}
 \]
 O parâmetro de grande momento da redução escalar é
