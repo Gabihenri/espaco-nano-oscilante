@@ -27,3 +27,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Sensibilidade à ordem adiabática da preparação em FLRW](2026-12-15-sensibilidade-ordem-wkb.md)
 - [15/12/2026 — Admissibilidade UV: comparação WKB2 e WKB4](2026-12-15-admissibilidade-uv-wkb2-wkb4.md)
 - [15/12/2026 — Recorrência WKB de sexta ordem e teste UV](2026-12-15-recorrencia-wkb6-uv.md)
+- [15/12/2026 — Critério de Hadamard e limite das preparações WKB finitas](2026-12-15-criterio-hadamard-wkb-finito.md)
