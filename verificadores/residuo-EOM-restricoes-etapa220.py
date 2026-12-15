@@ -52,7 +52,8 @@ def source_comparison(p,q,dt=.01):
     delta=geo-src
     scale=max(float(np.max(np.abs(geo))),1e-30)
     i=int(np.argmax(np.abs(delta)))
-    return {"relative_residual":float(np.max(np.abs(delta))/scale),\n            "geometry_scale":scale,
+    return {"relative_residual":float(np.max(np.abs(delta))/scale),
+            "geometry_scale":scale,
             "absolute_residual":float(abs(delta[i])),"time_of_max":float(ts[i]),
             "geom_at_max":float(geo[i]),"action_at_max":float(src[i]),
             "delta_at_max":float(delta[i])}
