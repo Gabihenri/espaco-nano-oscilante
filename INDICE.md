@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 182 — Origem dinâmica possível do perfil gaussiano](diario_de_pesquisa/2026-12-15-etapa-182.md)
+- [Fundamento — origem dinâmica do perfil gaussiano de Bogoliubov](fundamentos/origem-dinamica-perfil-gaussiano-bogoliubov.md)
 - [Etapa 181 — Auditoria dimensional do setor Hadamard](diario_de_pesquisa/2026-12-15-etapa-181.md)
 - [Auditoria dimensional do setor Hadamard em FLRW](fundamentos/auditoria-dimensional-hadamard-flrw.md)
 - [Etapa 180 — Normalização cosmológica e significado físico de $k_c$](diario_de_pesquisa/2026-12-15-etapa-180.md)
