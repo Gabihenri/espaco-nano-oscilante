@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 217 — Confronto pareado dos blocos ADM–ação](diario_de_pesquisa/2026-12-15-etapa-217.md)
+- [Fundamento — confronto funcional por blocos](fundamentos/confronto-pareado-ADM-acao-etapa217.md)
 - [Etapa 216 — Orçamento termo a termo do resíduo ADM–ação](diario_de_pesquisa/2026-12-15-etapa-216.md)
 - [Fundamento — orçamento dos kernels geométricos e variacionais](fundamentos/orcamento-termo-a-termo-etapa216.md)
 - [Etapa 215 — Derivada analítica de B e resíduo ADM–ação](diario_de_pesquisa/2026-12-15-etapa-215.md)
