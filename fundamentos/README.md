@@ -30,3 +30,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Convergência das diferenças entre estados quânticos em FLRW](convergencia-diferencas-estados-quanticos-flrw.md)
 - [Evolução temporal das diferenças entre estados quânticos em FLRW](evolucao-temporal-diferencas-estados-flrw.md)
 - [Dependência geométrica das diferenças entre estados quânticos em FLRW](dependencia-geometrica-estados-quanticos-flrw.md)
+- [Resposta geométrica com dados quânticos iniciais comuns em FLRW](dados-cauchy-comuns-geometrias-flrw.md)
