@@ -28,3 +28,5 @@ jobs:
 # Re-run with Fourier coefficient audit for X.
 
 # Re-run after fixing the trace(X) subtraction loop in the reference verifier.
+
+# Final CI after recording corrected sub-percent discrepancies.
