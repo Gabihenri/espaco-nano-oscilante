@@ -1,0 +1,19 @@
+name: Scalar matter TT source Etapa 203
+
+on:
+  push:
+    paths:
+      - "verificadores/fonte-materia-tensorial-etapa203.py"
+      - ".github/workflows/fonte-materia-tensorial-etapa203.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python verificadores/fonte-materia-tensorial-etapa203.py
