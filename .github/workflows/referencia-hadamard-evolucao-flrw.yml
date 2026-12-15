@@ -1,0 +1,25 @@
+name: Referencia Hadamard por evolucao FLRW suave
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/referencia_hadamard_evolucao_flrw.py"
+      - ".github/workflows/referencia-hadamard-evolucao-flrw.yml"
+  workflow_dispatch:
+concurrency:
+  group: referencia-hadamard-evolucao-flrw
+  cancel-in-progress: true
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy scipy sympy
+      - name: Construct and compare Hadamard reference
+        working-directory: verificadores
+        run: python referencia_hadamard_evolucao_flrw.py
