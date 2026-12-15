@@ -82,18 +82,24 @@ def compare_numeric(coefficients):
 
 
 if __name__ == "__main__":
+    print("INÍCIO: construção dos vértices matriciais", flush=True)
     left_matrix = algebra.vertex3(physical.waves_left, physical.dconst(physical.t))
     right_matrix = algebra.vertex3(physical.waves_right, physical.dconst(physical.t))
+    print("CONCLUÍDO: vértices matriciais; início dos vértices escalares", flush=True)
     left_scalar = scalar_vertex3(physical.waves_left, physical.dconst(physical.t))
     right_scalar = scalar_vertex3(physical.waves_right, physical.dconst(physical.t))
+    print("CONCLUÍDO: construção escalar; início da comparação V_L", flush=True)
 
     assert_dual_zero(left_scalar - left_matrix, "V_L escalar - matricial")
+    print("CONCLUÍDO: comparação V_L; início da comparação V_R", flush=True)
     assert_dual_zero(right_scalar - right_matrix, "V_R escalar - matricial")
+    print("CONCLUÍDO: comparação V_R; início da comparação de F", flush=True)
 
     F_scalar = left_scalar.derivative * right_scalar.value
     F_matrix = left_matrix.derivative * right_matrix.value
     assert_pjet_zero(F_scalar - F_matrix, "F escalar - matricial")
 
+    print("CONCLUÍDO: comparação escalar/matricial de F; teste de paridade", flush=True)
     if not algebra.pzero(F_scalar.odd):
         raise AssertionError("F deveria ser par em z.")
 
@@ -103,6 +109,7 @@ if __name__ == "__main__":
     for n, coefficient in enumerate(F_scalar.even.c):
         print(f"  z^{2*n}: {sp.N(coefficient, 40)}")
 
+    print("INÍCIO: confronto numérico independente c4, c6, c8", flush=True)
     numerical = compare_numeric(F_scalar.even.c)
     print("\nConfronto independente com mpmath/Etapa 156:")
     for power, jet_value, numeric_value, error in numerical:
