@@ -18,3 +18,5 @@ jobs:
       - run: python verificadores/resposta-segunda-ordem-triade-etapa197.py
 
 # CI reavaliado após publicação do fundamento e do diário da Etapa 197.
+
+# Reexecucao apos correcao do teste de projecao potencial.
