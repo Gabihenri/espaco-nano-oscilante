@@ -85,3 +85,28 @@ Controlamos também a reconstrução dos dados físicos iniciais, o Wronskiano e
 Em \(\eta=1\), as diferenças de densidade e pressão devem coincidir nos dois fundos: \(a=1\), e os dados \(\varphi,\varphi'\) são comuns. Depois, qualquer separação resolvida resulta da evolução em geometrias distintas, para a mesma preparação inicial.
 
 O teste não seleciona estados por um mecanismo nano-oscilante, não resolve as equações semiclassicas para \(a(\eta)\), não inclui retroação e não estabelece compatibilidade com dados cosmológicos. O resultado é uma comparação de propagação em dois fundos prescritos.
+
+## Resultados e validação
+
+A CI foi aprovada: [run 49637162723](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49637162723).
+
+- Erro máximo ao reconstruir os dados físicos comuns \((\varphi,\varphi')\): \(1.110\times10^{-16}\).
+- Erro máximo do Wronskiano: \(3.331\times10^{-16}\).
+- Resíduo relativo máximo da continuidade analítica: \(2.747\times10^{-11}\).
+- Desacordo máximo entre os dois fundos para \((\Delta\rho,\Delta P)\) em \(\eta=1\): \(7.841\times10^{-16}\).
+
+Exemplo para \(b=0.1,\theta=0\):
+| \(\eta\) | \(\Delta\rho_{p=2}\) | \(\Delta\rho_{p=2.5}\) | \(\Delta P_{p=2}\) | \(\Delta P_{p=2.5}\) |
+|---:|---:|---:|---:|---:|
+| 1,0 | \(+2.853006\times10^{-2}\) | \(+2.853006\times10^{-2}\) | \(-7.973950\times10^{-3}\) | \(-7.973950\times10^{-3}\) |
+| 1,2 | \(+8.648711\times10^{-3}\) | \(+7.126625\times10^{-3}\) | \(+4.146155\times10^{-3}\) | \(+2.045320\times10^{-3}\) |
+| 1,5 | \(+1.501306\times10^{-4}\) | \(+2.502970\times10^{-4}\) | \(+1.540553\times10^{-3}\) | \(+7.492538\times10^{-4}\) |
+| 2,0 | \(-3.542048\times10^{-5}\) | \(-4.054304\times10^{-6}\) | \(-1.414752\times10^{-4}\) | \(-4.349477\times10^{-5}\) |
+
+No instante inicial os observáveis coincidem, como exigido pelos dados físicos comuns. Depois, a evolução separa as respostas dos fundos. Em \(\eta=1.2\), a diferença entre as densidades para \(p=2\) e \(p=2.5\) é \(1.522086\times10^{-3}\) nesse estado. Os seis estados exibem separação geométrica resolvida em pelo menos um dos instantes posteriores.
+
+## Conclusão delimitada
+
+Este teste elimina a ambiguidade de preparação que existia na comparação anterior: os dois fundos recebem os mesmos dados físicos iniciais do campo, e não estados WKB4 independentes. A diferença posterior é uma resposta da evolução modal à geometria prescrita, para essa preparação comum.
+
+A conclusão continua limitada a dois fundos, corte \(K_{\max}=20\), malha \(\Delta k=0.05\) e referência WKB4 em tempo finito. Não é uma prova UV de Hadamard, não calcula o tensor absoluto renormalizado, não resolve retroação semiclassica e não conecta o campo a uma ação nano-oscilante.
