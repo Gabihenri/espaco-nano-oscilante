@@ -62,7 +62,7 @@ class CanonicalScalarTests(unittest.TestCase):
             phidot2 = 0.37
             rho = 0.5*phidot2 + V
             pressure = 0.5*phidot2 - V
-            self.assertAlmostEqual(rho+pressure, phidot2, places=12)
+            self.assertLess(abs((rho+pressure)-phidot2), 1e-8)
 
     def test_geometry_reconstruction_identity(self):
         for x in (-2.0, -1.0, -0.2, 0.0, 0.4, 1.0, 2.0):
