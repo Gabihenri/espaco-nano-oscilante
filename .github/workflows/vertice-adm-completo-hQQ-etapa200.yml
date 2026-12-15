@@ -16,3 +16,5 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy
       - run: python verificadores/vertice-adm-completo-hQQ-etapa200.py
+
+# Disparo de validacao apos a publicacao do fundamento e diario.
