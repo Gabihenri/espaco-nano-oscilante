@@ -99,6 +99,26 @@ def grid_extrinsic_source(t,p,q,sp,sq,e):
     coeff=np.fft.fft2(np.einsum("ij,ijxy->xy",e,Z))[int(kout[0])%N,int(kout[1])%N]/(N*N)
     return 4/a**2*np.real(coeff)
 
+def x_mode_error(t,p,q,sp,sq):
+    H,Hd,a,pd,V,Vp,M2=bg(t)
+    Q,Qd,alpha,chi=B["scalar_fields"](t,p,q,sp,sq)
+    N=B["N"]; d=B["d"]
+    X=np.zeros((3,3,N,N))
+    for i in range(3):
+        for j in range(3):
+            hess=d(d(chi,j),i) if i<2 and j<2 else np.zeros_like(Q)
+            X[i,j]=-hess/a**2-H*alpha*(1. if i==j else 0.)
+    modes=signed_modes(p,q,sp,sq,t)
+    errs=[]
+    for r,Qr,ar,cr in modes:
+        actual=np.empty((3,3),complex)
+        for i in range(3):
+            for j in range(3):
+                actual[i,j]=np.fft.fft2(X[i,j])[int(r[0])%N,int(r[1])%N]/(N*N)
+        expected=np.outer(r,r)*cr/a**2-H*ar*np.eye(3)
+        errs.append(np.max(np.abs(actual-expected)))
+    return max(errs)
+
 def audit(p,q,dt=.02):
     sp=scalar_mode(np.linalg.norm(p)); sq=scalar_mode(np.linalg.norm(q))
     e=pol(p+q); ts=np.arange(-3,3+dt/2,dt)
@@ -121,6 +141,7 @@ def audit(p,q,dt=.02):
     return {"geom_kernel_error_by_block":geom_kernel_error.tolist(),
             "action_kernel_error_by_block":action_kernel_error.tolist(),
             "grid_B_error":gridB_error,
+            "x_mode_error":float(max(x_mode_error(t,p,q,sp,sq) for t in ts)),
             "kernel_total_mismatch":float(mismatch),
             "realspace_total_mismatch":float(np.max(np.abs(geom_real-src_real))/max(np.max(np.abs(src_real)),1e-30))}
 
