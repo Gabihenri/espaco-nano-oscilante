@@ -111,7 +111,7 @@ onde a soma percorre as três partições não ordenadas
 
 Escolhemos o segundo ponto:
 \[
-c_1=c_2=1,\quad \Lambda_{\rm EFT}^4=100b,\quad
+c_1=\\frac12,\\quad c_2=1,\quad \Lambda_{\rm EFT}^4=100b,\quad
 f=-\frac9{20},\quad Z=\frac9{10}.
 \]
 As velocidades são
@@ -150,8 +150,8 @@ No ponto escolhido:
 \[
 \boxed{
 V_{4,TT\to TT}^{\rm contato}
-=\frac{61024}{54675}\frac{k^4}{b}
-\simeq1.11612\frac{k^4}{b}.
+=\frac{15256}{18225}\frac{k^4}{b}
+\simeq0.837092\frac{k^4}{b}.
 }
 \]
 O ângulo de espalhamento é \(90^\circ\), portanto o processo é não colinear. O resultado é somente o termo de contato.
