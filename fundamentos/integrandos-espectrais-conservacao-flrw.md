@@ -96,7 +96,7 @@ Esta etapa não calcula uma integral convergente de \(\langle T_{\mu\nu}\rangle_
 4. verificação da conservação após remoção do regulador;
 5. fixação das ambiguidades finitas por condições de renormalização.
 
-A subtração WKB4 usada no teste numérico é uma aproximação local de alta frequência. Não equivale por si só a uma expectativa renormalizada completa nem prova que o mecanismo nano-oscilante tenha um tensor de campo escalar livre.
+A subtração WKB4 usada no teste numérico é uma aproximação local de alta frequência. O teste usa os kernels WKB brutos de \\(W^{(0)}+W^{(2)}+W^{(4)}\\), sem reexpansão explícita de cada produto por grau adiabático; portanto, a queda do defeito no UV é apenas um diagnóstico de consistência assintótica, não a demonstração de conservação dos contratermos renormalizados. Não equivale por si só a uma expectativa renormalizada completa nem prova que o mecanismo nano-oscilante tenha um tensor de campo escalar livre.
 
 ## 6. Próximo passo
 
