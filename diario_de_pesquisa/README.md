@@ -29,3 +29,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Recorrência WKB de sexta ordem e teste UV](2026-12-15-recorrencia-wkb6-uv.md)
 - [15/12/2026 — Critério de Hadamard e limite das preparações WKB finitas](2026-12-15-criterio-hadamard-wkb-finito.md)
 - [15/12/2026 — Referência Hadamard por evolução FLRW suave](2026-12-15-referencia-hadamard-flrw-suave.md)
+- [15/12/2026 — Estados excitados Hadamard em FLRW](2026-12-15-estados-excitados-hadamard-flrw.md)
