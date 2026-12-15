@@ -149,7 +149,7 @@ def main():
     print("\nSelected samples:")
     for target in (1.0, 1.2, 1.5, 2.0):
         i = int(np.argmin(np.abs(er-target)))
-        print(f"eta={ef[i]:.2f}")
+        print(f"eta={er[i]:.2f}")
         for key in STATES:
             rho, pressure, _ = hr[key]
             print(f"  b={key[0]:.1f}, theta={key[1]/np.pi:.2f}pi: "
