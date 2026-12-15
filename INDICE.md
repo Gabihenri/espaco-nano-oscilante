@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 190 — Geometria FLRW monotônica e escalar canônico global](diario_de_pesquisa/2026-12-15-etapa-190.md)
+- [Fundamento — geometria monotônica e potencial escalar suave](fundamentos/geometria-monotona-escalar-etapa190.md)
 - [Etapa 189 — Reconstrução local do potencial escalar](diario_de_pesquisa/2026-12-15-etapa-189.md)
 - [Fundamento — potencial local e singularidade na fronteira](fundamentos/reconstrucao-potencial-local-escalar-etapa189.md)
 - [Etapa 188 — Incompatibilidade com campo escalar canônico](diario_de_pesquisa/2026-12-15-etapa-188.md)
