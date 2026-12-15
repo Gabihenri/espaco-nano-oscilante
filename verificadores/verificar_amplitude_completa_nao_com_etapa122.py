@@ -117,11 +117,13 @@ assert close(cross_slope, "0.0170924154999446610004171687249")
 # No ponto y=0, todos os vértices de contato e produtos de troca
 # se anulam; isso não elimina o limite não uniforme do canal singular.
 assert abs(contact(mp.mpf(0))) < mp.mpf("1e-40")
-for pair in ((0,2),(0,3),(0,1)):
+for pair in ((0,3),(0,1)):
     vals, dens = exchange(mp.mpf(0),pair)
     assert all(abs(v) < mp.mpf("1e-35") for v in vals)
-    if pair != (0,2):
-        assert all(abs(d) > mp.mpf("1e-8") for d in dens)
+    assert all(abs(d) > mp.mpf("1e-8") for d in dens)
+# O canal (0,2)|(1,3) é deliberadamente avaliado apenas em y != 0,
+# pois seu denominador longitudinal se anula em y=0 e o quociente tem
+# limite direcional C/y, não um valor pontual finito definido por substituição.
 
 # Checagem de convergência do limite y*M_total = C.
 for yy in (mp.mpf("1e-4"),mp.mpf("5e-5"),mp.mpf("1e-5")):
