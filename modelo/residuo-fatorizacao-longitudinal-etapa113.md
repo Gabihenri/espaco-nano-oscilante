@@ -46,8 +46,8 @@ Assim, a divergência em eps é real para esta trajetória de aproximação, mas
 
 ## 5. Auditoria da base de polarização
 A base interna usada não é singular no limite:
-e_L(eps) -> (1,0,0),
-e_T1(eps) -> (0,1,0),
+e_L(eps) -> (-1,0,0),
+e_T1(eps) -> (0,-1,0),
 e_T2=(0,0,1).
 
 Portanto, a divergência não pode ser atribuída a uma singularidade da normalização sqrt(Q²) ou a uma rotação singular dessa base específica.
