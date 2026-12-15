@@ -16,3 +16,5 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy
       - run: python verificadores/acoplamento-adm-nao-colinear-etapa198.py
+
+# Executar novamente apos publicar fundamento e diario da Etapa 198.
