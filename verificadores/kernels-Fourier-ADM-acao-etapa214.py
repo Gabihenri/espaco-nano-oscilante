@@ -78,6 +78,27 @@ def action_kernel(t,p,q,sp,sq,e):
                 Bv+=a**3/(2*kap)*(-2*ar*np.trace(T@Sv))
     return np.real(np.array([Ad,Ash,Ag,Bv]))
 
+def grid_extrinsic_source(t,p,q,sp,sq,e):
+    H,Hd,a,pd,V,Vp,M2=bg(t)
+    Q,Qd,alpha,chi=B["scalar_fields"](t,p,q,sp,sq)
+    N=B["N"]; d=B["d"]
+    X=np.zeros((3,3,N,N))
+    for i in range(3):
+        for j in range(3):
+            hess=d(d(chi,j),i) if i<2 and j<2 else np.zeros_like(Q)
+            X[i,j]=-hess/a**2-H*alpha*(1. if i==j else 0.)
+    trX=np.einsum("iixy->xy",X)
+    Z=np.zeros_like(X)
+    for i in range(3):
+        for j in range(3):
+            for m in range(3):
+                Z[i,j]+=2*X[i,m]*X[m,j]-trX*X[i,j]
+            Z[i,j]+=H*alpha*X[i,j]
+            Z[i,j]*=a*a
+    kout=p+q
+    coeff=np.fft.fft2(np.einsum("ij,ijxy->xy",e,Z))[int(kout[0])%N,int(kout[1])%N]/(N*N)
+    return 4/a**2*np.real(coeff)
+
 def audit(p,q,dt=.02):
     sp=scalar_mode(np.linalg.norm(p)); sq=scalar_mode(np.linalg.norm(q))
     e=pol(p+q); ts=np.arange(-3,3+dt/2,dt)
@@ -89,6 +110,8 @@ def audit(p,q,dt=.02):
         ar.append(action_coeffs(t,p,q,sp,sq,e))
     gk=np.asarray(gk); ak=np.asarray(ak); gr=np.asarray(gr); ar=np.asarray(ar)
     geom_kernel_error=np.max(np.abs(gk-gr),axis=0)/np.maximum(np.max(np.abs(gr),axis=0),1e-30)
+    gridB=np.array([grid_extrinsic_source(t,p,q,sp,sq,e) for t in ts])
+    gridB_error=float(np.max(np.abs(gk[:,1]-gridB))/max(np.max(np.abs(gridB)),1e-30))
     action_kernel_error=np.max(np.abs(ak-ar),axis=0)/np.maximum(np.max(np.abs(ar),axis=0),1e-30)
     aa=np.array([bg(t)[2] for t in ts])
     src_k=8*kap/aa**3*(ak[:,0]+ak[:,1]+ak[:,2]-CubicSpline(ts,ak[:,3]).derivative()(ts))
@@ -97,6 +120,7 @@ def audit(p,q,dt=.02):
     mismatch=np.max(np.abs(geom_k-src_k))/max(np.max(np.abs(src_k)),1e-30)
     return {"geom_kernel_error_by_block":geom_kernel_error.tolist(),
             "action_kernel_error_by_block":action_kernel_error.tolist(),
+            "grid_B_error":gridB_error,
             "kernel_total_mismatch":float(mismatch),
             "realspace_total_mismatch":float(np.max(np.abs(geom_real-src_real))/max(np.max(np.abs(src_real)),1e-30))}
 
@@ -107,6 +131,7 @@ class Stage214Tests(unittest.TestCase):
             ("45deg",np.array([2.,0.,0.]),np.array([1.,1.,0.]))):
             r=audit(p,q,.02)
             print(label,r)
+            self.assertLess(r["grid_B_error"],2e-8)
             self.assertLess(r["geom_kernel_error_by_block"][0],2e-8)
             self.assertLess(r["geom_kernel_error_by_block"][2],2e-8)
             self.assertLess(max(r["action_kernel_error_by_block"]),2e-8)
