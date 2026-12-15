@@ -111,7 +111,7 @@ def main():
     for kval in (8.0, 16.0, 32.0):
         exact_rel, sub_abs_rel = run_mode(kval)
         print(f"{kval:4.0f}    {exact_rel:.6e}                 {sub_abs_rel:.6e}")
-        if not np.isfinite(exact_rel+sub_rel):
+        if not np.isfinite(exact_rel+sub_abs_rel):
             raise AssertionError("Non-finite conservation diagnostic")
         if exact_rel > 2e-5:
             raise AssertionError("Exact mode conservation test exceeded tolerance")
