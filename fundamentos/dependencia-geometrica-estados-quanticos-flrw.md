@@ -76,3 +76,29 @@ Os estados de referência mudam com o fundo, pois cada geometria tem sua própri
 
 Uma dependência geométrica não demonstra energia escura, estabilidade cosmológica ou origem nano-oscilante. O fundo é prescrito, não resolvido pela equação semiclassica. Não há ação do setor nano, seleção dinâmica de \(\beta_k\), nem ajuste observacional.
 
+
+## Resultados e validação
+
+A execução final da CI foi aprovada: [run 49636615653](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49636615653).
+
+Para \(p=2\), o maior erro do Wronskiano foi \(1.998\times10^{-14}\) e o maior resíduo relativo da conservação analítica foi \(1.151\times10^{-11}\). Para \(p=2.5\), os valores foram \(2.209\times10^{-14}\) e \(5.305\times10^{-11}\), respectivamente.
+
+Exemplo para \(b=0.1,\theta=0\):
+| \(p\) | \(\eta\) | \(\Delta\rho\) | \(\Delta p\) |
+|---:|---:|---:|---:|
+| 2.0 | 1.0 | \(+2.853006\times10^{-2}\) | \(-7.973950\times10^{-3}\) |
+| 2.0 | 1.2 | \(+8.648711\times10^{-3}\) | \(+4.146155\times10^{-3}\) |
+| 2.0 | 1.5 | \(+1.501306\times10^{-4}\) | \(+1.540553\times10^{-3}\) |
+| 2.0 | 2.0 | \(-3.542048\times10^{-5}\) | \(-1.414752\times10^{-4}\) |
+| 2.5 | 1.0 | \(+1.062272\times10^{-1}\) | \(+6.176839\times10^{-2}\) |
+| 2.5 | 1.2 | \(+1.149127\times10^{-2}\) | \(+8.801112\times10^{-3}\) |
+| 2.5 | 1.5 | \(-3.201447\times10^{-5}\) | \(+8.166581\times10^{-4}\) |
+| 2.5 | 2.0 | \(+3.829036\times10^{-5}\) | \(+6.164691\times10^{-6}\) |
+
+A diferença de densidade entre os dois fundos para o mesmo par de parâmetros \(b=0.1,\theta=0\) é \(2.843\times10^{-3}\) em \(\eta=1.2\). Em \(\eta=1.5\), além de mudar a magnitude, muda também o sinal. Os demais cinco estados também apresentaram dispersão geométrica resolvida. Portanto, no conjunto de testes, as diferenças entre estados dependem da história de expansão.
+
+**Admissibilidade:** \(p=3\) foi testado inicialmente, mas o truncamento WKB4 em \(\eta=1\) não permaneceu positivo em toda a malha de momentos. O caso foi excluído da comparação final. A positividade não foi relaxada.
+
+## Conclusão delimitada
+
+O resultado demonstra dependência geométrica da resposta da família de estados Bogoliubov definida relativamente ao estado WKB4 de cada fundo. Como o estado de referência muda com \(p\), isso não equivale a comparar o mesmo estado físico microscópico em duas geometrias. A comparação também não demonstra energia escura, solução semiclassica autoconsistente ou conexão com uma escala nanométrica.
