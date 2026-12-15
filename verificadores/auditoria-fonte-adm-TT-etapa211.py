@@ -31,23 +31,25 @@ class TestADMSourceClosure(unittest.TestCase):
         for _ in range(100):
             H = self.rng.normal()
             a = np.exp(self.rng.normal(scale=.2))
-            alpha = self.rng.normal(scale=.3)
-            X = self.rng.normal(size=(3,3))
-            X = 0.5*(X+X.T)
+            alpha0 = self.rng.normal(scale=.3)
+            X0 = self.rng.normal(size=(3,3))
+            X0 = 0.5*(X0+X0.T)
             I = np.eye(3)
+            eps = 1e-5
+            alpha = eps*alpha0
+            X = eps*X0
             exact = (1+alpha)*a*a*(-(3*H+np.trace(X))*(H*I+X)
                                   + 2*(H*I+X)@(H*I+X))
             expansion = (1+alpha)*a*a*(-H*H*I + H*X
                          - H*np.trace(X)*I + 2*X@X - np.trace(X)*X)
             np.testing.assert_allclose(exact, expansion, rtol=2e-13, atol=2e-13)
-            quadratic = a*a*(2*X@X - np.trace(X)*X + H*alpha*X)
-            # Difference from full expression after subtracting background and
-            # linear terms is quadratic up to an isotropic trace contribution.
-            base = a*a*(-H*H*I + H*X - H*np.trace(X)*I)
-            full_remainder = exact - base - alpha*a*a*(H*X-H*np.trace(X)*I)
-            expected = a*a*(2*X@X-np.trace(X)*X)
-            np.testing.assert_allclose(full_remainder, expected, rtol=2e-13, atol=2e-13)
-            self.assertTrue(np.isfinite(quadratic).all())
+            # Remove background and first-order pieces. The remaining O(eps^2)
+            # term includes H*alpha*X; the trace term is isotropic and TT-null.
+            remainder = exact - (1+alpha)*a*a*(-H*H*I) - a*a*(H*X-H*np.trace(X)*I)
+            k = np.array([1.,2.,3.])
+            observed = tt(remainder, k)/(eps*eps)
+            expected = tt(a*a*(2*X0@X0-np.trace(X0)*X0+H*alpha0*X0), k)
+            np.testing.assert_allclose(observed, expected, rtol=2e-8, atol=2e-8)
 
     def test_tt_kills_hessian(self):
         for k in ([1,2,3], [2,-1,4], [-3,2,1]):
