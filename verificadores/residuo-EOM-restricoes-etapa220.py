@@ -57,7 +57,7 @@ def source_comparison(p,q,dt=.02):
             "geom_at_max":float(geo[i]),"action_at_max":float(src[i]),
             "delta_at_max":float(delta[i]),"times":ts}
 
-def audit(p,q,label):
+def audit(label,p,q):
     sp=scalar_mode(float(np.linalg.norm(p))); sq=scalar_mode(float(np.linalg.norm(q)))
     ts=(-2.2,-1.1,0.0,1.1,2.2)
     rows=[]
