@@ -1,0 +1,18 @@
+name: TT geometric audit Etapa 202
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/projetor-tt-auditoria-etapa202.py"
+      - ".github/workflows/projetor-tt-auditoria-etapa202.yml"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python verificadores/projetor-tt-auditoria-etapa202.py
