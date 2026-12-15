@@ -1,0 +1,19 @@
+name: Cubic potential interaction Etapa 195
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/interacao-cubica-potencial-etapa195.py"
+      - ".github/workflows/interacao-cubica-potencial-etapa195.yml"
+  workflow_dispatch:
+
+jobs:
+  cubic-potential:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python verificadores/interacao-cubica-potencial-etapa195.py
