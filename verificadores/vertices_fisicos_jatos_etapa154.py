@@ -11,6 +11,7 @@ from pathlib import Path
 import sympy as sp
 
 HERE=Path(__file__).resolve().parent
+print("ETAPA154: módulo carregado; iniciando imports cinemáticos e algébricos", flush=True)
 
 def load(name,path):
     spec=importlib.util.spec_from_file_location(name,path)
@@ -20,7 +21,9 @@ def load(name,path):
     return mod
 
 kin=load("kinematica_etapa152",HERE/"jatos_cinematicos_u_etapa152.py")
+print("ETAPA154: cinemática importada", flush=True)
 alg=load("algebra_etapa153",HERE/"jatos_paridade_duais_etapa153.py")
+print("ETAPA154: álgebra de jatos importada", flush=True)
 Jet,PJet,Dual=kin.Jet,alg.PJet,alg.Dual
 N=6
 Z=Jet.constant(0,N)
@@ -57,6 +60,7 @@ y=pj(Z,kin.ybar)
 S=pj(kin.S0)
 Sdot=pj(Z,kin.sdotbar)
 t=pj(-ONE-kin.u)
+print("ETAPA154: jatos cinemáticos preparados", flush=True)
 
 # Theta=0 values and first theta derivatives.
 p=(dconst(-P),dconst(0),dconst(0))
@@ -66,13 +70,15 @@ s_deriv=(Sdot*x-S*y,Sdot*y+S*x,pj(Z))
 s=tuple(dfrom(s_value[i],s_deriv[i]) for i in range(3))
 r=vec_sub(vec_add(p,q),s)
 qi=vec_sub(q,s)
+print("ETAPA154: vetores cinemáticos e derivadas angulares construídos", flush=True)
 
 # Magnitudes and unit polarizations; norms are computed as formal jets.
 nr=vec_norm(r)
 ns=vec_norm(s)
 ni=vec_norm(qi)
 # The three norms must be even in z for the local square-root branch.
-for label,n in (("R",nr),("S",ns),("I",ni)):
+print("ETAPA154: normas formais calculadas; verificando paridade", flush=True)
+for label,n in (("R",nr),("S",ns),("I",ni)): 
     if not zero_coeffs(n.value.odd):
         raise ArithmeticError(f"Norma {label} não é par em z; ramo sqrt inadequado.")
 
@@ -82,6 +88,7 @@ eq=(dconst(x),dconst(y),dconst(0))
 emr=(r[1]/nr,-r[0]/nr,dconst(0))
 ems=(s[0]/ns,s[1]/ns,dconst(0))
 eint=vec_div(qi,ni)
+print("ETAPA154: polarizações normalizadas", flush=True)
 
 omega=b*nr-dconst(a*P)
 waves_left=[
@@ -89,14 +96,19 @@ waves_left=[
     (vec_neg(r),-b*nr,emr),
     (qi,omega,eint),
 ]
+print("ETAPA154: iniciando montagem das ondas", flush=True)
 waves_right=[
     (q,dconst(a*Q),eq),
     (vec_neg(s),-a*ns,ems),
     (vec_neg(qi),-omega,eint),
 ]
+print("ETAPA154: ondas montadas; iniciando vértice esquerdo matricial", flush=True)
 VL=alg.vertex3(waves_left,dconst(t))
+print("ETAPA154: vértice esquerdo concluído; iniciando vértice direito", flush=True)
 VR=alg.vertex3(waves_right,dconst(t))
+print("ETAPA154: vértice direito concluído; iniciando produto F", flush=True)
 F=VL.derivative*VR.value
+print("ETAPA154: produto F concluído", flush=True)
 
 if __name__=="__main__":
     # Independent checks against the scalar kinematics of Etapa 152.
