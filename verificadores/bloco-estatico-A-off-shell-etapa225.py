@@ -115,10 +115,16 @@ class Stage225Tests(unittest.TestCase):
         for name in CASES:
             self.assertEqual(sp.simplify(RESULTS[name]['action_direct']-expected[name]), 0)
 
-    def test_static_residual_is_not_assumed_zero(self):
-        for result in RESULTS.values():
-            self.assertNotEqual(sp.simplify(result['delta_off_shell']), 0)
-            self.assertNotEqual(sp.simplify(result['delta_after_lapse']), 0)
+    def test_exact_static_residuals(self):
+        expected = {
+            '90deg': 2*SQ2/(5*A**4)*(8*H*A**2*(ap*cq+aq*cp)
+                +2*A**2*K*Qp*Qq-2*A**2*K*pd*(Qp*cq+Qq*cp)-5*cp*cq),
+            '45deg': 2*SQ2/(5*A**4)*(4*H*A**2*(ap*cq+aq*cp)
+                +A**2*K*Qp*Qq-A**2*K*pd*(Qp*cq+Qq*cp)-5*cp*cq),
+        }
+        for name, value in expected.items():
+            self.assertEqual(sp.factor(RESULTS[name]['delta_off_shell']-value), 0)
+            self.assertNotEqual(sp.simplify(RESULTS[name]['delta_after_lapse']), 0)
 
     def test_shift_constraint_does_not_force_static_identity(self):
         for name, residual in CONSTRAINED.items():
