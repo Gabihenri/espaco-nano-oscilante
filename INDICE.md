@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 204 — Termo de Lie do shift na equação tensorial ADM](diario_de_pesquisa/2026-12-15-etapa-204.md)
+- [Fundamento — núcleo de Fourier do termo de Lie do shift](fundamentos/termo-lie-shift-tensorial-etapa204.md)
 - [Etapa 203 — Fonte TT da tensão espacial do escalar canônico](diario_de_pesquisa/2026-12-15-etapa-203.md)
 - [Fundamento — núcleo de Fourier da fonte tensorial da matéria](fundamentos/fonte-materia-tensorial-etapa203.md)
 - [Etapa 202 — Auditoria geométrica independente do setor tensorial](diario_de_pesquisa/2026-12-15-etapa-202.md)
