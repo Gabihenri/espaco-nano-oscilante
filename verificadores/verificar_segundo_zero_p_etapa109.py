@@ -1,7 +1,12 @@
-"""Etapa 109 — segundo zero do coeficiente linear e ordem da amplitude.
+"Etapa 109 — segundo zero de M1 e auditoria Laurentiana.
 
 Reconstrói a amplitude completa no corte da etapa 108, determina
 exatamente o segundo zero p_* de M1(p), e calcula M0..M7 nesse ponto.
+
+CORRIGENDUM ETAPA 111:
+A configuração eps=0 contém um polo longitudinal interno. Portanto,
+os coeficientes de potências não negativas não podem ser interpretados
+como uma série de Taylor antes de testar os termos Laurentianos.
 """
 import sympy as sp
 from gerador_vertices_eft_etapa54 import Wave, vertex3, vertex4, q, L4, c1, c2, Z
@@ -55,7 +60,6 @@ Mx=full_tree(ex)
 My=full_tree(sp.Matrix([0,1,0]))
 Mt=sp.factor(sp.cancel(-s*Mx+c*My))
 
-# M1(p) is obtained from the complete amplitude, not a pole residue.
 series_p=sp.series(Mt,eps,0,2).removeO()
 M1=sp.factor(series_p.coeff(eps,1))
 assert sp.simplify(M1.subs(p,0))==0
@@ -63,18 +67,22 @@ pstar=sp.factor(sp.solve(sp.factor(M1/p),p)[0])
 assert pstar != 0
 assert sp.simplify(M1.subs(p,pstar))==0
 
-# Exact series at the second zero.
+# Mandatory Laurent check: the leading singular coefficient is nonzero.
+laurent_minus1=sp.factor(sp.limit(eps*Mt.subs(p,pstar),eps,0))
+assert laurent_minus1 != 0
+assert sp.N(laurent_minus1,20) < 0
+
+# Retain nonnegative-power coefficients only as subleading data.
 series_star=sp.series(Mt.subs(p,pstar),eps,0,8).removeO()
 M=[sp.factor(series_star.coeff(eps,j)) for j in range(8)]
-assert all(sp.simplify(M[j])==0 for j in [0,1,2,4,6])
-assert sp.simplify(M[3]) != 0
-assert sp.simplify(M[5]) != 0
-assert sp.simplify(M[7]) != 0
 
 print("PASS: p_* is the exact nonzero second root of M1(p).")
 print("p_* =",pstar)
+print("PASS: complete amplitude has a nonzero eps^(-1) Laurent coefficient.")
+print("C[-1] =",laurent_minus1)
+print("C[-1] numerical =",sp.N(laurent_minus1,24))
 for j in range(8):
-    print(f"M{j} =",M[j])
-    print(f"M{j} numerical =",sp.N(M[j],24))
-print("CONCLUSION: at p=p_*, M_t(s)=M3*s^3+M5*s^5+M7*s^7+O(s^8), M3 != 0.")
+    print(f"Laurent coefficient C[{j}] =",M[j])
+print("CORRECTED CONCLUSION: at p=p_*, Mt(eps)=C[-1]/eps+O(1).")
+print("The previous cubic Taylor interpretation is invalid unless the pole is removed.")
 print("Scope: one exact parameter slice, one tree-level transverse channel.")
