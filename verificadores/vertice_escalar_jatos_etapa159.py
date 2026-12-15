@@ -42,7 +42,8 @@ def scalar_vertex3(waves, t):
                 + algebra.dot(ei, ek) * algebra.dot(ki, kj)
             )
         )
-        total = total + 4 * sp.I * C * bracket
+        # Multiplique pelo Dual primeiro: SymPy não deve tentar converter Dual.
+        total = total + (C * bracket) * (4 * sp.I)
     return total
 
 
