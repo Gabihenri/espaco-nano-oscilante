@@ -37,8 +37,8 @@ assert sp.simplify(DL-2*a**2*r*(sp.sqrt(1-eps**2)-1))==0
 assert left0==0 and right0!=0 and N0==0
 assert sp.simplify(d2+a**2*r)==0
 assert sp.simplify(sp.limit(DL*Nphys.subs(p,pstar)/DL,eps,0))==0
-assert sp.simplify(sp.limit(eL,eps,0)-ex)==sp.zeros(3,1)
-assert sp.simplify(sp.limit(eT1,eps,0)-ey)==sp.zeros(3,1)
+assert sp.simplify(sp.Matrix([sp.limit(x,eps,0) for x in eL])+ex)==sp.zeros(3,1)
+assert sp.simplify(sp.Matrix([sp.limit(x,eps,0) for x in eT1])+ey)==sp.zeros(3,1)
 print("PASS: D_L has an exact quadratic zero.")
 print("PASS: internal polarization basis is regular at eps=0.")
 print("V_left(on shell) =",left0)
