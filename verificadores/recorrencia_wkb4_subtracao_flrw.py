@@ -21,7 +21,7 @@ def d(expr, n=1):
 W2 = (sp.Rational(3, 8)/OMEGA**2 * (d(OMEGA)/OMEGA)**2
       - sp.Rational(1, 4)/OMEGA**2 * d(OMEGA, 2)/OMEGA
       - sp.Rational(1, 2)/OMEGA * d(A, 2)/A)
-W4 = (W2**2/(2*OMEGA)
+W4 = (-W2**2/(2*OMEGA)
       - d(W2, 2)/(4*OMEGA**2)
       + d(OMEGA, 2)*W2/(4*OMEGA**3)
       + 3*d(OMEGA)*d(W2)/(4*OMEGA**3)
