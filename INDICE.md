@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 226 — Redução do resíduo estático pelas equações de fundo](diario_de_pesquisa/2026-12-15-etapa-226.md)
+- [Fundamento — redução do resíduo pelas equações de fundo](fundamentos/reducao-equacoes-fundo-residuo-A-etapa226.md)
 - [Etapa 225 — Auditoria off-shell do bloco estático A](diario_de_pesquisa/2026-12-15-etapa-225.md)
 - [Fundamento — bloco estático A off-shell](fundamentos/bloco-estatico-A-off-shell-etapa225.md)
 - [Etapa 224 — Identidade off-shell completa de B na tríade de Fourier](diario_de_pesquisa/2026-12-15-etapa-224.md)
