@@ -108,6 +108,9 @@ def run_tests():
 if __name__ == "__main__":
     run_tests()
 
+# Mixed-channel calculations invalidated by etapa66.
+raise SystemExit('INVALIDADO: TL viola conservação de momento no CM. O resultado TT antissimétrico acima permanece válido; ver modelo/correcao-cinematica-mistos-etapa66.md.')
+
 # --- kinematics and amplitude assembly ---
 from gerador_vertices_eft_etapa54 import Wave, vertex3, vertex4, q, L4, c1, c2, Z
 c=sp.symbols("c", real=True); s=sp.sqrt(1-c**2)
