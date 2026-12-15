@@ -137,17 +137,17 @@ Portanto
 \]
 No exemplo ilustrativo \(b^{1/4}/M_{\rm Pl}=10^{-6}\),
 \[
-H/\Lambda_{\rm pc}\simeq2.7320\times10^{-7}.
+H/\Lambda_{\rm pc}\simeq3.0235\times10^{-7}.
 \]
 Escolhendo \(p_{\rm phys}=\sqrt{H\Lambda_{\rm pc}}\):
 \[
 \boxed{p_{\rm phys}/H\simeq1818.6,\qquad
-p_{\rm phys}/\Lambda_{\rm pc}\simeq5.227\times10^{-4}.}
+p_{\rm phys}/\Lambda_{\rm pc}\simeq5.4986\times10^{-4}.}
 \]
 O parâmetro de grande momento da redução escalar é
 \[
 r=\frac{M_{\rm Pl}^2p_{\rm phys}^2}{b}
-\simeq1.7386\times10^6.
+\simeq1.5710\times10^6.
 \]
 Assim, dentro do power counting local adotado, o momento escolhido é sub-horizonte, abaixo da escala de interação estimada e já na região de grande \(r\). Isso torna relevante a instabilidade assintótica encontrada na etapa 42, mas somente sob as hipóteses explícitas desta estimativa.
 
