@@ -21,15 +21,13 @@ com \(\omega^2=k_{\rm phys}^2+m^2\) em uma região onde a expansão pode ser des
 A soma dos produtos de gradientes é diagonal:
 \[
 \sum_{a=1}^3\partial_i\chi^a\partial_j\chi^a
-=A^2k^2\cos^2(\omega t+\cdots)
-\begin{pmatrix}
-\sin^2(kx+\alpha_1)&0&0\\
-0&\sin^2(ky+\alpha_2)&0\\
-0&0&\sin^2(kz+\alpha_3)
-\end{pmatrix},
+=A^2k^2\,\mathrm{diag}\!\left(
+\sin^2(kx-\omega t+\alpha_1),
+\sin^2(ky-\omega t+\alpha_2),
+\sin^2(kz-\omega t+\alpha_3)
+\right).
 \]
-onde a fase temporal em cada termo deve ser lida como a fase completa do respectivo campo. Mais precisamente, cada entrada diagonal é
-\(A^2 k^2\sin^2(kx_i+\alpha_i)\sin^2(\omega t-\alpha_i)\) para a convenção de fase escolhida; os fatores de fase não alteram a conclusão de isotropia.
+Cada componente diagonal depende de uma fase espacial-temporal diferente. Em um ponto genérico, as três entradas não são iguais.
 
 As três entradas diagonais não são iguais em um ponto genérico. Portanto, a tensão anisotrópica não desaparece localmente. A simetria entre os eixos não basta para produzir FLRW exato.
 
