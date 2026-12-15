@@ -27,3 +27,6 @@ A conservação integrada foi testada por diferença central: em \(\Delta\eta=5\
 
 
 **CI final aprovada:** [run 49632757826](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49632757826). Reproduziu estabilidade do corte UV (diferenças relativas \(1.310\times10^{-6}\) para densidade e \(4.403\times10^{-7}\) para pressão), estabilidade de malha (\(1.406\times10^{-5}\), \(2.546\times10^{-5}\)), resíduo relativo de continuidade \(3.080\times10^{-6}\) no passo temporal mais fino e Wronskiano dentro de \(10^{-8}\).
+
+
+No ponto reportado, \(p_{\rm ren}/\rho_{\rm ren}\simeq1.103\), não \(-1\); portanto, o resultado não tem equação de estado de constante cosmológica nesse instante. A razão permanece específica do estado e do esquema.
