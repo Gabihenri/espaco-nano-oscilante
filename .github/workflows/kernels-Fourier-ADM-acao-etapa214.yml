@@ -24,3 +24,5 @@ jobs:
 # Re-run after separating the two scalar Fourier factors.
 
 # Re-run with direct FFT control of the extrinsic block.
+
+# Re-run with Fourier coefficient audit for X.
