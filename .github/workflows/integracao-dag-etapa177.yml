@@ -1,4 +1,5 @@
 name: Integração isolada DAG-cinemática — Etapa 177
+run-name: Validação cinemática DAG
 
 on:
   push:
