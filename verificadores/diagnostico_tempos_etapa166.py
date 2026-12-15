@@ -34,8 +34,8 @@ def scalar_vertex_plain(waves, t):
         bracket = (
             2 * numeric.dot(ki, ei) * numeric.dot(ej, ek)
             + t * (
-                numeric.dot(ei, ej) * numeric.dot(ki, kk)
-                + numeric.dot(ei, ek) * numeric.dot(ki, kj)
+                numeric.dot(ei, ej) * numeric.dot(ki, ek)
+                + numeric.dot(ei, ek) * numeric.dot(ki, ej)
             )
         )
         total += 4j * C * bracket
