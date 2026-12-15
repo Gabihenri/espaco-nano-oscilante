@@ -63,3 +63,20 @@ Nenhum fator de calibração é introduzido. O teste compara separadamente o vé
 **Verificado numericamente:** concordância ou discrepância entre essa expressão independente e os kernels Fourier, conforme relatório da CI.
 
 **Ainda em aberto:** o termo temporal \(B\), a identidade completa ADM–ação, a análise de fronteiras temporais e a eventual equivalência módulo equações lineares. Esta etapa não prova estabilidade física nem backreaction.
+
+
+## 6. Resultados da CI
+
+Execução \`49669870026\`: dois testes aprovados. Para cada tríade, seis instantes foram comparados. Em todos os três blocos (direto, matéria–shift e gravitação dependente de \(R^i{}_j\)), a derivada funcional espacial em espaço real coincide com o kernel de Fourier.
+
+Maior erro relativo observado:
+- 90°: direto \(2.86\times10^{-16}\); matéria–shift \(3.05\times10^{-16}\); gravitação \(7.90\times10^{-16}\).
+- 45°: direto \(6.15\times10^{-16}\); matéria–shift \(3.99\times10^{-16}\); gravitação \(1.81\times10^{-15}\).
+
+Os resultados são compatíveis com precisão de máquina. Isso verifica, neste truncamento e nas configurações testadas, que as derivadas espaciais de \(\gamma_{ij}\) e as integrações por partes da conexão linear foram incluídas corretamente no kernel \(A_{\rm grav}\). A contribuição temporal \(-\dot B\) não foi rederivada nesta etapa.
+
+## 7. Consequência para a discrepância ADM–ação
+
+A hipótese de que o resíduo das Etapas 212–217 seja causado simplesmente pela omissão da derivada espacial de Euler–Lagrange no kernel Fourier fica **desfavorecida**: o operador espacial independente reproduz o kernel existente em precisão de máquina.
+
+O resíduo total anterior continua sem explicação. A próxima auditoria deve se concentrar na contribuição temporal \(B\), nas convenções entre \(E_{ij}\) e \(E^i{}_j\), e na redução da diferença a combinações das equações lineares dos modos e das restrições. A equivalência completa ainda não foi demonstrada.
