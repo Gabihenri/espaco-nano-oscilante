@@ -1,0 +1,17 @@
+name: Full Fourier-triad off-shell B identity Etapa 224
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/identidade-off-shell-B-triade-etapa224.py'
+      - '.github/workflows/identidade-off-shell-B-triade-etapa224.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy
+      - run: python verificadores/identidade-off-shell-B-triade-etapa224.py
