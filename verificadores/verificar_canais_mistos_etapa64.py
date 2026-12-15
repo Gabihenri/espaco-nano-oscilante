@@ -1,3 +1,5 @@
+raise SystemExit('INVALIDADO: TL/LT viola conservação de momento no CM. Ver modelo/correcao-cinematica-mistos-etapa66.md')
+
 """Etapa 64 — canais LT e conversão TL <-> LT.
 Usa o gerador de vértices auditado da etapa 54.
 """
