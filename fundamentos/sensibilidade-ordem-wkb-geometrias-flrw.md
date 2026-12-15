@@ -60,3 +60,24 @@ com \(b=0.1,0.3\) e \(\theta=0,\pi/2,\pi\). Comparam-se as diferenças de densid
 ## Limites
 
 As ordens WKB2 e WKB4 em tempo finito não são declaradas estados Hadamard exatos. O cálculo usa corte e malha finitos, fundos prescritos e não resolve retroação semiclassica. O perfil \(\beta_k\) é um experimento parametrizado, não uma previsão do mecanismo nano-oscilante. Não se interpreta a diferença entre preparações como energia escura.
+
+## Resultados da validação
+
+CI aprovada: [run 49638192438](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49638192438).
+
+- Frequência inicial mínima: \(W^{[2]}_{\min}=0.4992104340\) e \(W^{[4]}_{\min}=1.000000000\); ambas positivas em toda a malha \(0\leq k\leq20\).
+- Erro máximo do Wronskiano: \(4.441\times10^{-16}\).
+- Erro máximo na reconstrução dos dados físicos comuns entre os fundos, dentro de cada ordem: \(8.882\times10^{-16}\).
+- Resíduo relativo máximo da continuidade analítica: \(3.578\times10^{-11}\).
+- Desacordo inicial máximo entre os fundos, dentro de cada preparação, para \((\Delta\rho,\Delta P)\): \(1.416\times10^{-15}\).
+
+A maior diferença absoluta entre as respostas WKB2 e WKB4, tomando todos os seis estados e os dois fundos, foi:
+
+| \(\eta\) | Maior diferença absoluta em \((\Delta\rho,\Delta P)\) |
+|---:|---:|
+| 1,0 | \(3.52488132\times10^{-1}\) |
+| 1,2 | \(4.19597754\times10^{-2}\) |
+| 1,5 | \(3.80627835\times10^{-3}\) |
+| 2,0 | \(2.14823951\times10^{-3}\) |
+
+As respostas das duas preparações diferem claramente no instante inicial e continuam diferentes durante a evolução, embora a maior separação observada diminua nos instantes amostrados. Isso quantifica a sensibilidade ao estado preparado; não demonstra que WKB4 seja o estado físico correto nem que WKB2 seja uma aproximação controlada para todos os modos.
