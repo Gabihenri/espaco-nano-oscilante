@@ -6,10 +6,13 @@ on:
       - "verificadores/recorrencia_wkb6_uv_flrw.py"
       - ".github/workflows/recorrencia-wkb6-uv-flrw.yml"
   workflow_dispatch:
+concurrency:
+  group: wkb6-uv-flrw-main
+  cancel-in-progress: true
 jobs:
   wkb6:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
