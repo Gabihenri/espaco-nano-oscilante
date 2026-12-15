@@ -3,16 +3,9 @@
 import numpy as np
 import sympy as sp
 from scipy.integrate import solve_ivp
+from scipy.special import expit
 
 ETA, K, MASS = sp.symbols("eta k m", positive=True, real=True)
-T = ETA - sp.Rational(1, 2)
-X = sp.exp(-1/T)
-Y = sp.exp(-1/(1-T))
-S = X/(X+Y)
-A_SMOOTH = 1 + S*(ETA**2-1)
-A2_SMOOTH = sp.diff(A_SMOOTH, ETA, 2)/A_SMOOTH
-A_FUN = sp.lambdify(ETA, A_SMOOTH, "numpy")
-A2_FUN = sp.lambdify(ETA, A2_SMOOTH, "numpy")
 
 # WKB recurrence on the eta>=1 branch, where a(eta)=eta**2 exactly.
 A = ETA**2
@@ -51,12 +44,27 @@ def wkb_data(funcs):
     vp = (-1j*w-wp/(2*w))*v
     return v,vp
 
+def background(eta):
+    if eta <= 0.5:
+        return 1.0, 0.0
+    if eta >= 1.0:
+        return eta**2, 2.0/eta**2
+    t=eta-0.5
+    L=-1.0/t+1.0/(1.0-t)
+    s=float(expit(L))
+    Lp=1.0/t**2+1.0/(1.0-t)**2
+    Lpp=-2.0/t**3+2.0/(1.0-t)**3
+    sp1=s*(1.0-s)*Lp
+    sp2=s*(1.0-s)*((1.0-2.0*s)*Lp**2+Lpp)
+    a=1.0+s*(eta**2-1.0)
+    app=sp2*(eta**2-1.0)+4.0*eta*sp1+2.0*s
+    return a,app/a
+
 def rhs(eta,y):
     n=KS.size
     v=y[:n]
     vp=y[n:]
-    a=float(A_FUN(eta))
-    curvature=float(A2_FUN(eta))
+    a,curvature=background(eta)
     om2=KS**2+a*a-curvature
     return np.concatenate((vp,-om2*v))
 
