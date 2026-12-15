@@ -100,3 +100,20 @@ Este cálculo é uma avaliação local das ambiguidades no fundo de teste. Não 
 - R. M. Wald, “Trace anomaly of a conformally invariant quantum field in curved spacetime”, *Phys. Rev. D* **17**, 1477 (1978), [DOI](https://doi.org/10.1103/PhysRevD.17.1477).
 - W. Tichy e É. É. Flanagan, “How unique is the expected stress-energy tensor of a massive scalar field?”, [arXiv:gr-qc/9807015](https://arxiv.org/abs/gr-qc/9807015).
 - “Existence and Uniqueness of Solutions of the Semiclassical Einstein Equation in Cosmological Models”, *Annales Henri Poincaré* (2021), [DOI](https://doi.org/10.1007/s00023-021-01067-8).
+
+## 7. Auditoria computacional
+
+A CI **49633787638** foi concluída com sucesso: [execução](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49633787638).
+
+O verificador simbólico obteve:
+- \(H_{00}^{(1)}=-8/t^4\) e \(H_{ii}^{(1)}/g_{ii}=-8/t^4\);
+- resíduo de conservação de \(H^{(1)}_{\mu\nu}\): exatamente zero;
+- diferença entre o traço e \(6\Box R\): exatamente zero;
+- resíduo de conservação da combinação completa com \(c_0,c_1,c_2\) arbitrários: exatamente zero.
+
+No instante correspondente a \(\eta=1.2\), \(t=72/125\). Para coeficiente unitário e demais nulos, as contribuições numéricas são:
+- termo \(c_0\): \((\Delta\rho,\Delta p)=(-1,+1)\), com \(m=1\);
+- termo \(c_1\): \((+4.01877572016,0)\);
+- termo \(c_2\): \((-72.6775123004,-72.6775123004)\).
+
+Esses números apenas avaliam a sensibilidade a coeficientes unitários no sistema de unidades adotado. Não são escolhas recomendadas nem parâmetros físicos medidos.
