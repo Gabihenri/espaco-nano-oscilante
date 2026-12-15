@@ -17,3 +17,5 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy
       - run: python verificadores/hessiano-covariante-lapse-etapa206.py
+
+# Reexecução após correção do sinal no verificador espectral.
