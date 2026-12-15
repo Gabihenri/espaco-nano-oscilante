@@ -1,0 +1,18 @@
+name: Second order scalar triad Etapa 197
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/resposta-segunda-ordem-triade-etapa197.py"
+      - ".github/workflows/resposta-segunda-ordem-triade-etapa197.yml"
+  workflow_dispatch:
+jobs:
+  triad-response:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python verificadores/resposta-segunda-ordem-triade-etapa197.py
