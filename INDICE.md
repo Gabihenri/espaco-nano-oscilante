@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 194 — Robustez bidimensional e sensibilidade a estados iniciais](diario_de_pesquisa/2026-12-15-etapa-194.md)
+- [Fundamento — mapa de estabilidade e estados gaussianos iniciais](fundamentos/robustez-estabilidade-etapa194.md)
 - [Etapa 193 — Mapa paramétrico de estabilidade assintótica](diario_de_pesquisa/2026-12-15-etapa-193.md)
 - [Fundamento — condição analítica e varredura de parâmetros](fundamentos/mapa-estabilidade-parametrica-etapa193.md)
 - [Etapa 192 — Evolução numérica dos modos escalares e tensoriais](diario_de_pesquisa/2026-12-15-etapa-192.md)
