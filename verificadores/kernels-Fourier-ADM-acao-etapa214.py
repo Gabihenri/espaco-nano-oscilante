@@ -67,14 +67,15 @@ def action_kernel(t,p,q,sp,sq,e):
                 if np.linalg.norm(g+v+r)>1e-9: continue
                 Ag+=a**3/(2*kap)*(4*H*ar*np.trace(R))
         for r,Qr,ar,chr in modes:
+            Sr=np.outer(r,r)*chr/a**2
             T=G/2
             for v,Qv,av,chv in modes:
                 if np.linalg.norm(g+v+r)>1e-9: continue
                 R=(-G@np.outer(v,v)
                    -.5*(np.outer(g,G@v)+np.outer(g,G.T@v)-np.dot(g,v)*G))*chv/a**2
-                Ag+=a**3/(2*kap)*(2*np.trace(S@R)-2*np.trace(S)*np.trace(R))
-                S=np.outer(v,v)*chv/a**2
-                Bv+=a**3/(2*kap)*(-2*ar*np.trace(T@S))
+                Ag+=a**3/(2*kap)*(2*np.trace(Sr@R)-2*np.trace(Sr)*np.trace(R))
+                Sv=np.outer(v,v)*chv/a**2
+                Bv+=a**3/(2*kap)*(-2*ar*np.trace(T@Sv))
     return np.real(np.array([Ad,Ash,Ag,Bv]))
 
 def audit(p,q,dt=.02):
