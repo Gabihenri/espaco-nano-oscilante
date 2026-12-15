@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 186 — Pulso FLRW assintoticamente estático](diario_de_pesquisa/2026-12-15-etapa-186.md)
+- [Fundamento — fator de escala em pulso FLRW](fundamentos/fator-escala-pulso-flrw-etapa186.md)
 - [Etapa 185 — Da ação escalar ao potencial dos modos em FLRW](diario_de_pesquisa/2026-12-15-etapa-185.md)
 - [Fundamento — ação escalar e potencial dos modos em FLRW](fundamentos/acao-escalar-potencial-modos-flrw-etapa185.md)
 - [Etapa 184 — Robustez dos perfis temporais do pulso](diario_de_pesquisa/2026-12-15-etapa-184.md)
