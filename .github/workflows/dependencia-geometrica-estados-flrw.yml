@@ -1,0 +1,22 @@
+name: Dependencia geometrica das diferencas entre estados quanticos FLRW
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/dependencia_geometrica_estados_flrw.py"
+      - ".github/workflows/dependencia-geometrica-estados-flrw.yml"
+  workflow_dispatch:
+jobs:
+  geometry-state-dependence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy scipy sympy
+      - name: Compare FLRW expansion histories
+        working-directory: verificadores
+        run: python dependencia_geometrica_estados_flrw.py
