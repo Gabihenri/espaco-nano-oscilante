@@ -58,7 +58,7 @@ def main():
     print("Hadamard Gaussian states: temporal evolution on prescribed smooth FLRW")
     print("m=1, a(eta)=eta^2 for eta>=1, eta in [1,2], kc=2")
     fine,wf=evaluate(12.0,0.025,0.08)
-    refined,wr=evaluate(12.0,0.025,0.04)
+    refined,wr=evaluate(12.0,0.025,0.02)
     coarse,_=evaluate(12.0,0.05,0.08)
 
     worst_cons=max(x[2] for x in fine.values())
@@ -81,7 +81,7 @@ def main():
     print(f"Maximum analytic continuity residual: {worst_cons:.3e}")
     print(f"Maximum excited-state Wronskian/Bogoliubov error: {worst_norm:.3e}")
     print(f"Reference Wronskian fine/refined: {wf:.3e}/{wr:.3e}")
-    print(f"Relative change max_step halved: {max_stepdiff:.3e}")
+    print(f"Relative change max_step reduced by factor four: {max_stepdiff:.3e}")
     print(f"Relative change dk=.05 -> .025: {max_griddiff:.3e}")
 
     if max(wf,wr,worst_norm)>2e-8:
