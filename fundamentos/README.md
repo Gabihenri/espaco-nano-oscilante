@@ -37,3 +37,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Recorrência WKB de sexta ordem e admissibilidade UV](recorrencia-wkb6-admissibilidade-uv-flrw.md)
 - [Critério de Hadamard e limite das preparações WKB finitas](criterio-hadamard-limite-wkb-finito.md)
 - [Referência Hadamard por evolução FLRW suave](referencia-hadamard-evolucao-flrw-suave.md)
+- [Estados excitados Hadamard e diferenças do tensor energia-momento em FLRW](estados-excitados-hadamard-diferencas-tensor-flrw.md)
