@@ -123,7 +123,7 @@ class Stage225Tests(unittest.TestCase):
                 +A**2*K*Qp*Qq-A**2*K*pd*(Qp*cq+Qq*cp)-5*cp*cq),
         }
         for name, value in expected.items():
-            self.assertEqual(sp.factor(RESULTS[name]['delta_off_shell']-value), 0)
+            self.assertTrue(sp.simplify(RESULTS[name]['delta_off_shell']-value) == 0)
             self.assertNotEqual(sp.simplify(RESULTS[name]['delta_after_lapse']), 0)
 
     def test_shift_constraint_does_not_force_static_identity(self):
