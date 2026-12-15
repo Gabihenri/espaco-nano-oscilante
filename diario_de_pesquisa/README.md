@@ -18,3 +18,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Expansão adiabática explícita de densidade e pressão](2026-12-15-expansao-adiabatica-rho-p.md)
 - [15/12/2026 — Integral renormalizada do escalar massivo em FLRW](2026-12-15-integral-renormalizada-escalar-flrw.md)
 - [15/12/2026 — Dependência do tensor renormalizado em estados quânticos](2026-12-15-dependencia-estado-tensor-renormalizado.md)
+- [15/12/2026 — Ambiguidades finitas locais da renormalização em FLRW](2026-12-15-ambiguidades-finitas-renormalizacao.md)
