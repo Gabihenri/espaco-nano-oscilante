@@ -135,6 +135,10 @@ Neste exemplo, a subtração UV de ordens 0, 2 e 4, a quadratura e a conservaç�
 
 A prescrição inicial é de quarta ordem adiabática em tempo finito; não afirmamos que seja um estado de Bunch–Davies. O resultado também não remove as ambiguidades finitas locais de renormalização do tensor energia-momento.
 
+
+
+Para o ponto numérico reportado, \(p_{\rm ren}/\rho_{\rm ren}\simeq1.103\), não \(-1\). Portanto, mesmo sem atribuir significado cosmológico universal a essa razão, este resultado particular **não** se comporta como uma constante cosmológica naquele instante.
+
 ## 6. Limites e próximos testes
 
 Ainda faltam:
