@@ -100,4 +100,4 @@ A cauda observada é mais rápida que a comparação WKB2/WKB4 anterior (ajuste 
 
 Verificador: verificadores/recorrencia_wkb6_uv_flrw.py. Workflow: .github/workflows/recorrencia-wkb6-uv-flrw.yml.
 
-Execuções aprovadas da versão otimizada: [49640395503](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49640395503) e [49640389999](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49640389999). A versão posterior incluiu asserções simbólicas explícitas adicionais e aguarda sua execução final.
+Execuções aprovadas da versão otimizada: [49640395503](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49640395503) e [49640389999](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49640389999). A revisão com asserções simbólicas explícitas também foi aprovada: [49640590965](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49640590965).
