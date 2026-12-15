@@ -70,3 +70,16 @@ O bloco de matéria direta está normalizado de modo consistente. A discrepânci
 - contribuição do shift na ação de matéria versus termos geométricos no lado ADM.
 
 Até essa auditoria, não usar a Etapa 212 como prova de equivalência entre as formulações.
+
+
+## 7. Errata da Etapa 214 — implementação do bloco extrínseco
+
+A Etapa 214 encontrou um erro de implementação no verificador desta etapa. Na montagem em espaço real do bloco
+\[
+a^2[2(X^2)_{ij}-(\operatorname{tr}X)X_{ij}+H\alpha_1X_{ij}],
+\]
+a subtração \(-(\operatorname{tr}X)X_{ij}\) estava dentro do laço de soma sobre \(m\), sendo aplicada três vezes. O código foi corrigido para realizar a soma matricial \(2X_{im}X_{mj}\) no laço e subtrair o termo de traço uma única vez.
+
+Os desvios originais de 2.4398% e 1.8286% ficam invalidados como resultados físicos/numéricos da comparação corrigida. Com o verificador corrigido e a reconstrução independente dos kernels de Fourier, os desvios são 0.9840739% (90°) e 0.5870830% (45°). A concordância entre kernels e implementação em grade é melhor que \(3\times10^{-15}\) nos blocos geométricos.
+
+A discrepância residual continua aberta. A CI da Etapa 214 valida a tradução dos funcionais para Fourier, não a equivalência entre a derivação ADM e a ação.
