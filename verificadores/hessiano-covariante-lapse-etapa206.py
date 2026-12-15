@@ -48,7 +48,7 @@ class LapseHessianTests(unittest.TestCase):
         fields=np.zeros((3,3,n,n),complex)
         for i in range(3):
             for j in range(3):
-                fields[i,j]=d(z,i)*d(al,j)+d(z,j)*d(al,i)
+                fields[i,j]=-(d(z,i)*d(al,j)+d(z,j)*d(al,i))
         # The omitted isotropic term is TT-null.
         coeff=np.fft.fft2(fields[0,1])[k[0],k[1]]/(n*n)
         conv=(p[0]*q[1]+p[1]*q[0])*.7*(-.4)+(q[0]*p[1]+q[1]*p[0])*.3*.2
