@@ -33,7 +33,7 @@ def compile_w(expr):
             for q in (expr,sp.diff(expr,ETA))]
 
 F4, F6 = compile_w(WKB4), compile_w(WKB6)
-KS = np.geomspace(8.0, 2048.0, 257)
+KS = np.geomspace(2.0, 32.0, 121)
 KMAX = float(KS[-1])
 
 def wkb_data(funcs):
@@ -71,41 +71,57 @@ def rhs(eta,y):
 def wronskian(v,vp,u,up):
     return v*up-vp*u
 
-def main():
+def integrate(max_step):
     # Exact Minkowski positive-frequency data in the static past eta<=1/2.
     omega0=np.sqrt(KS**2+1.0)
     v0=1/np.sqrt(2*omega0)+0j
     vp0=-1j*omega0*v0
     y0=np.concatenate((v0,vp0))
-    sol=solve_ivp(rhs,(0.5,1.0),y0,method="DOP853",rtol=2e-11,
-                  atol=2e-13,max_step=np.pi/(16*KMAX),dense_output=False)
+    sol=solve_ivp(rhs,(0.5,1.0),y0,method="DOP853",rtol=2e-13,
+                  atol=2e-15,max_step=max_step,dense_output=False)
     if not sol.success:
         raise RuntimeError(sol.message)
-    vr, vpr=sol.y[:KS.size,-1],sol.y[KS.size:,-1]
+    return sol,sol.y[:KS.size,-1],sol.y[KS.size:,-1]
+
+def main():
+    # Compare two independent step resolutions; avoid claiming UV powers
+    # beyond the range where the ODE integration resolves the mixing.
+    h=np.pi/(64*KMAX)
+    sol,vr,vpr=integrate(h)
+    sol2,vr2,vpr2=integrate(h/2)
     wr_ref=np.max(np.abs(wronskian(vr,vpr,np.conjugate(vr),
                                    np.conjugate(vpr))-1j))
     v4,vp4=wkb_data(F4)
     v6,vp6=wkb_data(F6)
-    # ref = alpha * wkb + beta * wkb*, so beta = W[wkb,ref]/i.
     beta4=wronskian(v4,vp4,vr,vpr)/1j
     beta6=wronskian(v6,vp6,vr,vpr)/1j
+    beta4fine=wronskian(v4,vp4,vr2,vpr2)/1j
+    beta6fine=wronskian(v6,vp6,vr2,vpr2)/1j
     alpha4=wronskian(vr,vpr,np.conjugate(v4),np.conjugate(vp4))/1j
     alpha6=wronskian(vr,vpr,np.conjugate(v6),np.conjugate(vp6))/1j
     err4=np.max(np.abs(np.abs(alpha4)**2-np.abs(beta4)**2-1))
     err6=np.max(np.abs(np.abs(alpha6)**2-np.abs(beta6)**2-1))
-    if max(wr_ref,err4,err6)>2e-7:
+    mask=KS>=8
+    rel4=np.max(np.abs(beta4fine[mask]-beta4[mask])/
+                 np.maximum(np.abs(beta4fine[mask]),1e-15))
+    rel6=np.max(np.abs(beta6fine[mask]-beta6[mask])/
+                 np.maximum(np.abs(beta6fine[mask]),1e-15))
+    if max(wr_ref,err4,err6)>2e-8:
         raise AssertionError("reference Wronskian or Bogoliubov normalization failed")
-    for name,beta in (("WKB4 vs Hadamard reference",beta4),
-                      ("WKB6 vs Hadamard reference",beta6)):
-        mask=(KS>=64)&(np.abs(beta)>1e-14)
-        slope,intercept=np.polyfit(np.log(KS[mask]),np.log(np.abs(beta[mask])),1)
-        print(f"{name}: fitted beta ~ k^{slope:.6f}, k>=64")
-        print(f"{name}: beta(k=2048)={abs(beta[-1]):.12e}")
+    if max(rel4,rel6)>0.25:
+        raise AssertionError("Bogoliubov mixing not converged under step refinement")
+    for name,beta in (("WKB4 vs Hadamard reference",beta6fine*0+beta4fine),
+                      ("WKB6 vs Hadamard reference",beta6fine)):
+        fit=(KS>=8)&(KS<=32)&(np.abs(beta)>1e-14)
+        slope,_=np.polyfit(np.log(KS[fit]),np.log(np.abs(beta[fit])),1)
+        print(f"{name}: diagnostic fitted beta ~ k^{slope:.6f}, 8<=k<=32")
+        print(f"{name}: beta(k=32)={abs(beta[-1]):.12e}")
     print(f"reference Wronskian error={wr_ref:.3e}")
     print(f"WKB4 Bogoliubov identity error={err4:.3e}")
     print(f"WKB6 Bogoliubov identity error={err6:.3e}")
-    print(f"ODE evaluations={sol.nfev}; max_step={np.pi/(16*KMAX):.6e}")
-    print("PASS: smooth static-past Hadamard reference evolved to eta=1.")
-    print("LIMIT: fitted finite-band powers are diagnostics, not a microlocal proof.")
+    print(f"max relative beta change under h->h/2: WKB4={rel4:.3e}, WKB6={rel6:.3e}")
+    print(f"ODE evaluations coarse/fine={sol.nfev}/{sol2.nfev}; max_step={h:.6e}")
+    print("PASS: smooth static-past Hadamard reference and resolution check.")
+    print("LIMIT: finite-band beta fits are not a microlocal proof.")
 if __name__=="__main__":
     main()
