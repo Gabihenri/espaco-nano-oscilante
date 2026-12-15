@@ -1,0 +1,19 @@
+name: Second-order ADM constraints TT Etapa 210
+
+on:
+  push:
+    paths:
+      - "verificadores/restricoes-segunda-ordem-TT-etapa210.py"
+      - ".github/workflows/restricoes-segunda-ordem-TT-etapa210.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python verificadores/restricoes-segunda-ordem-TT-etapa210.py
