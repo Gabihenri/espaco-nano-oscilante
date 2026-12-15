@@ -1,3 +1,5 @@
+raise SystemExit('INVALIDADO: TL/LT viola conservação de momento no CM. Ver modelo/correcao-cinematica-mistos-etapa66.md')
+
 """Etapa 65 — transições entre TT/LL e canais mistos TL/LT.
 Benchmark e convenções conforme etapas 59–64. Requer o gerador da etapa 54
 (gerador_vertices_eft_etapa54.py) no mesmo diretório.
