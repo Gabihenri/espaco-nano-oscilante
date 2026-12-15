@@ -9,7 +9,7 @@ Estudamos a família de soluções normalizadas
 \]
 O Wronskiano canônico permanece \(i\), mas a contribuição modal ao observável de dois pontos passa a depender de \(\alpha_k,\beta_k\) e da fase de \(v_k\).
 
-Testamos oito pares de fundo/modo (\(\chi_0=0.5,1,2,3\), \(k=3,10\)), com \(|\beta|=0.1,0.5\) e fases \(0,\pi/2,\pi\): 48 transformações. Para cada caso, verificamos identidade de Bogoliubov e Wronskiano no início e no fim da integração até \(t=1\).
+Testamos seis pares admissíveis de fundo/modo (\(\chi_0=0.5,1,2,3\), \(k=3,10\)), com \(|\beta|=0.1,0.5\) e fases \(0,\pi/2,\pi\): 36 transformações. Para cada caso, verificamos identidade de Bogoliubov e Wronskiano no início e no fim da integração até \(t=1\).
 
 Na superfície inicial WKB, a razão de potência é \(|\alpha+\beta|^2\). Os valores variam de 0,3820 a 2,6180 nos parâmetros testados. Assim, a normalização canônica, sozinha, não determina o espectro de dois pontos.
 
