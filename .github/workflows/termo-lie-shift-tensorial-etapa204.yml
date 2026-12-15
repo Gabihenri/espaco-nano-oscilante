@@ -1,0 +1,19 @@
+name: ADM Lie shift tensor block Etapa 204
+
+on:
+  push:
+    paths:
+      - "verificadores/termo-lie-shift-tensorial-etapa204.py"
+      - ".github/workflows/termo-lie-shift-tensorial-etapa204.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python verificadores/termo-lie-shift-tensorial-etapa204.py
