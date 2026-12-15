@@ -1,0 +1,21 @@
+name: Estados de Bogoliubov dos modos escalares FLRW
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/bogoliubov_estados_modos_escalar_flrw.py"
+      - ".github/workflows/bogoliubov-estados-modos-escalar-flrw.yml"
+  workflow_dispatch:
+jobs:
+  bogoliubov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy scipy
+      - name: Check Bogoliubov transformations and Wronskians
+        run: python verificadores/bogoliubov_estados_modos_escalar_flrw.py
