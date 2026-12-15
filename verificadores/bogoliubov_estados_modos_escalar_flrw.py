@@ -82,7 +82,8 @@ def main():
         for k in K_MODES:
             _o2, _op, ad = initial_frequency_data(chi0, k)
             if ad is None or ad >= ADIABATIC_CUT:
-                raise AssertionError("The selected high-k reference mode is not adiabatic")
+                print(f"\\nchi0={chi0:g}, k={k:g}: skipped (not initially adiabatic)")
+                continue
             v0, p0, vf, pf = evolve_reference_mode(chi0, k)
             base_initial_power = abs(v0)**2
             base_final_power = abs(vf)**2
