@@ -9,3 +9,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Média da métrica, curvatura e backreaction](media-curvatura-backreaction.md)
 - [Cálculo controlado: métrica conforme periódica em Minkowski](calculo-conforme-periodico-minkowski.md)
 - [Média escalar com volume próprio no ansatz conforme](media-escalar-volume-proprio-ansatz-conforme.md)
+- [Perturbação conforme espaço-temporal e restrição hamiltoniana](perturbacao-conforme-espaco-temporal-restricao-hamiltoniana.md)
