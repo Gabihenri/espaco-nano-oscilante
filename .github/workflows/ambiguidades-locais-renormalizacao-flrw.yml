@@ -1,0 +1,21 @@
+name: Ambiguidades locais de renormalizacao em FLRW
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/ambiguidades_locais_renormalizacao_flrw.py"
+      - ".github/workflows/ambiguidades-locais-renormalizacao-flrw.yml"
+  workflow_dispatch:
+jobs:
+  local-ambiguities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SymPy
+        run: python -m pip install --upgrade pip sympy
+      - name: Verify local tensors and conservation
+        run: python verificadores/ambiguidades_locais_renormalizacao_flrw.py
