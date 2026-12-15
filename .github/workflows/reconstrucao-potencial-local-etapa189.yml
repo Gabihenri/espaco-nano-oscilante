@@ -1,0 +1,19 @@
+name: Local scalar potential reconstruction Etapa 189
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/reconstrucao-potencial-local-etapa189.py"
+      - ".github/workflows/reconstrucao-potencial-local-etapa189.yml"
+  workflow_dispatch:
+
+jobs:
+  local-potential:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python verificadores/reconstrucao-potencial-local-etapa189.py
