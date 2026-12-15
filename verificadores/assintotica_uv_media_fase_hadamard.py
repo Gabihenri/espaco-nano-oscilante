@@ -64,7 +64,7 @@ def main():
             griderr=max(abs(rho-rc)/abs(rho),abs(p-pc)/max(abs(p),1e-30))
             cuterr=max(abs(rho-rt)/abs(rho),abs(p-pt)/max(abs(p),1e-30))
             max_grid=max(max_grid,griderr)
-            max_cut=max(max_cut,cutterr if False else cuterr)
+            max_cut=max(max_cut,cuterr)
             print(f"eta={eta:.1f}, kc={kc:.1f}: "
                   f"rho={rho:.10e}, p={p:.10e}, w={p/rho:.8f}, "
                   f"rho/UV={rho/uv:.8f}, UV_pressure_ratio={p/rho:.8f}, "
