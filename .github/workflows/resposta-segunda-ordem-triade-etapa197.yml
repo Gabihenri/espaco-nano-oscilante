@@ -16,3 +16,5 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy
       - run: python verificadores/resposta-segunda-ordem-triade-etapa197.py
+
+# CI reavaliado após publicação do fundamento e do diário da Etapa 197.
