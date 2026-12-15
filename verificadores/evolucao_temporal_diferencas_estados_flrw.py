@@ -56,8 +56,8 @@ def state_difference(eta, ks, yref, amplitude, phase):
                  for s, r in ((rs, rr), (ps, pr), (ds, dr)))
 
 
-def calculate_history(n_time):
-    ks, sol, _ = integrate_modes(K_MAX, DK, ETA_MAX, dense_output=True)
+def calculate_history(n_time, rtol=2e-11):
+    ks, sol, _ = integrate_modes(K_MAX, DK, ETA_MAX, rtol=rtol, dense_output=True)
     etas = np.linspace(ETA_MIN, ETA_MAX, n_time)
     history, max_w = {}, 0.0
     for b, phase in STATES:
@@ -103,48 +103,55 @@ def finite_difference_residual(etas, history):
 def main():
     print("State-difference evolution: a(eta)=eta^2, m=1, eta in [1,2]")
     print(f"K={K_MAX}, dk={DK}, Gaussian beta with kc={K_C}")
-    ec, hc, wc = calculate_history(81)
-    ef, hf, wf = calculate_history(161)
-    if not np.array_equal(ec, ef[::2]):
+    ec, hc, wc = calculate_history(81, rtol=2e-11)
+    ef, hf, wf = calculate_history(161, rtol=2e-11)
+    er, hr, wr = calculate_history(161, rtol=2e-12)
+    if not np.array_equal(ec, ef[::2]) or not np.array_equal(ef, er):
         raise AssertionError("Temporal grids are not nested")
 
-    analytic_max, per_state = residuals(ef, hf)
+    analytic_max, per_state = residuals(er, hr)
     fd_coarse = finite_difference_residual(ec, hc)
     fd_fine = finite_difference_residual(ef, hf)
-    print(f"Maximum Wronskian error: {max(wc,wf):.3e}")
+    print(f"Maximum Wronskian error: {max(wc,wf,wr):.3e}")
     print(f"Analytic conservation residual (relative): {analytic_max:.3e}")
     print(f"Finite-difference residual, 81 points: {fd_coarse:.3e}")
     print(f"Finite-difference residual, 161 points: {fd_fine:.3e}")
     for key, value in per_state.items():
         print(f"  analytic b={key[0]:.1f}, theta={key[1]/np.pi:.2f}pi: {value:.3e}")
 
-    max_time_refinement = 0.0
+    max_sampling_difference = 0.0
+    max_solver_difference = 0.0
     for key in STATES:
         for idx, label in ((0, "rho"), (1, "p")):
             cvals, fvals = hc[key][idx], hf[key][idx][::2]
             scale = max(float(np.max(np.abs(fvals))), 1e-12)
-            rel = float(np.max(np.abs(cvals-fvals))/scale)
-            max_time_refinement = max(max_time_refinement, rel)
-            print(f"TIME GRID {key} {label}: {rel:.3e}")
+            rel_sample = float(np.max(np.abs(cvals-fvals))/scale)
+            max_sampling_difference = max(max_sampling_difference, rel_sample)
+            nominal, refined = hf[key][idx], hr[key][idx]
+            scale_solver = max(float(np.max(np.abs(refined))), 1e-12)
+            rel_solver = float(np.max(np.abs(nominal-refined))/scale_solver)
+            max_solver_difference = max(max_solver_difference, rel_solver)
+            print(f"NESTED SAMPLING {key} {label}: {rel_sample:.3e}")
+            print(f"SOLVER RTOL 2e-11 -> 2e-12 {key} {label}: {rel_solver:.3e}")
 
-    if max(wc,wf) > 1e-8:
+    if max(wc,wf,wr) > 1e-8:
         raise AssertionError("Canonical Wronskian condition failed")
     if analytic_max > 2e-8:
         raise AssertionError(f"Analytic conservation failed: {analytic_max:.3e}")
     if fd_fine >= fd_coarse:
         raise AssertionError("Finite-difference diagnostic did not improve")
-    if max_time_refinement > 2e-3:
-        raise AssertionError(f"Time-grid refinement failed: {max_time_refinement:.3e}")
-    for key, (rho, pressure, _) in hf.items():
+    if max_solver_difference > 2e-6:
+        raise AssertionError(f"Solver-tolerance refinement failed: {max_solver_difference:.3e}")
+    for key, (rho, pressure, _) in hr.items():
         if np.ptp(rho) < 1e-8 or np.ptp(pressure) < 1e-8:
             raise AssertionError(f"Temporal evolution unresolved: {key}")
 
     print("\nSelected samples:")
     for target in (1.0, 1.2, 1.5, 2.0):
-        i = int(np.argmin(np.abs(ef-target)))
+        i = int(np.argmin(np.abs(er-target)))
         print(f"eta={ef[i]:.2f}")
         for key in STATES:
-            rho, pressure, _ = hf[key]
+            rho, pressure, _ = hr[key]
             print(f"  b={key[0]:.1f}, theta={key[1]/np.pi:.2f}pi: "
                   f"delta_rho={rho[i]:+.9e}, delta_p={pressure[i]:+.9e}, "
                   f"w_delta={pressure[i]/rho[i]:+.7f}")
