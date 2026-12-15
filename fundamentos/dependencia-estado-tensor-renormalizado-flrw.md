@@ -44,6 +44,34 @@ A integração usa \(K_{\max}=40\), \(\Delta k=0.05\), com os modos evoluídos s
 
 Os valores numéricos e a auditoria da CI são registrados abaixo após a execução reproduzível do verificador.
 
+## 3.1. Resultados reproduzidos pela CI
+
+A execução GitHub Actions **49633188912** foi aprovada. Valores em unidades \(m^4\), no ponto \(\eta=1.2\):
+
+| Estado | \(\rho_{\rm ren}\) | \(p_{\rm ren}\) |
+|---|---:|---:|
+| Referência \(b=0\) | \(-8.31906194\times10^{-3}\) | \(-9.17888002\times10^{-3}\) |
+| \(b=0.1,\theta=0\) | \(+3.29649466\times10^{-4}\) | \(-5.03272464\times10^{-3}\) |
+| \(b=0.1,\theta=\pi/2\) | \(-6.85079505\times10^{-3}\) | \(-2.98648626\times10^{-4}\) |
+| \(b=0.1,\theta=\pi\) | \(-1.60482477\times10^{-2}\) | \(-1.29455189\times10^{-2}\) |
+| \(b=0.3,\theta=0\) | \(+2.05010299\times10^{-2}\) | \(+4.42242639\times10^{-3}\) |
+| \(b=0.3,\theta=\pi/2\) | \(-1.12621091\times10^{-3}\) | \(+1.87542461\times10^{-2}\) |
+| \(b=0.3,\theta=\pi\) | \(-2.88634225\times10^{-2}\) | \(-1.93645378\times10^{-2}\) |
+
+A fase de Bogoliubov tem efeito mensurável: mesmo com o mesmo módulo \(|\beta_k|\), as densidades e pressões variam. Isso decorre dos termos de interferência entre \(v_k\) e \(v_k^*\), não de uma alteração dos contratermos.
+
+### Controles
+
+- Erro máximo do Wronskiano após transformação: \(1.299\times10^{-14}\).
+- Para \(b=0\), o cálculo recupera a referência dentro de \(10^{-13}\).
+- Em \(k=K_{\max}=40\), \(|\beta_k|\) é da ordem de \(10^{-175}\) para \(b=0.1\) e \(10^{-174}\) para \(b=0.3\).
+- Para o estado \(b=0.3,\theta=\pi/2\), o resíduo relativo da continuidade caiu de \(2.129\times10^{-5}\) para \(7.749\times10^{-6}\) ao reduzir pela metade o passo temporal.
+- O teste de continuidade também foi repetido para a referência; os resultados são compatíveis com os do estudo integrado anterior.
+
+A variação de estado é grande em comparação com o valor de referência. Portanto, não é legítimo tratar o número obtido para um estado escolhido como uma previsão universal do fundo.
+
+Workflow: [execução 49633188912](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49633188912).
+
 ## 4. Interpretação e limites
 
 Uma mudança de \(\rho_{\rm ren}\) ou \(p_{\rm ren}\) sob \(\beta_k\neq0\), mantendo fundo e subtração fixos, mostra dependência do estado quântico. Não é uma alteração da geometria nem uma nova constante cosmológica.
