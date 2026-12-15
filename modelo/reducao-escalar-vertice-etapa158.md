@@ -31,8 +31,8 @@ e
 \[
 \operatorname{tr}(A_iD_{jk})
 =2iC_i\left[
-(e_i\cdot e_j)(k_i\cdot k_k)
-+(e_i\cdot e_k)(k_i\cdot k_j)
+(e_i\cdot e_j)(k_i\cdot e_k)
++(e_i\cdot e_k)(k_i\cdot e_j)
 \right].
 \]
 Portanto, a contribuição de cada índice é exatamente
@@ -40,8 +40,8 @@ Portanto, a contribuição de cada índice é exatamente
 \boxed{
 V_i=4iC_i\left[
 2(k_i\cdot e_i)(e_j\cdot e_k)
-+t\left((e_i\cdot e_j)(k_i\cdot k_k)
-+(e_i\cdot e_k)(k_i\cdot k_j)\right)
++t\left((e_i\cdot e_j)(k_i\cdot e_k)
++(e_i\cdot e_k)(k_i\cdot e_j)\right)
 \right].
 }
 \]
