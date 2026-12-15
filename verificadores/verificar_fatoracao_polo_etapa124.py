@@ -93,7 +93,6 @@ dvl = mp.diff(lambda d: pole_data(d)[3], mp.mpf(0))
 vr0 = pole_data(mp.mpf(0))[4]
 assert abs(dnum-mp.mpf('-0.0000849210643650721598386784158855356')) < mp.mpf('1e-35')
 assert abs(dvl/mp.j-mp.mpf('-0.0132104864134170475640154502681164')) < mp.mpf('1e-30')
-assert abs(vr0/mp.j-mp.mpf('-0.006428307...')) < mp.mpf('1e-20') if False else True
 
 print("Exact identity: D_L=-2*a^2*Q*|s|*(1-cos(angle(q,s))).")
 print("Numerator derivative d(VL*VR)/d(delta)|0 =", mp.nstr(dnum,45))
