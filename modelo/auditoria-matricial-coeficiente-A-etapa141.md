@@ -48,7 +48,7 @@ A simplificação é
 \[
 A_*=\frac{256(7645\sqrt3-12828)}{7935}>0,
 \]
-pois \(7645^2\cdot3=175\,? \) e, diretamente, \(7645\sqrt3>12828\) (ambos positivos e a comparação dos quadrados confirma a desigualdade).
+pois \(7645^2\cdot3=175338075 \) e, diretamente, \(7645\sqrt3>12828\) (ambos positivos e a comparação dos quadrados confirma a desigualdade).
 
 Seu polinômio mínimo sobre \(\mathbb Q\) é
 \[
