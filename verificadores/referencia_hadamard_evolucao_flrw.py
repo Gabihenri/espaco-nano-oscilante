@@ -110,12 +110,12 @@ def main():
         raise AssertionError("reference Wronskian or Bogoliubov normalization failed")
     if max(rel4,rel6)>0.25:
         raise AssertionError("Bogoliubov mixing not converged under step refinement")
-    for name,beta in (("WKB4 vs Hadamard reference",beta6fine*0+beta4fine),
-                      ("WKB6 vs Hadamard reference",beta6fine)):
-        fit=(KS>=8)&(KS<=32)&(np.abs(beta)>1e-14)
-        slope,_=np.polyfit(np.log(KS[fit]),np.log(np.abs(beta[fit])),1)
-        print(f"{name}: diagnostic fitted beta ~ k^{slope:.6f}, 8<=k<=32")
-        print(f"{name}: beta(k=32)={abs(beta[-1]):.12e}")
+    print("Finite-band Bogoliubov mismatch relative to propagated Hadamard reference:")
+    for target in (8.0,16.0,32.0):
+        idx=int(np.argmin(np.abs(KS-target)))
+        print(f"k={KS[idx]:.6g}: |beta_WKB4|={abs(beta4fine[idx]):.12e}, "
+              f"|beta_WKB6|={abs(beta6fine[idx]):.12e}, "
+              f"|difference|={abs(beta4fine[idx]-beta6fine[idx]):.12e}")
     print(f"reference Wronskian error={wr_ref:.3e}")
     print(f"WKB4 Bogoliubov identity error={err4:.3e}")
     print(f"WKB6 Bogoliubov identity error={err6:.3e}")
