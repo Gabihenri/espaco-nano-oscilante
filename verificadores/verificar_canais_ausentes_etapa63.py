@@ -136,6 +136,16 @@ def entry(ki,ko,pi,po):
  wi=ET if ki=="T" else EL; wo=ET if ko=="T" else EL
  return amp([(mi*x,wi,pi[0]),(-mi*x,wi,pi[1]),(-mo*n,-wo,po[0]),(mo*n,-wo,po[1])])
 
+
+def state_TT(e1,e2):
+    return [(k*x,ET,e1),(-k*x,ET,e2)]
+def state_TL(eT):
+    return [(k*x,ET,eT),(-p*x,EL,-x)]
+def out_TT(e1,e2):
+    return [(-k*n,-ET,e1),(k*n,-ET,e2)]
+def out_TL(eT):
+    return [(-k*n,-ET,eT),(p*n,-EL,-n)]
+
 # Antisymmetric transverse pair TT_yz^(-).
 Ain=[(state_TT(y,z),1/rt),(state_TT(z,y),-1/rt)]
 Aout=[(out_TT(t,z),1/rt),(out_TT(z,t),-1/rt)]
