@@ -9,13 +9,13 @@ assert c1/Lambda4_over_b == sp.Rational(1,200)
 assert c2/Lambda4_over_b == sp.Rational(1,100)
 
 # Envelopes conservadores: 2(|c1|+|c2|) para L3 e L4.
-g3_coeff = sp.simplify(2*(abs(c1)+abs(c2))/(Lambda4_over_b*Z**sp.Rational(3,2)))
+g3_coeff = sp.simplify(4*(abs(c1)+abs(c2))/(Lambda4_over_b*Z**sp.Rational(3,2)))
 g4_coeff = sp.simplify(2*(abs(c1)+abs(c2))/(Lambda4_over_b*Z**2))
 Lambda3 = sp.simplify(g3_coeff**(-sp.Rational(1,2)))
 Lambda4 = sp.simplify(g4_coeff**(-sp.Rational(1,4)))
 
 assert f == -sp.Rational(9,20)
-assert Lambda3**2 == sp.Rational(100,3)*Z**sp.Rational(3,2)
+assert Lambda3**2 == sp.Rational(100,6)*Z**sp.Rational(3,2)
 assert Lambda4**4 == sp.Rational(100,3)*Z**2
 
 eps = sp.Rational(1,10**6)
