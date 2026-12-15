@@ -25,12 +25,12 @@ def potential(phi):
 
 def v_second_from_time(t):
     z,_,_,_=background(t)
-    return (-6*H0*T*z*z+3*H0*T+3*HC*T*z-2*z*z+1)/(KAPPA*C*C*T*T)
+    return (-6*H0*T*z*z+3*H0*T+3*HC*T*z-2*z*z+1)/(T*T)
 
 
 def v_third(t):
     z,sech,_,_=background(t)
-    return sech/(KAPPA*C*T*T)*(3*HC*T-(12*H0*T+4)*z)
+    return sech/(C*T*T)*(3*HC*T-(12*H0*T+4)*z)
 
 
 def mass_squared(t):
