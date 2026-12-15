@@ -85,7 +85,8 @@ def geom_source(t,p,q,sp,sq,e):
     for i in range(3):
         for j in range(3):
             for m in range(3):
-                B[i,j]+=2*X[i,m]*X[m,j]-trX*X[i,j]
+                B[i,j]+=2*X[i,m]*X[m,j]
+            B[i,j]-=trX*X[i,j]
             B[i,j]+=H*alpha*X[i,j]
             B[i,j]*=a*a
     gradQ=[d(Q,i) for i in range(2)]+[np.zeros_like(Q)]
