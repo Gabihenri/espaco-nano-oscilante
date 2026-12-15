@@ -2,7 +2,7 @@
 
 ## 1. Estado inicial e objetivo
 
-Branch \`main\`; HEAD inicial verificado: \`44dfd4592c67b5b1601cccd09452e0216d25afc0\`. Foram relidos os resultados das Etapas 124, 128 e 129 e os verificadores de fatorização e dos vértices.
+Branch `main`; HEAD inicial verificado: `44dfd4592c67b5b1601cccd09452e0216d25afc0`. Foram relidos os resultados das Etapas 124, 128 e 129 e os verificadores de fatorização e dos vértices.
 
 A Etapa 129 classificou raízes algébricas de \(V_L\), mas deixou em aberto se um zero isolado do numerador remove o polo. Aqui escolhemos uma raiz efetivamente realizada pela cinemática on-shell e estudamos uma coordenada angular transversal à curva \(D_L=0\).
 
