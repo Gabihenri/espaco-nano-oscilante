@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Se você utilizar este trabalho, cite o repositório e a versão consultada."
+title: "Espaço Nano-Oscilante — estudo"
+authors:
+  - family-names: "Sabino dos Santos"
+    given-names: "Leandro"
+type: software
+repository-code: "https://github.com/Gabihenri/espaco-nano-oscilante"
+license: CC-BY-4.0
