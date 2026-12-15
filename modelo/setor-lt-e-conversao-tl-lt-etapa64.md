@@ -109,3 +109,10 @@ Execução concluída com código de saída zero.
 ## Próxima etapa
 
 Completar as transições entre os estados mistos e os setores \(TT\) e \(LL\), construir a matriz linear ordenada completa e auditar suas relações de Bose antes da mudança para helicidades.
+
+
+## Correção posterior — auditoria cinemática da etapa 66
+
+**Todos os resultados mistos desta etapa ficam invalidados**, inclusive os elementos elásticos TL, LT, a relação de sinal entre eles, as conversões TL↔LT, e as afirmações de reciprocidade/anulação associadas. A parametrização usou módulos k≠p para os dois momentos espaciais de um estado misto no centro de massa; isso viola a conservação de momento, que exige momentos opostos de mesmo módulo.
+
+Não usar as expressões desta etapa em uma matriz de espalhamento. A formulação correta está em modelo/correcao-cinematica-mistos-etapa66.md.
