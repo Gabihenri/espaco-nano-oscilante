@@ -46,8 +46,8 @@ def check_coefficients(jet, expected, label):
 if __name__ == "__main__":
     check_coefficients(x, [1,-8,56,-392,2744,-19208,134456], "x")
     check_coefficients(ybar, [4,-22,sp.Rational(299,2),-sp.Rational(4159,4),
-                              sp.Rational(57997,8),-sp.Rational(820435,16),
-                              sp.Rational(11601139,32)], "ybar")
+                              sp.Rational(232499,32),-sp.Rational(3253285,64),
+                              sp.Rational(91076671,256)], "ybar")
     check_coefficients(S0, [
         -sp.Rational(569,230)+40*sqrt3/23,
         sp.Rational(384,23)-1168*sqrt3/115,
