@@ -1,0 +1,17 @@
+name: Off-shell audit of B derivative Etapa 223
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/auditoria-off-shell-B-etapa223.py'
+      - '.github/workflows/auditoria-off-shell-B-etapa223.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy
+      - run: python verificadores/auditoria-off-shell-B-etapa223.py
