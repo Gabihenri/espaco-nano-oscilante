@@ -1,0 +1,22 @@
+name: Recorrencia WKB6 e admissibilidade UV
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/recorrencia_wkb6_uv_flrw.py"
+      - ".github/workflows/recorrencia-wkb6-uv-flrw.yml"
+  workflow_dispatch:
+jobs:
+  wkb6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy scipy sympy
+      - name: Verify WKB6 recursion and UV behavior
+        working-directory: verificadores
+        run: python recorrencia_wkb6_uv_flrw.py
