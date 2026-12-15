@@ -1,0 +1,20 @@
+name: Asymptotically static FLRW pulse Etapa 186
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/pulso-flrw-assintotico-etapa186.py"
+      - ".github/workflows/pulso-flrw-assintotico-etapa186.yml"
+  workflow_dispatch:
+
+jobs:
+  mode-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - run: python verificadores/pulso-flrw-assintotico-etapa186.py
