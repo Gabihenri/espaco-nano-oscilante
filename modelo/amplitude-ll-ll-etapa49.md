@@ -99,7 +99,7 @@ V_{3,L}^{(1)}=\frac{112\sqrt5}{2025}i\sqrt{\frac{k^4}{b}},
 \qquad
 V_{3,L}^{(2)}=-\frac{112\sqrt5}{2025}i\sqrt{\frac{k^4}{b}},
 \]
-quando os fatores dimensionais são restaurados. O denominador longitudinal é
+quando os fatores dimensionais são restaurados, isto é, cada vértice escala como \(k^3/\sqrt b\). O denominador longitudinal é
 \[
 D_L=-\frac{26}{15}k^2.
 \]
