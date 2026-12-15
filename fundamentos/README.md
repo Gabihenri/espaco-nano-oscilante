@@ -32,3 +32,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Dependência geométrica das diferenças entre estados quânticos em FLRW](dependencia-geometrica-estados-quanticos-flrw.md)
 - [Resposta geométrica com dados quânticos iniciais comuns em FLRW](dados-cauchy-comuns-geometrias-flrw.md)
 - [Convergência numérica da resposta geométrica FLRW](convergencia-resposta-geometrica-flrw.md)
+- [Sensibilidade à ordem adiabática da preparação em FLRW](sensibilidade-ordem-wkb-geometrias-flrw.md)
