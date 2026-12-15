@@ -63,3 +63,8 @@ O refinamento temporal \(0.02\to0.01\) altera o desvio total em apenas \(1.04\ti
 **Não localizado:** ainda não foi demonstrado se a origem está numa omissão da fonte geométrica, numa convenção/normalização do funcional variacional, ou numa implementação incorreta de algum termo não direto. Os testes de blocos são diagnósticos, não uma prova algébrica.
 
 A etapa seguinte deve derivar a projeção TT da equação ADM e a variação da ação em notação Fourier simbólica, mantendo os mesmos pares ordenados \((\mathbf p,\mathbf q)\), antes de qualquer integração temporal. Não promover equivalência total até a identidade dos kernels ser demonstrada.
+
+
+## 8. Errata da Etapa 214
+
+Os números desta etapa foram calculados usando o verificador-base da Etapa 212, que continha o mesmo erro de implementação no bloco extrínseco: a subtração de \(-\operatorname{tr}(X)X_{ij}\) era repetida três vezes. A Etapa 214 corrigiu a indentação e reconstruiu os kernels em Fourier. Assim, os desvios de 2.4403% e 1.8286% aqui registrados são históricos e estão superados. Com o código corrigido, os desvios totais são 0.9840739% (90°) e 0.5870830% (45°). A conclusão de que o refinamento temporal não explicava o desvio continua sendo uma observação do cálculo antigo, mas a investigação numérica deve prosseguir usando o verificador corrigido.
