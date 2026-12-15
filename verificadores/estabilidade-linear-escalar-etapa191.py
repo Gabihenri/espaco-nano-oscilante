@@ -85,7 +85,7 @@ class LinearStabilityTests(unittest.TestCase):
 
     def test_hubble_never_crosses_zero(self):
         for t in (-40,-5,0,5,40):
-            self.assertGreater(H(t),HC-H0)
+            self.assertGreater(H(t),0.0)
 
 
 if __name__ == "__main__":
