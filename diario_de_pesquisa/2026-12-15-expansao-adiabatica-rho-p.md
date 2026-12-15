@@ -15,3 +15,6 @@ Um detalhe algébrico foi explicitamente conferido: o termo quadrático de quart
 O verificador testa a conservação separadamente nas ordens 0, 2 e 4 para \(a(\eta)=\eta^2\), \(m=1\), nove combinações de tempo e número de onda. Também usa uma família local de escala de derivadas para verificar que o kernel WKB bruto difere da soma reexpandida 0+2+4 por um resto de sexta ordem.
 
 **Limite:** os testes são locais e por modo. Ainda não há integração regulada sobre \(k\), prescrição IR, renormalização completa, retroação ou conexão demonstrada com o setor nano-oscilante.
+
+
+**CI final aprovada:** execução 49631082847. Nos nove pares \((\eta,k)\), o maior resíduo de conservação por ordem foi \(3.155\times10^{-30}\). O resto do kernel WKB bruto após subtração da expansão explícita 0+2+4 mostrou razões de 62,873 (densidade) e 63,913 (pressão) ao reduzir \(\lambda\) pela metade, compatíveis com sexta ordem. A conclusão é local ao fundo e à família de escala escolhidos; ainda não há integral espectral renormalizada.
