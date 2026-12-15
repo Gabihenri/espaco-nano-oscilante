@@ -56,7 +56,7 @@ Q_{\rm ref}=0.01C
 \]
 e $H_c=0.3$, $H_0=0.2$, $T=\kappa=a_0=1$. O valor de $Q_{\rm ref}$ é uma escolha de teste, não uma amplitude prevista ou calibrada.
 
-| $t/T$ | $M_Q^2T^2$ | $T^2C V_{,\phi\phi\phi}$ | $\mathcal E_3$ |
+| $t/T$ | $M_Q^2T^2$ | $T^2 V_{,\phi\phi\phi}$ | $\mathcal E_3$ |
 |---:|---:|---:|---:|
 | -2 | -2.43853 | +2.97122 | 0.00771 |
 | -1 | -2.08016 | +5.91662 | 0.01799 |
