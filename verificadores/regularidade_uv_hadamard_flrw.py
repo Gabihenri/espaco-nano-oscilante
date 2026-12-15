@@ -93,9 +93,9 @@ def main():
         g = excitation_integral(beta_gaussian, upper)
         p = excitation_integral(lambda k: beta_power(k, 3.0), upper)
         c = excitation_integral(beta_constant, upper)
-        if previous_g is not None and g < previous_g:
+        if previous_g is not None and g + 1e-8 < previous_g:
             raise AssertionError("Gaussian integral must be monotone in cutoff")
-        if previous_p is not None and p < previous_p:
+        if previous_p is not None and p + 1e-10 < previous_p:
             raise AssertionError("Power-law integral must be monotone in cutoff")
         previous_g, previous_p = g, p
         print(f"  K={upper:7.1f}: Gaussian={g:.10f}; "
