@@ -77,37 +77,35 @@ g_4=\frac{C}{Z^2}.
 }
 \]
 
-## 3. Correção do coeficiente cúbico da etapa 44
+## 3. Correção de parâmetros e coeficientes no segundo ponto
 
-No segundo ponto,
+O ponto \(x=1/200,\ y=1/100\), com
 \[
-c_1=c_2=1,\quad
-\Lambda_{\rm EFT}^4=100b,\quad
-C=\frac1{50b},\quad
-q_{\rm phys}=\sqrt b,\quad Z=\frac9{10}.
+x=c_1b/\Lambda_{\rm EFT}^4,\qquad
+y=c_2b/\Lambda_{\rm EFT}^4,
 \]
-Portanto
+exige \(c_1=1/2,\ c_2=1\) quando
+\(\Lambda_{\rm EFT}^4=100b\). A escolha anterior \(c_1=c_2=1\) era inconsistente com \(x\ne y\). Mantemos o ponto original e corrigimos os coeficientes.
+
+Assim
 \[
-g_3=\frac{8}{100Z^{3/2}}b^{-1/2}
-=\frac{4\sqrt{10}}{135}b^{-1/2}
-\simeq0.0936971b^{-1/2},
+C=\frac{c_1+c_2}{\Lambda_{\rm EFT}^4}
+=\frac{3}{200b},\qquad
+f=-\frac9{20},\quad Z=\frac9{10}.
 \]
+No canal longitudinal unidimensional:
 \[
-g_4=\frac{1}{50Z^2}b^{-1}
-=\frac2{81}b^{-1}
-\simeq0.0246914b^{-1}.
+g_3=\frac{4Cq_{\rm phys}}{Z^{3/2}}
+=\frac{\sqrt{10}}{45}b^{-1/2},
+\qquad
+g_4=\frac{C}{Z^2}=\frac1{54}b^{-1}.
 \]
-Definindo as escalas do canal restrito por
+As escalas do canal restrito são
 \[
-\Lambda_{3,L}=|g_3|^{-1/2},\qquad
-\Lambda_{4,L}=|g_4|^{-1/4},
+\boxed{\Lambda_{3,L}\simeq3.77230b^{1/4},\qquad
+\Lambda_{4,L}=54^{1/4}b^{1/4}\simeq2.71081b^{1/4}.}
 \]
-resulta
-\[
-\boxed{\Lambda_{3,L}\simeq3.26691b^{1/4},\qquad
-\Lambda_{4,L}\simeq2.52269b^{1/4}.}
-\]
-Na etapa 44, o envelope cúbico foi escrito com numerador \(4q_{\rm phys}\) em vez de \(8q_{\rm phys}\) para \(|c_1|=|c_2|=1\). A escala cúbica anterior, \(4.6201b^{1/4}\), estava superestimada por \(\sqrt2\). A escala quártica permanece inalterada e continua menor neste canal.
+Essas escalas específicas do subsector 1D não são amplitudes \(2\to2\) nem cotas de unitariedade. O envelope geral conservador da etapa 44 é menor que a escala quártica deste canal particular, como esperado para um limite superior de coeficientes.
 
 ## 4. Relação com espalhamento
 
