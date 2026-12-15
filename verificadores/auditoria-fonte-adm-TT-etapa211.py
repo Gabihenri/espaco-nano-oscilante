@@ -35,20 +35,27 @@ class TestADMSourceClosure(unittest.TestCase):
             X0 = self.rng.normal(size=(3,3))
             X0 = 0.5*(X0+X0.T)
             I = np.eye(3)
-            eps = 1e-5
-            alpha = eps*alpha0
-            X = eps*X0
-            exact = (1+alpha)*a*a*(-(3*H+np.trace(X))*(H*I+X)
-                                  + 2*(H*I+X)@(H*I+X))
-            expansion = (1+alpha)*a*a*(-H*H*I + H*X
-                         - H*np.trace(X)*I + 2*X@X - np.trace(X)*X)
+            def exact_at(s):
+                X=s*X0
+                alpha=s*alpha0
+                return (1+alpha)*a*a*(-(3*H+np.trace(X))*(H*I+X)
+                                      + 2*(H*I+X)@(H*I+X))
+            # Check the exact algebraic rearrangement at a generic point.
+            X=.37*X0
+            alpha=.21*alpha0
+            exact=exact_at(.37) if False else (1+alpha)*a*a*(-(3*H+np.trace(X))*(H*I+X)
+                                      + 2*(H*I+X)@(H*I+X))
+            expansion=(1+alpha)*a*a*(-H*H*I+H*X-H*np.trace(X)*I
+                                      +2*X@X-np.trace(X)*X)
             np.testing.assert_allclose(exact, expansion, rtol=2e-13, atol=2e-13)
-            # Remove background and first-order pieces. The remaining O(eps^2)
-            # term includes H*alpha*X; the trace term is isotropic and TT-null.
-            remainder = exact - (1+alpha)*a*a*(-H*H*I) - a*a*(H*X-H*np.trace(X)*I)
-            k = np.array([1.,2.,3.])
-            observed = tt(remainder, k)/(eps*eps)
-            expected = tt(a*a*(2*X0@X0-np.trace(X0)*X0+H*alpha0*X0), k)
+            # Symmetric finite difference isolates the O(s^2) coefficient;
+            # odd cubic terms cancel. The trace contribution is TT-null.
+            eps=1e-3
+            second=(exact_at(eps)+exact_at(-eps)-2*exact_at(0.0))/(2*eps*eps)
+            k=np.array([1.,2.,3.])
+            observed=tt(second,k)
+            expected=tt(a*a*(2*X0@X0-np.trace(X0)*X0
+                             +H*alpha0*X0-H*alpha0*np.trace(X0)*I),k)
             np.testing.assert_allclose(observed, expected, rtol=2e-8, atol=2e-8)
 
     def test_tt_kills_hessian(self):
