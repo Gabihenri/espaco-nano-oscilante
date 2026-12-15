@@ -49,7 +49,7 @@ class EffectiveSourceTests(unittest.TestCase):
         xb = nec_boundary()
         self.assertAlmostEqual(xb, 0.7321734458, places=9)
         for x in (0.0, 0.2, -0.5):
-            self.assertLess(geometry(x)["nec"], 1e-12)
+            self.assertGreater(geometry(x)["nec"], 0.0)
         for x in (1.0, -1.0, 2.0, -2.0):
             g = geometry(x)
             self.assertLess(g["nec"], 0.0)  # NEC violation
