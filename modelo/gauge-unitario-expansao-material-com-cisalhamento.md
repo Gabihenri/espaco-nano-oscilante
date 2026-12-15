@@ -60,7 +60,7 @@ A expansão fornece
 I_1=3b-2bT+4bU-\frac{b}{a^2}(\partial_i\beta)^2+O(3),
 \]
 \[
-I_2=3b^2-4b^2T+8b^2U+O(3)
+I_2=3b^2-4b^2T+12b^2U+O(3)
 -\frac{2b^2}{a^2}(\partial_i\beta)^2.
 \]
 Para
