@@ -1,0 +1,22 @@
+name: Media de fase dos estados Hadamard
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/estados_hadamard_excitados_flrw.py"
+      - "verificadores/media_fase_estados_hadamard.py"
+      - ".github/workflows/media-fase-estados-hadamard.yml"
+  workflow_dispatch:
+jobs:
+  phase-average:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip numpy scipy
+      - name: Compute uniform phase average
+        working-directory: verificadores
+        run: python media_fase_estados_hadamard.py
