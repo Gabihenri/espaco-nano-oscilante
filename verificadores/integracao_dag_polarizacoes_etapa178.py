@@ -18,6 +18,33 @@ def load(name, filename):
 dag = load("dag_etapa178", "prototipo_dag_jatos_etapa175.py")
 kin = load("kin_etapa178", "jatos_cinematicos_u_etapa152.py")
 physical = load("physical_etapa178", "vertices_fisicos_jatos_etapa154.py")
+
+# Memoização por identidade: Expr/LazyJet são imutáveis, e os mesmos nós
+# aparecem em várias contrações. Evita materializar repetidamente subárvores.
+# O cache é local a esta execução e não altera os módulos canônicos no disco.
+_expr_materialize = dag.Expr.materialize
+_expr_cache = {}
+def _memo_expr_materialize(self):
+    key = id(self)
+    entry = _expr_cache.get(key)
+    if entry is not None and entry[0] is self:
+        return entry[1]
+    value = _expr_materialize(self)
+    _expr_cache[key] = (self, value)
+    return value
+dag.Expr.materialize = _memo_expr_materialize
+
+_jet_materialize = dag.LazyJet.materialize
+_jet_cache = {}
+def _memo_jet_materialize(self):
+    key = id(self)
+    entry = _jet_cache.get(key)
+    if entry is not None and entry[0] is self:
+        return entry[1]
+    value = _jet_materialize(self)
+    _jet_cache[key] = (self, value)
+    return value
+dag.LazyJet.materialize = _memo_jet_materialize
 LJ, LP = dag.LazyJet, dag.LazyPJet
 N = 6
 u = LJ((0,1,0,0,0,0,0))
@@ -123,5 +150,6 @@ dag_right=[(q,None,eq),(vneg(s),None,ems),(vneg(qi),None,eint)]
 compare_gram(dag_left,"gram-esquerda")
 compare_gram(dag_right,"gram-direita")
 
+print(f"DIAGNÓSTICO: {len(_expr_cache)} nós Expr e {len(_jet_cache)} jatos materializados em cache.")
 print("PASS: vetores, polarizações e contrações escalares coincidem exatamente.")
 print("Limite: não calcula frequência, Dual angular nem V_L/V_R; nenhum benchmark.")
