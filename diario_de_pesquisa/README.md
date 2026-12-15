@@ -8,3 +8,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 
 - [15/12/2026 — Integração numérica do fundo e dos modos escalares](2026-12-15-integracao-numerica-modos-escalar-flrw.md)
 - [15/12/2026 — Varredura de amplitude inicial e modos escalares](2026-12-15-varredura-amplitude-modos-escalar-flrw.md)
+- [15/12/2026 — Convergência numérica dos modos escalares](2026-12-15-convergencia-modos-escalar-flrw.md)
