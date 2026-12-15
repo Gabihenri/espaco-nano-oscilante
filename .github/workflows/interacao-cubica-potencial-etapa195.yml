@@ -17,3 +17,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python verificadores/interacao-cubica-potencial-etapa195.py
+
+# Etapa 195 — verificação reexecutada após correção do verificador.
