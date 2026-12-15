@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 219 — Auditoria temporal independente do coeficiente B](diario_de_pesquisa/2026-12-15-etapa-219.md)
+- [Fundamento — variação temporal e fronteira de B](fundamentos/auditoria-temporal-B-etapa219.md)
 - [Etapa 218 — Derivada funcional espacial independente](diario_de_pesquisa/2026-12-15-etapa-218.md)
 - [Fundamento — derivada de Euler–Lagrange espacial](fundamentos/derivada-funcional-espacial-etapa218.md)
 - [Etapa 217 — Confronto pareado dos blocos ADM–ação](diario_de_pesquisa/2026-12-15-etapa-217.md)
