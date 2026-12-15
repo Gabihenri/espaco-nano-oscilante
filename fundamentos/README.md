@@ -13,3 +13,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Restrições de momento e condições de energia no ansatz dinâmico](restricoes-momento-condicoes-energia-ansatz-dinamico.md)
 - [Ação de campo escalar canônico e referência FLRW](acao-campo-escalar-canonico-flrw.md)
 - [Potencial quadrático: dinâmica e média das oscilações em FLRW](potencial-quadratico-oscilacoes-flrw.md)
+- [Perturbações lineares e estabilidade do campo escalar em FLRW](perturbacoes-lineares-estabilidade-escalar-flrw.md)
