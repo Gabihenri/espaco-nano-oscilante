@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 207 — Curvatura espacial e projeção TT](diario_de_pesquisa/2026-12-15-etapa-207.md)
+- [Fundamento — bloco de Ricci espacial](fundamentos/curvatura-espacial-tensorial-etapa207.md)
 - [Etapa 206 — Hessiano covariante do lapse](diario_de_pesquisa/2026-12-15-etapa-206.md)
 - [Fundamento — contribuição TT de D_iD_j N](fundamentos/hessiano-covariante-lapse-etapa206.md)
 - [Etapa 205 — Produtos quadráticos da curvatura extrínseca](diario_de_pesquisa/2026-12-15-etapa-205.md)
