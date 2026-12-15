@@ -20,3 +20,5 @@ jobs:
 # Trigger validation after indexing Etapa 220.
 
 # Re-run after correcting report formatting in the verifier.
+
+# Re-run after repairing the verifier's Python line break.
