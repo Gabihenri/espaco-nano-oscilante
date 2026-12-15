@@ -59,3 +59,23 @@ A decomposição não resolve a origem de \(\Delta_0\). Em particular:
 ## 6. Próximo passo lógico
 
 Para testar uma redução módulo EOM, será necessário obter uma identidade funcional simbólica antes de substituir soluções: variar a ação completa no setor misto, manter independentes os campos perturbativos e só então organizar a diferença em operadores de Euler–Lagrange, divergências totais e termos de fronteira. A presente etapa fornece apenas o controle explícito da divergência temporal associada a B.
+
+
+## 7. Resultado numérico homologado
+
+A CI \`49672196495\` executou quatro testes, todos aprovados. Na malha \(\Delta t=0.002\), os resultados foram:
+
+| Tríade | \(\int f\dot B\,dt\) | Fronteira \([fB]\) | Volume \(24\kappa\int HB/a^3\,dt\) | Erro relativo |
+|---|---:|---:|---:|---:|
+| 90° | \(2.56791757\times10^{-8}\) | \(3.53194287\times10^{-9}\) | \(2.21471915\times10^{-8}\) | \(1.6064\times10^{-6}\) |
+| 45° | \(-1.24261499\times10^{-8}\) | \(-1.00625133\times10^{-9}\) | \(-1.14199054\times10^{-8}\) | \(5.5152\times10^{-7}\) |
+
+A quadratura trapezoidal confirma numericamente a identidade dentro da tolerância \(2\times10^{-5}\). A parcela de fronteira é não nula nas duas configurações e, portanto, não pode ser descartada sem uma condição de contorno justificada.
+
+Execução: \`49672196495\`; commit testado: \`63b2b9be7df3cbd98ebeddfc3992eebf3a06ea80\`.
+
+## 8. Conclusão restrita
+
+**Verificado:** fechamento ponto a ponto da decomposição; identidade integrada de partes dentro da tolerância numérica; contribuições de fronteira e volume explicitamente não nulas.
+
+**Ainda em aberto:** a natureza de \(\Delta_0\), sua possível redução módulo EOM e a equivalência funcional completa entre as formulações ADM e variacional.
