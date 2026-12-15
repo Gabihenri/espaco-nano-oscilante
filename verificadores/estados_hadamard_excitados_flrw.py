@@ -60,8 +60,11 @@ def integrate_reference(kmax, dk, rtol=2e-12, step_factor=0.08):
 def stress_difference(eta, ks, v, vp, amplitude, phase):
     beta = amplitude*np.exp(-(ks/KC)**2)*np.exp(1j*phase)
     alpha = np.sqrt(1.0+np.abs(beta)**2)
+    bogoliubov_error = float(np.max(np.abs(np.abs(alpha)**2-np.abs(beta)**2-1.0)))
     ve = alpha*v+beta*np.conjugate(v)
     vpe = alpha*vp+beta*np.conjugate(vp)
+    wr = ve*np.conjugate(vpe)-np.conjugate(ve)*vpe
+    wronskian_error = float(np.max(np.abs(wr-1j)))
     a, ap, app = background(eta)
     h = ap/a
     hp = app/a-h*h
@@ -91,7 +94,8 @@ def stress_difference(eta, ks, v, vp, amplitude, phase):
     return (float(simpson(drho_i,x=ks)),
             float(simpson(dp_i,x=ks)),
             float(simpson(drho_prime_i,x=ks)),
-            float(np.max(np.abs(beta))))
+            float(np.max(np.abs(beta))),
+            max(wronskian_error,bogoliubov_error))
 
 
 def run_grid(kmax, dk, rtol=2e-12, step_factor=0.08):
@@ -120,7 +124,9 @@ def main():
             scale=max(abs(cut[key][i]),1e-12)
             max_cut=max(max_cut,abs(cut[key][i]-fine[key][i])/scale)
     worst_cons=0.0
-    for key,(rho,p,rhop,bmax) in fine.items():
+    worst_excited_norm=0.0
+    for key,(rho,p,rhop,bmax,normerr) in fine.items():
+        worst_excited_norm=max(worst_excited_norm,normerr)
         h=2.0/ETA_STAR
         residual=rhop+3.0*h*(rho+p)
         scale=max(abs(rhop),abs(3.0*h*(rho+p)),1e-14)
@@ -128,14 +134,15 @@ def main():
         worst_cons=max(worst_cons,rel)
         print(f"b={key[0]:.1f}, theta={key[1]/np.pi:.2f}pi: "
               f"Delta_rho={rho:+.10e}, Delta_p={p:+.10e}, "
-              f"continuity={rel:.3e}, max|beta|={bmax:.3e}")
+              f"continuity={rel:.3e}, max|beta|={bmax:.3e}, "
+              f"norm_error={normerr:.3e}")
     # The zero-excitation limit is exactly zero by construction.
     zero=stress_difference(ETA_STAR,np.linspace(0,12,481),
                            np.ones(481,dtype=complex),
                            -1j*np.sqrt(np.linspace(0,12,481)**2+1)/np.sqrt(
                                2*np.sqrt(np.linspace(0,12,481)**2+1)),
                            0.0,0.7)
-    if max(wc,wf,wcut)>2e-8:
+    if max(wc,wf,wcut,worst_excited_norm)>2e-8:
         raise AssertionError("Reference Wronskian failed")
     if max_grid>2e-3:
         raise AssertionError(f"Momentum-grid convergence failed: {max_grid:.3e}")
@@ -152,6 +159,7 @@ def main():
     print(f"Grid relative difference dk=.05 -> .025: {max_grid:.3e}")
     print(f"Cutoff relative difference K=12 -> 16: {max_cut:.3e}")
     print(f"Maximum analytic continuity residual: {worst_cons:.3e}")
+    print(f"Maximum excited-state Bogoliubov/Wronskian error: {worst_excited_norm:.3e}")
     print(f"ODE evaluations coarse/fine/cutoff: {nc}/{nf}/{ncut}")
     print(f"Maximum steps coarse/fine/cutoff: {hc:.3e}/{hf:.3e}/{hcut:.3e}")
     print("PASS: Wronskian, Gaussian-state response, beta=0, grid/cutoff convergence,")
