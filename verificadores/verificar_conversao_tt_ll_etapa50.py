@@ -20,7 +20,7 @@ def A1(kv, ev):
     return I*(kv*ev.T + ev*kv.T)
 
 def D2(ka, ea, wa, kb, eb, wb):
-    return -(ka*kb.T + kb*ka.T)*(ea.dot(eb)) + wa*wb*(ea*eb.T + eb*eb.T*0 + eb*ea.T)
+    return -(ka*kb.T + kb*ka.T)*(ea.dot(eb)) + wa*wb*(ea*eb.T + eb*ea.T)
 
 def make_process(kind):
     # Incoming momenta are +/- x. Outgoing physical momenta are +/- y.
