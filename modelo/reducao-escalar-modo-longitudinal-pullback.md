@@ -144,3 +144,28 @@ Portanto, para este modo e sob as hipóteses declaradas, não aparece ghost cin�
 ## 7. Próxima etapa
 
 Expandir a ação reduzida completa em \(u^2\) e \(u\dot u\), integrar o termo misto por partes com os fatores \(a(t)\), \(b(t)\), \(H(t)\) e \(f(t)\) variáveis, e obter o coeficiente espacial efetivo. Só então avaliar o sinal de gradiente e a velocidade escalar. A análise deve permanecer dentro da janela de validade da EFT e separar os limites \(k/a\) baixo e alto.
+
+
+## 8. Correção de auditoria — etapa 40
+
+Na especialização longitudinal, \(D\) e \(E\) comutam e
+\[
+\operatorname{Tr}\left[\frac12(DE-3ED)\right]=-uv.
+\]
+O traço completo correto é
+\[
+\operatorname{Tr}X_2=-uv+uw-\alpha(v-w)+3H\alpha^2.
+\]
+Ao inserir esse termo na ação ADM, o termo \(+4Huv\) proveniente de \(-4H\operatorname{Tr}X_2\) cancela o termo \(-4Huv\) proveniente de \(\operatorname{Tr}(X_1^2)-(\operatorname{Tr}X_1)^2\). Logo, não resta termo gravitacional \(u\dot u\) independente das variáveis auxiliares.
+
+A ação correta por modo é
+\[
+\boxed{
+\begin{aligned}
+\mathcal L_k^{(2)}={}&
+-3M_{\rm Pl}^2H^2\alpha^2
+-2bf\alpha u+2M_{\rm Pl}^2H\alpha(v-w)\\
+&+C_Eu^2-\frac{fba^2}{k^2}w^2.
+\end{aligned}}
+\]
+As soluções algébricas de \(\alpha,w\) e o coeficiente cinético \(\mathcal K_u\) da seção 5 permanecem os mesmos, pois o termo omitido na etapa 39 não dependia de \(\alpha\) nem de \(w\). Entretanto, o coeficiente de \(u\dot u\) na ação reduzida muda. Qualquer conclusão de estabilidade de gradiente baseada na versão anterior deve ser descartada e refeita.
