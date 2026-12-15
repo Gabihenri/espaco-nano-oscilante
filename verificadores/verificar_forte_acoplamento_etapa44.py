@@ -10,14 +10,14 @@ Lambda4_over_b = sp.Integer(100)  # y=b/Lambda_EFT^4=1/100
 q_over_sqrtb = sp.Integer(1)
 
 # Envelope: |c1|+|c2|=2.
-g3_coeff = sp.Rational(4, 1) / (Lambda4_over_b * Z**sp.Rational(3, 2))
+g3_coeff = sp.Rational(8, 1) / (Lambda4_over_b * Z**sp.Rational(3, 2))
 g4_coeff = sp.Rational(2, 1) / (Lambda4_over_b * Z**2)
 
 # Lambda_3 / b^(1/4) and Lambda_4 / b^(1/4).
 Lambda3 = sp.simplify((1/g3_coeff)**sp.Rational(1, 2))
 Lambda4 = sp.simplify((1/g4_coeff)**sp.Rational(1, 4))
 
-assert sp.simplify(Lambda3**2 - sp.Rational(100,4)*Z**sp.Rational(3,2)) == 0
+assert sp.simplify(Lambda3**2 - sp.Rational(100,8)*Z**sp.Rational(3,2)) == 0
 assert sp.simplify(Lambda4**4 - sp.Rational(100,2)*Z**2) == 0
 
 eps = sp.Rational(1, 10**6)  # b^(1/4)/M_Pl
