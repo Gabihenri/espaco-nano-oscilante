@@ -194,7 +194,7 @@ class LazyDual:
 
 
 def assert_same(actual, expected, label):
-    a = actual.materialize().c
+    a = actual.materialize().c if isinstance(actual, LazyJet) else actual.c
     b = expected.c
     diffs = tuple(sp.simplify(x-y) for x, y in zip(a, b))
     assert len(a) == len(b) and all(x == 0 for x in diffs), (label, diffs)
