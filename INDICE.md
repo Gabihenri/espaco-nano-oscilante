@@ -24,7 +24,12 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 ## 8. Verificadores
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
-## Sequência inicial de trabalho
+## Etapas recentes
+- [Etapa 180 — Normalização cosmológica e significado físico de $k_c$](diario_de_pesquisa/2026-12-15-etapa-180.md)
+- [Fundamento — normalização do fator de escala e conversão de $k_c$ para SI](fundamentos/normalizacao-fator-escala-kc-si.md)
+- [Auditoria bibliográfica — normalização FLRW e $k_c$](literatura/auditoria-normalizacao-flrw-kc.md)
+
+## Sequência de trabalho
 
 1. Fixar convenções geométricas e unidades.
 2. Definir um ansatz perturbativo covariante e seu regime de validade.
