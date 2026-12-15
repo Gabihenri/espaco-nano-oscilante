@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 205 — Produtos quadráticos da curvatura extrínseca](diario_de_pesquisa/2026-12-15-etapa-205.md)
+- [Fundamento — bloco TT dos produtos de Eij](fundamentos/produtos-curvatura-extrinseca-etapa205.md)
 - [Etapa 204 — Termo de Lie do shift na equação tensorial ADM](diario_de_pesquisa/2026-12-15-etapa-204.md)
 - [Fundamento — núcleo de Fourier do termo de Lie do shift](fundamentos/termo-lie-shift-tensorial-etapa204.md)
 - [Etapa 203 — Fonte TT da tensão espacial do escalar canônico](diario_de_pesquisa/2026-12-15-etapa-203.md)
