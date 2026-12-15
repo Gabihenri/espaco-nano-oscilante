@@ -1,0 +1,5 @@
+# Verificadores
+
+Testes independentes para consistência dimensional, simetrias, limites de pequena amplitude, conservação covariante, recuperação do fundo FLRW e estabilidade numérica.
+
+Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. Um teste aprovado verifica apenas a propriedade que foi efetivamente codificada.
