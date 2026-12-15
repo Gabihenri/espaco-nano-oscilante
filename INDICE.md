@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 185 — Da ação escalar ao potencial dos modos em FLRW](diario_de_pesquisa/2026-12-15-etapa-185.md)
+- [Fundamento — ação escalar e potencial dos modos em FLRW](fundamentos/acao-escalar-potencial-modos-flrw-etapa185.md)
 - [Etapa 184 — Robustez dos perfis temporais do pulso](diario_de_pesquisa/2026-12-15-etapa-184.md)
 - [Fundamento — robustez dos perfis do pulso](fundamentos/robustez-perfis-pulso-etapa184.md)
 - [Etapa 183 — Comparação de Born com a solução numérica exata](diario_de_pesquisa/2026-12-15-etapa-183.md)
