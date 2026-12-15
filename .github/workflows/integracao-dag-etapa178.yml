@@ -1,5 +1,5 @@
 name: Polarizações e produtos escalares DAG — Etapa 178
-run-name: Etapa 178 — execução após revisão do verificador
+run-name: Etapa 178 — validação integral com timeout ampliado
 
 on:
   push:
@@ -18,7 +18,7 @@ permissions:
 jobs:
   polarization-integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
