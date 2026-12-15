@@ -20,3 +20,6 @@ Ponto conceitual: uma redefinição local comum desloca os valores absolutos de 
 
 Não foram fixadas condições físicas para os acoplamentos finitos, nem resolvida a retroação semiclassica. O resultado é uma classificação e avaliação analítica no fundo de referência, não uma previsão cosmológica.
 
+
+
+**CI aprovada:** [run 49633787638](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49633787638). O verificador SymPy confirmou identicamente conservação dos tensores locais e da combinação arbitrária, bem como \(H^{(1)\mu}{}_\mu=6\Box R\). Em \(t=72/125\), as contribuições unitárias isoladas foram \((-1,+1)\) para \(c_0\), \((4.01877572016,0)\) para \(c_1\), e \((-72.6775123004,-72.6775123004)\) para \(c_2\), em \((\Delta\rho,\Delta p)\). São avaliações de sensibilidade, não ajustes físicos.
