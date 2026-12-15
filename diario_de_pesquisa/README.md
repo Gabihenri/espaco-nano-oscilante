@@ -15,3 +15,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Regularidade ultravioleta e condição de Hadamard](2026-12-15-regularidade-uv-hadamard-flrw.md)
 - [15/12/2026 — Subtração adiabática do tensor energia-momento](2026-12-15-subtracao-adiabatica-tensor-flrw.md)
 - [15/12/2026 — Integrandos espectrais e conservação por modo](2026-12-15-integrandos-espectrais-conservacao-flrw.md)
+- [15/12/2026 — Expansão adiabática explícita de densidade e pressão](2026-12-15-expansao-adiabatica-rho-p.md)
