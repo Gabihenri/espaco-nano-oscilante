@@ -4,7 +4,7 @@
 
 Investigar se as diferenças entre estados quânticos calculadas anteriormente são específicas do fundo \(a(\eta)=\eta^2\), ou se mudam quando alteramos a história de expansão. Mantemos o mesmo campo escalar livre, massivo e minimamente acoplado e comparamos uma família controlada de fundos planos:
 \[
-a(\eta)=\eta^p,\qquad p\in\{2,\;2.5,\;3\},\quad 1\leq\eta\leq2,
+a(\eta)=\eta^p,\qquad p\in\{2,\;2.5\},\quad 1\leq\eta\leq2,
 \]
 com \(m=1\), de modo que \(a(1)=1\) em todos os casos.
 
