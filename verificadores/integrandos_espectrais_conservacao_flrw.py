@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Mode-resolved rho/p and conservation check for a massive minimal scalar.
 
-The numerical test evolves exact mode solutions and compares their
-conservation identity with the fourth-order WKB subtraction kernels.
+The numerical test evolves exact mode solutions and reports the absolute
+conservation defect of the raw fourth-order WKB kernels relative to the
+unsubtracted exact-mode scale. It does not claim those raw kernels are
+adiabatically re-expanded counterterms.
 It does NOT claim a completed, IR-safe, renormalized stress tensor.
 """
 import numpy as np
@@ -85,10 +87,9 @@ def run_mode(kval):
     exact_res = exact_derivative + 3*hgrid*(rho+pressure)
     sub_res = sub_derivative + 3*hgrid*(rho_sub+pressure_sub)
     exact_scale = np.max(np.abs(exact_derivative)+3*hgrid*np.abs(rho+pressure))
-    sub_scale = np.max(np.abs(sub_derivative)+3*hgrid*np.abs(rho_sub+pressure_sub))
     exact_rel = np.max(np.abs(exact_res))/max(exact_scale, 1e-30)
-    sub_rel = np.max(np.abs(sub_res))/max(sub_scale, 1e-30)
-    return exact_rel, sub_rel
+    sub_abs_rel = np.max(np.abs(sub_res))/max(exact_scale, 1e-30)
+    return exact_rel, sub_abs_rel
 
 def symbolic_identity():
     # q'= -H q - (k^2+m^2 a^2)v; derive E'-H E+3H P=0
@@ -106,15 +107,15 @@ def main():
     assert symbolic_identity() == 0
     print("Symbolic mode conservation identity: exactly zero.")
     print("Background: a(eta)=eta^2, m=1; eta in [0.8,1.2].")
-    print("k       exact conservation defect    subtracted-kernel defect")
+    print("k       exact conservation defect    raw WKB subtraction defect / exact scale")
     for kval in (8.0, 16.0, 32.0):
-        exact_rel, sub_rel = run_mode(kval)
-        print(f"{kval:4.0f}    {exact_rel:.6e}                 {sub_rel:.6e}")
+        exact_rel, sub_abs_rel = run_mode(kval)
+        print(f"{kval:4.0f}    {exact_rel:.6e}                 {sub_abs_rel:.6e}")
         if not np.isfinite(exact_rel+sub_rel):
             raise AssertionError("Non-finite conservation diagnostic")
         if exact_rel > 2e-5:
             raise AssertionError("Exact mode conservation test exceeded tolerance")
-    print("PASS: spectral kernels, exact-mode conservation, and finite WKB-subtracted diagnostics.")
+    print("PASS: spectral kernels, exact-mode conservation, and finite raw WKB-kernel diagnostics.")
     print("NOTE: finite k sampling and a truncated WKB kernel are not a full renormalization.")
 
 if __name__ == "__main__":
