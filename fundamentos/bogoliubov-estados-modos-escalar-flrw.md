@@ -75,7 +75,7 @@ Para as fases amostradas, os fatores são independentes de \(k\) e do fundo:
 
 Os valores da tabela são arredondados a quatro casas. A fase \(\theta=\pi/2\) produz \(1+r^2\), não exatamente 1. O contraste entre fases mostra que preservar o Wronskiano não preserva o espectro de dois pontos.
 
-O script também imprime a razão no instante final \(t=1\), que passa a depender da fase acumulada do modo no fundo dinâmico. Os valores finais são produzidos pelo verificador e não devem ser substituídos pelos fatores iniciais da tabela.
+O script também calcula a razão no instante final \(t=1\), que depende da fase acumulada do modo no fundo dinâmico. Nas 36 transformações validadas, essa razão variou de 0,575004 a 2,617575. Portanto, a dependência de estado persiste após a evolução, e não se reduz ao efeito da condição inicial.
 
 ## 5. Validação e limites
 
