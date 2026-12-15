@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 197 — Fonte quadrática e resposta em uma tríade de Fourier](diario_de_pesquisa/2026-12-15-etapa-197.md)
+- [Fundamento — resposta de segunda ordem a partir da ação ADM cúbica](fundamentos/resposta-segunda-ordem-triade-etapa197.md)
 - [Etapa 196 — Ação cúbica escalar em gauge espacialmente plana (ADM)](diario_de_pesquisa/2026-12-15-etapa-196.md)
 - [Fundamento — ação cúbica escalar ADM e restrições lineares](fundamentos/acao-cubica-escalar-adm-etapa196.md)
 - [Etapa 195 — Interação cúbica do potencial e diagnóstico perturbativo](diario_de_pesquisa/2026-12-15-etapa-195.md)
