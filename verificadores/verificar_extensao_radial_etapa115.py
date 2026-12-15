@@ -18,7 +18,7 @@ M_leading = sp.series(N_leading/D, eps, 0, 2)
 
 assert sp.simplify(sp.diff(D, rho).subs(eps, 0)) == 0
 assert sp.simplify(sp.diff(D, eps).subs(eps, 0)) == 0
-assert sp.simplify(sp.diff(D, eps, 2).subs(eps, 0) + a**2*r*rho**2) == 0
+assert sp.simplify(sp.diff(D, eps, 2).subs(eps, 0) + 2*a**2*r*rho**2) == 0
 assert sp.simplify(sp.limit(N_leading/eps, eps, 0) - rho**6*n1) == 0
 assert sp.simplify(sp.limit(eps*M_leading.removeO(), eps, 0)
                    + rho**4*n1/(a**2*r)) == 0
