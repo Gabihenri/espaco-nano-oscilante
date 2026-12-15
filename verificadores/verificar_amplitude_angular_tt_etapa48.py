@@ -25,11 +25,11 @@ M_total = sp.factor(M_contact+M_exchange)
 
 assert A == sp.Rational(88,45)
 assert B == 2
-assert M_contact == 8*(675*c**2+1907)/18225
-assert M_t == 32*(45*c-44)**2/6396975
-assert M_u == 32*(45*c+44)**2/6396975
-assert M_exchange == 64*(2025*c**2+1936)/6396975
-assert M_total == 8*(50625*c**2+136969)/1279395
+assert sp.simplify(M_contact - 8*(675*c**2+1907)/18225) == 0
+assert sp.simplify(M_t - 32*(45*c-44)**2/6396975) == 0
+assert sp.simplify(M_u - 32*(45*c+44)**2/6396975) == 0
+assert sp.simplify(M_exchange - 64*(2025*c**2+1936)/6396975) == 0
+assert sp.simplify(M_total - 8*(50625*c**2+136969)/1279395) == 0
 
 at_90 = [sp.simplify(expr.subs(c,0)) for expr in
          (M_contact,M_exchange,M_total)]
