@@ -2,7 +2,7 @@
 
 ## 1. Estado inicial
 
-Branch \`main\`; HEAD inicial verificado: \`7b2d56dd0d7a6f48dc51f8148df74385f0360ba4\`. Foram relidos os artefatos da Etapa 127 e a expressão cúbica implementada no verificador.
+Branch `main`; HEAD inicial verificado: `7b2d56dd0d7a6f48dc51f8148df74385f0360ba4`. Foram relidos os artefatos da Etapa 127 e a expressão cúbica implementada no verificador.
 
 Objetivo: reduzir simbolicamente o vértice esquerdo sobre a curva longitudinal degenerada e explicar o início cúbico observado na reta \(c_1+c_2=0\).
 
