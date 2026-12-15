@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 221 — Convergência temporal do resíduo ADM–ação](diario_de_pesquisa/2026-12-15-etapa-221.md)
+- [Fundamento — convergência temporal do resíduo](fundamentos/convergencia-temporal-residuo-etapa221.md)
 - [Etapa 220 — Resíduo das EOM e restrições lineares](diario_de_pesquisa/2026-12-15-etapa-220.md)
 - [Fundamento — auditoria de EOM e restrições](fundamentos/residuo-EOM-restricoes-etapa220.md)
 - [Etapa 219 — Auditoria temporal independente do coeficiente B](diario_de_pesquisa/2026-12-15-etapa-219.md)
