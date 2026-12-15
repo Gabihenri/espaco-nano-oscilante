@@ -25,7 +25,7 @@ P = sp.Integer(1)
 Q = sp.Rational(7, 10)
 
 g = sp.factor(sp.sqrt(3)*(3*b**2 - 1)**2 /
-              (36*sp.sqrt(3)*b**2 + 96*b - 12*sp.sqrt(3))
+              (36*sp.sqrt(3)*b**2 + 96*b - 12*sp.sqrt(3)))
 p_star = (-sp.Integer(7102049903018285349)
           + sp.Integer(93113590594547204800)*sp.sqrt(3)) / sp.Integer(23376442270682068725300)
 c1v, c2v = g, -g + p_star
