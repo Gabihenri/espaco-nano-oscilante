@@ -39,3 +39,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Referência Hadamard por evolução FLRW suave](referencia-hadamard-evolucao-flrw-suave.md)
 - [Estados excitados Hadamard e diferenças do tensor energia-momento em FLRW](estados-excitados-hadamard-diferencas-tensor-flrw.md)
 - [Evolução temporal das diferenças entre estados excitados Hadamard em FLRW](evolucao-temporal-estados-excitados-hadamard-flrw.md)
+- [Expansão em amplitude das diferenças de tensor para estados Hadamard](expansao-amplitude-estados-hadamard-flrw.md)
