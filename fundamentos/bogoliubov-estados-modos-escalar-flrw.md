@@ -48,7 +48,7 @@ A razão depende da fase relativa do modo e dos coeficientes de Bogoliubov. Port
 
 ## 3. Experimento numérico finito
 
-Usamos os seis pares \((\chi_0,k)\) que satisfizeram o corte adiabático inicial no estudo anterior, restringindo aqui a amostra a \(k=3,10\) para cada \(\chi_0\in\{0.5,1,2,3\}\). A solução de referência é inicializada por WKB de primeira ordem em \(t=0\), e evoluída até \(t=1\).
+Usamos os seis pares \((\chi_0,k)\) que satisfizeram o corte adiabático inicial no estudo anterior, restringindo aqui a amostra a \(k=3,10\), mas mantendo apenas os pares que satisfazem o corte adiabático inicial. A solução de referência é inicializada por WKB de primeira ordem em \(t=0\), e evoluída até \(t=1\).
 
 Testamos
 \[
@@ -57,7 +57,7 @@ Testamos
 \]
 com \(r\in\{0.1,0.5\}\) e \(\theta\in\{0,\pi/2,\pi\}\). Essa parametrização satisfaz exatamente \(|\alpha|^2-|\beta|^2=1\).
 
-Para cada um dos oito pares \((\chi_0,k)\), verificamos a identidade de Bogoliubov, o Wronskiano da solução de referência e o Wronskiano da solução transformada no início e no final da integração. São 48 transformações no total.
+Para cada um dos seis pares admissíveis \((\chi_0,k)\), verificamos a identidade de Bogoliubov, o Wronskiano da solução de referência e o Wronskiano da solução transformada no início e no final da integração. São 36 transformações no total.
 
 ## 4. Dependência explícita já no instante inicial
 
