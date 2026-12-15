@@ -66,11 +66,11 @@ x=0.01,\qquad y=-0.02,
 temos
 \[
 f=-0.48,
-\quad C_T=C_L=-0.50.
+\quad C_T=C_L=-0.52.
 \]
 Logo
 \[
-\boxed{c_T^2=c_L^2=\frac{25}{24}?}
+\boxed{c_T^2=c_L^2=\frac{13}{12}\simeq1.0833.}
 \]
 A avaliação exata é
 \[
@@ -118,13 +118,33 @@ e a densidade
 \]
 é positiva para \(s<50\). Logo, no intervalo \(0<s<25\), há simultaneamente densidade positiva, aceleração e estabilidade local de ghost/gradiente, mas não subluminalidade no truncamento considerado.
 
-## 5. Interpretação cautelosa
+## 5. Existe uma região local acelerada e subluminal?
+
+Sim. As desigualdades não formam um conjunto vazio. Um ponto simples é
+\\[
+x=0.01,\\qquad y=0.
+\\]
+Nesse ponto:
+\\[
+f=-0.44,\\quad C_T=-0.44,\\quad C_L=-0.40,
+\\]
+\\[
+c_T^2=1,\\qquad c_L^2=\\frac{10}{11}\\simeq0.9091,
+\\]
+\\[
+3x+y=0.03>0,\\qquad \\rho/b=1.41>0.
+\\]
+Portanto, no limite local desacoplado, esse ponto satisfaz aceleração do fundo, ausência de ghost, ausência de instabilidade de gradiente e velocidades não superiores à unidade. Isso é apenas uma janela algébrica local, não estabilidade gravitacional completa.
+
+Ao longo da evolução, tome \(x=0.01s\), \(y=0\), com \(s=(a_0/a)^2\). Então \(f=-0.5+0.06s\), \(C_L=-0.5+0.10s\). As condições cinética e longitudinal são satisfeitas para \(0<s<5\); nesse intervalo \(c_L^2=(0.5-0.10s)/(0.5-0.06s)\) fica entre zero e um, e a aceleração permanece positiva. A condição transversal também é satisfeita nesse intervalo. Assim, a janela não é apenas um ponto isolado no tempo, embora sua validade cosmológica completa continue não demonstrada.
+
+## 6. Interpretação cautelosa
 
 Velocidade de fase/grupo superluminal em uma EFT truncada é um alerta que merece análise, mas não prova isoladamente violação causal da teoria completa. A conclusão depende da dispersão, da definição do cone efetivo, da validade da expansão derivativa e das condições de completude UV. Não há, neste trabalho, demonstração de uma completude UV.
 
 Também não se pode concluir que o exemplo seja fisicamente viável apenas porque passa pelos testes locais de ghost e gradiente: ainda faltam os modos gravitacionais acoplados e a escala de forte acoplamento.
 
-## 6. Correções documentais realizadas
+## 7. Correções documentais realizadas
 
 Foram atualizados:
 - `modelo/estabilidade-local-eft-minima-fonons.md`: sinal correto das velocidades;
@@ -132,7 +152,7 @@ Foram atualizados:
 
 A etapa 27 não deve mais ser citada como demonstração de uma janela subluminal. Seu resultado mais restrito é a coexistência, no limite local desacoplado, de aceleração do fundo e condições de ausência de ghost/gradiente, com propagação superluminal no exemplo escolhido.
 
-## 7. Próximo passo
+## 8. Próximo passo
 
 Antes de calcular a ação escalar gravitacional completa, convém explorar se existem valores \((x,y)\) que satisfaçam simultaneamente:
 \[
