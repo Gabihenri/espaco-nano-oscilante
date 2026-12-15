@@ -27,3 +27,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Integral renormalizada do escalar massivo em FLRW — teste numérico](integral-renormalizada-escalar-massivo-flrw.md)
 - [Dependência do tensor renormalizado em estados quânticos](dependencia-estado-tensor-renormalizado-flrw.md)
 - [Ambiguidades finitas locais na renormalização do tensor energia-momento](ambiguidades-finitas-renormalizacao-tensor-flrw.md)
+- [Convergência das diferenças entre estados quânticos em FLRW](convergencia-diferencas-estados-quanticos-flrw.md)
