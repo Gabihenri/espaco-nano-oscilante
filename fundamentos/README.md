@@ -29,3 +29,4 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Ambiguidades finitas locais na renormalização do tensor energia-momento](ambiguidades-finitas-renormalizacao-tensor-flrw.md)
 - [Convergência das diferenças entre estados quânticos em FLRW](convergencia-diferencas-estados-quanticos-flrw.md)
 - [Evolução temporal das diferenças entre estados quânticos em FLRW](evolucao-temporal-diferencas-estados-flrw.md)
+- [Dependência geométrica das diferenças entre estados quânticos em FLRW](dependencia-geometrica-estados-quanticos-flrw.md)
