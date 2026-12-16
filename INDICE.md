@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 239 — Comparação da fonte geométrica e variacional](diario_de_pesquisa/2026-12-16-etapa-239.md)
+- [Fundamento — comparação da fonte geométrica e variacional](fundamentos/comparacao-fonte-geom-variacional-etapa239.md)
 - [Etapa 238 — Soma dos ordenamentos do kernel TT](diario_de_pesquisa/2026-12-16-etapa-238.md)
 - [Fundamento — soma do kernel TT](fundamentos/soma-kernel-TT-ordenamentos-etapa238.md)
 - [Etapa 237 — Projeção TT dos canais ressonantes de Fourier](diario_de_pesquisa/2026-12-16-etapa-237.md)
