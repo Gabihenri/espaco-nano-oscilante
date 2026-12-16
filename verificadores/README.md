@@ -1,3 +1,4 @@
+- `C1_derivacao_variacional_E_dobra_gamma003.py` — calcula C, D e E por sensibilidades variacionais mistas até quarta ordem; CI pendente.
 - `C1_termo_delta_tres_meios_dobra_gamma003.py` — estima empiricamente E por ajuste assintótico das raízes diretas e compara aproximações de um, dois e três termos; CI 49834462495 aprovada.
 - `C1_refino_limiar_precisao_expansao_dobra_gamma003.py` — cinco amplitudes na faixa de transição E₂ = 10⁻⁴; CI 49834103052 aprovada.
 - `C1_extensao_alcance_expansao_dobra_gamma003.py` — estende o teste de raízes diretas até δ = 10⁻⁴, em quatro amplitudes e três configurações; CI pendente.
