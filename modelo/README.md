@@ -37,3 +37,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — refinamento de bandas secundárias em janelas ampliadas](C1-refinamento-janelas-ampliadas-bandas.md)
 
 - [C1 — sensibilidade ao corte e à resolução dos limiares secundários](C1-sensibilidade-corte-resolucao-bandas.md)
+
+- [C1 — monotonicidade local em amplitude das bandas amortecidas](C1-monotonicidade-local-amplitude-bandas.md)
