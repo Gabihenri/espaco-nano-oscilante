@@ -1,7 +1,7 @@
 # Refinamento do limiar de precisão da expansão local da dobra C1 (γ = 0,03)
 
 **Data:** 16/12/2026  
-**Estado:** protocolo registrado; CI pendente.
+**Estado:** homologado pela CI 49834103052 (job 153549692361).
 
 ## Motivação
 
@@ -19,3 +19,23 @@ O verificador é diagnóstico: não força aprovação do limite \(10^{-4}\), ma
 ## Limites
 
 O cruzamento do erro em uma malha discreta é dependente da métrica adotada, do intervalo de amplitudes e do modelo C1. Não define um raio de convergência matemático nem uma validade global.
+
+## Resultados homologados
+
+A CI verificou 30 raízes (cinco amplitudes, dois ramos e três configurações).
+
+| δ | Maior erro relativo entre os dois ramos |
+|---:|---:|
+| 5,5×10⁻⁵ | 9,209693×10⁻⁵ |
+| 5,75×10⁻⁵ | 9,629715×10⁻⁵ |
+| 6,0×10⁻⁵ | 1,004983×10⁻⁴ |
+| 6,25×10⁻⁵ | 1,047003×10⁻⁴ |
+| 6,5×10⁻⁵ | 1,089032×10⁻⁴ |
+
+Outros controles:
+- Ganho máximo da correção de dois termos: fator 117,3229.
+- Dispersão máxima das raízes entre configurações: 2,776×10⁻¹⁴.
+- Erro máximo de Liouville: 3,997×10⁻¹⁵.
+- Resíduos de F nas raízes: ordem 10⁻¹⁵.
+
+O ramo esquerdo controla o maior erro. Em δ = 5,75×10⁻⁵, ambos os ramos satisfazem E₂ ≤ 10⁻⁴. Em δ = 6,0×10⁻⁵, o ramo esquerdo ultrapassa ligeiramente o limite (1,004983×10⁻⁴), enquanto o direito ainda fica abaixo (9,915557×10⁻⁵). Em δ = 6,25×10⁻⁵, ambos ultrapassam o limite. Assim, para a exigência simultânea nos dois ramos, o cruzamento operacional está entre 5,75×10⁻⁵ e 6,0×10⁻⁵.
