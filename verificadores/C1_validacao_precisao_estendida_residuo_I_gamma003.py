@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida raízes da neutralidade C1 em precisão estendida independente de DOP853."""
+"""Valida raízes C1 em precisão estendida; integra corretamente em u=Omega*t."""
 import mpmath as mp
 
 GAMMA_TEXT="0.03"
@@ -27,7 +27,7 @@ def monodromy_trace(eps,omega):
         c=mp.cos(t)
         a=-(1+eps*c)/omega
         b=-2*gamma/omega
-        return (y[1], a*y[0]+b*y[1], y[3], a*y[2]+b*y[3])
+        return (y[1]/omega, a*y[0]+b*y[1], y[3]/omega, a*y[2]+b*y[3])
     y0=(mp.mpf(1),mp.mpf(0),mp.mpf(0),mp.mpf(1))
     sol=mp.odefun(rhs,mp.mpf(0),y0,tol=mp.mpf(TOL),degree=DEGREE)
     y=sol(period)
