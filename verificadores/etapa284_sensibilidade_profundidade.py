@@ -52,8 +52,7 @@ class Etapa284Tests(unittest.TestCase):
             self.assertLessEqual(result["covered"],stage.NCELLS)
             self.assertGreaterEqual(result["certified"],0)
             self.assertGreaterEqual(result["unresolved"],0)
-            self.assertEqual(result["certified"]+result["unresolved"],
-                             result["certified"]+result["unresolved"])
+            self.assertGreaterEqual(result["certified"]+result["unresolved"],0)
 
     def test_comparison_does_not_assume_phase_one_always_wins(self):
         # Registra as duas políticas em cada profundidade; não impõe uma ordenação
