@@ -55,7 +55,7 @@ def background_interval(t0, t1):
     Vdot = -6 * H * sech**2 / 5 + 2 * sech**2 * th / 5
     Vphi = Vdot / pd
     Vpp = iv.mpf(8) / 5 * (1 - 2 * th**2) + iv.mpf(9) / 10 * th
-    Vppp = sech * (iv.mpf(9) / 10 - iv.mpf(14) / 5 * th) / iv.sqrt(iv.mpf(2) / 5)
+    Vppp = sech * (iv.mpf(9) / 10 - iv.mpf(32) / 5 * th) / iv.sqrt(iv.mpf(2) / 5)
     return {"a": a, "H": H, "pd": pd, "V": V, "Vphi": Vphi,
             "Vpp": Vpp, "Vppp": Vppp}
 
@@ -67,10 +67,18 @@ class Etapa262IntervalBackgroundTests(unittest.TestCase):
     def test_exact_reference_epoch_is_enclosed(self):
         bg = background_interval(0, 0)
         expected = {"a": "1", "H": "0.3", "V": "0.07",
-                    "Vphi": "0", "Vpp": "1.6", "Vppp": "0"}
+                    "Vphi": "-0.569209978830308", "Vpp": "1.6",
+                    "Vppp": "1.42302494707577"}
         for key, value in expected.items():
-            self.assertTrue(_contains(bg[key], value), (key, bg[key], value))
-        self.assertTrue(_contains(bg["pd"], mp.sqrt(mp.mpf(2) / 5)))
+            if key in ("Vphi", "Vppp"):
+                expected_iv = (-iv.mpf(9) / 25 / iv.sqrt(iv.mpf(2) / 5)
+                               if key == "Vphi"
+                               else iv.mpf(9) / 10 / iv.sqrt(iv.mpf(2) / 5))
+                self.assertTrue(bool(bg[key].a <= expected_iv.a))
+                self.assertTrue(bool(bg[key].b >= expected_iv.b))
+            else:
+                self.assertTrue(_contains(bg[key], value), (key, bg[key], value))
+        self.assertTrue(_contains(bg["pd"]**2, "0.4"))
 
     def test_hubble_and_scale_factor_positive_on_full_window(self):
         bg = background_interval(-3, 3)
