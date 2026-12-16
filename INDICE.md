@@ -1,3 +1,9 @@
+## C1 — lei assintótica do resíduo da expansão de cinco termos com H — CI 49870917385 em execução; previsão a testar: erro absoluto O(δ³), relativo O(δ^(5/2))
+- [Modelo e protocolo](modelo/C1-lei-assintotica-residuo-expansao-H-gamma003.md)
+- [Diário](diario_de_pesquisa/2026-12-16-C1-lei-assintotica-residuo-expansao-H-gamma003.md)
+- [Verificador](verificadores/C1_lei_assintotica_residuo_H_gamma003.py)
+- [Workflow](.github/workflows/C1-lei-assintotica-residuo-H-gamma003.yml)
+
 ## C1 — validação densa da expansão de cinco termos com H — CI 49861561149 aprovada; 90 raízes até δ = 2×10⁻³, erro relativo normalizado máximo 7,211154×10⁻⁸ e ganho de 67,21× no erro absoluto máximo
 - [Verificador](verificadores/C1_validacao_densa_expansao_cinco_termos_H_gamma003.py)
 - [Workflow](.github/workflows/C1-validacao-densa-expansao-cinco-termos-H-gamma003.yml)
