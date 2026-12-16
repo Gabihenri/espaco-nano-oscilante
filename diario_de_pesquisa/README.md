@@ -61,3 +61,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [17/12/2026 — bandas secundárias de Floquet](2026-12-17-C1-bandas-secundarias-floquet.md)
 
 - [17/12/2026 — convergência das bandas secundárias](2026-12-17-C1-convergencia-bandas-secundarias.md)
+
+- [17/12/2026 — bandas secundárias amortecidas](2026-12-17-C1-bandas-secundarias-amortecidas.md)
