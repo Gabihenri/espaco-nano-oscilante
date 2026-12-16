@@ -1,3 +1,4 @@
+- [17/12/2026 — Correspondência com Mathieu para C1](2026-12-17-C1-mapeamento-mathieu.md) — convenções e transformação exata registradas.
 - [17/12/2026 — Validação independente DOP853 da monodromia C1](2026-12-17-C1-validacao-independente-dop853-gamma003.md) — CI 49802386148 aprovada; comparação DOP853/propagador independente e identidade de Liouville.
 - [17/12/2026 — Convergência fina da banda estreita C1](2026-12-17-C1-convergencia-banda-estreita-gamma003.md) — CI 49801939731 aprovada; banda persistente, posição do máximo convergente e largura ainda sensível em 0,1–0,3×10⁻⁶.
 - [17/12/2026 — Refinamento espectral local da banda estreita C1](2026-12-17-C1-banda-estreita-refino-espectral-gamma003.md) — CI 49801579192 aprovada; banda estreita detectada em toda a faixa local, revelando subamostragem na grade global.
