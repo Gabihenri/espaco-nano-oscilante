@@ -1,0 +1,32 @@
+name: Etapa 288 profundidade 6 na escala s16
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/etapa288_profundidade6_escala16.py"
+      - "verificadores/etapa283_fase_ciclica.py"
+      - "verificadores/etapa279_bissecao_adaptativa.py"
+      - "verificadores/etapa275_ordem_bissecao.py"
+      - "verificadores/etapa268_auditoria_arb.py"
+      - ".github/workflows/etapa288.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/etapa288_profundidade6_escala16.py"
+      - "verificadores/etapa283_fase_ciclica.py"
+      - "verificadores/etapa279_bissecao_adaptativa.py"
+      - "verificadores/etapa275_ordem_bissecao.py"
+      - "verificadores/etapa268_auditoria_arb.py"
+      - ".github/workflows/etapa288.yml"
+  workflow_dispatch:
+jobs:
+  depth6-scale16-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "python-flint==0.9.0" sympy numpy
+      - run: cd verificadores && python etapa288_profundidade6_escala16.py
