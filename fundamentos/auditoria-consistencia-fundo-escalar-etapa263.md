@@ -40,18 +40,18 @@ Se for imposto \(V_\phi(0)=0\), o resíduo da equação em \(t=0\) torna-se
 \frac9{10}\sqrt{\frac25}\ne0.
 \]
 
-## Diagnóstico
+## Diagnóstico e resolução
 
-A Etapa 260 fixou manualmente \(V_\phi(0)=0\), enquanto o fundo autoconsistente codificado em background_at nas Etapas 256–258 calcula \(V_\phi=\dot V/\dot\phi\). Esses dados não são compatíveis.
+A Etapa 260 havia fixado manualmente \(V_\phi(0)=0\) e \(V_{\phi\phi\phi}(0)=0\), embora o fundo temporal autoconsistente determine valores não nulos. A inconsistência foi corrigida na reconstrução algébrica da Hessiana: o verificador da Etapa 260 agora usa os valores derivados pela regra da cadeia.
 
-Portanto, o certificado algébrico da Hessiana da Etapa 260 **não pode ser transferido ao fundo temporal autoconsistente** sem refazer a substituição dos dados de fundo, os coeficientes, as majorantes e a cota espectral. O resultado algébrico daquela etapa continua sendo uma identidade para a matriz construída com os parâmetros que foram impostos, mas sua interpretação como certificado do fundo dinâmico fica suspensa.
+A CI de revalidação 49695696149 passou com seis testes. Os coeficientes exatos das quatro amplitudes, as majorantes racionais, \(C=30039/500000\), \(r=250000/30039\) e a cota inferior \(1/2\) permaneceram idênticos. Assim, o certificado em \(t=0\) foi revalidado para o fundo autoconsistente e para a truncagem especificada.
 
 ## Resultado verificável e limites
 
 O verificador SymPy desta etapa testa identidades exatas, sem aritmética de ponto flutuante. Ele não resolve qual fundo físico deve ser adotado; confirma que, para as funções acima e para a equação canônica do escalar, o valor correto é o derivado pela regra da cadeia.
 
-A Etapa 262 permanece não homologada até que seu teste de referência seja corrigido em conformidade com esta auditoria. Nenhuma positividade intervalar da Hessiana é afirmada.
+A Etapa 262 também foi corrigida: a expressão temporal de (V_{\phi\phi\phi}) foi ajustada e as referências não nulas no instante zero foram implementadas. A CI 49695775333 passou com seis testes. Ela homologa somente os enclosures intervalares do fundo homogêneo em ([-3,3]); nenhuma positividade intervalar da Hessiana é afirmada.
 
 ## Próxima decisão técnica
 
-Recalcular a Hessiana da Etapa 260 com o fundo autoconsistente e \(V_\phi(0)=-\frac9{10}\sqrt{2/5}\), verificando novamente a estrutura afim, os coeficientes e a cota de Frobenius antes de retomar a certificação intervalar.
+Acoplar as enclosures intervalares do fundo à expressão matricial da Hessiana, sem conversões prematuras para ponto flutuante. Validar inclusão entrada a entrada e somente depois construir cotas espectrais com subdivisão temporal e do cubo de amplitudes.
