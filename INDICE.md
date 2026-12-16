@@ -26,7 +26,7 @@ Testes simbólicos e numéricos de consistência, limites, dimensões, conserva�
 
 ## Etapas recentes
 
-## C1 — varredura fina do onset do segundo pico (γ = 0,03)
+## C1 — varredura fina do onset do segundo pico (γ = 0,03) — CI aprovada; intervalo operacional (0,7120757324; 0,7120759277]
 - [Modelo e protocolo](modelo/C1-varredura-fina-onset-segundo-pico-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-varredura-fina-onset-segundo-pico-gamma003.md)
 - [Verificador](verificadores/C1_varredura_fina_onset_segundo_pico_gamma003.py)
