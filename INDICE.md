@@ -25,7 +25,7 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
-- [Etapa 279 — Bisseção adaptativa guiada pela folga de Gershgorin](diario_de_pesquisa/2026-12-16-etapa-279.md)
+- [Etapa 279 — Bisseção adaptativa guiada pela folga de Gershgorin (CI aprovada: 14/16 macrocélulas)](diario_de_pesquisa/2026-12-16-etapa-279.md)
 - [Fundamento — bisseção adaptativa Gershgorin](fundamentos/bissecao-adaptativa-gershgorin-etapa279.md)
 - [Verificador — bisseção adaptativa](verificadores/etapa279_bissecao_adaptativa.py)
 - [Etapa 278 — Sensibilidade das ordens candidatas à profundidade](diario_de_pesquisa/2026-12-16-etapa-278.md)
