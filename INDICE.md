@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 269 — Robustez do certificado Arb](diario_de_pesquisa/2026-12-16-etapa-269.md)
+- [Fundamento — robustez do certificado Arb](fundamentos/robustez-certificado-arb-etapa269.md)
+- [Verificador — precisão, subdivisão e amplitudes](verificadores/etapa269_robustez_arb.py)
 - [Etapa 268 — Auditoria independente com Arb](diario_de_pesquisa/2026-12-16-etapa-268.md)
 - [Fundamento — auditoria independente Arb](fundamentos/auditoria-independente-arb-etapa268.md)
 - [Verificador — python-flint/Arb](verificadores/etapa268_auditoria_arb.py)
