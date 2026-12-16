@@ -1,0 +1,24 @@
+name: C1 — inter-peak valley audit gamma 0.03
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/C1_vale_entre_picos_gamma003.py"
+      - ".github/workflows/C1-vale-entre-picos-gamma003.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/C1_vale_entre_picos_gamma003.py"
+      - ".github/workflows/C1-vale-entre-picos-gamma003.yml"
+  workflow_dispatch:
+jobs:
+  inter-peak-valley:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy
+      - run: python verificadores/C1_vale_entre_picos_gamma003.py
