@@ -175,7 +175,92 @@ class Etapa254Tests(unittest.TestCase):
             vals=np.linalg.eigvalsh(numeric_matrix(scaled_matrix(lam)))
             self.assertTrue(np.all(vals>0),msg=f"lambda={lam}: {vals}")
 
+
+
+# Extensão temporal Etapa 256: avaliação no fundo autoconsistente da Etapa 196.
+def background_at(tval):
+    import math
+    th=math.tanh(tval)
+    sech=1.0/math.cosh(tval)
+    Hc,H0,T,k=0.3,0.2,1.0,1.0
+    av=math.exp(Hc*tval)*(math.cosh(tval)**(-H0*T))
+    Hv=Hc-H0*th
+    pdv=math.sqrt(2*H0*T/k)/T*sech
+    Vv=(3*(Hc-H0*th)**2-(H0/T)*sech**2)/k
+    # V_phi = (dV/dt)/phi_dot, using the exact background.
+    Vdot=(6*(Hc-H0*th)*(-H0*sech**2)
+          +(2*H0/T)*sech**2*th)/k
+    Vphiv=Vdot/pdv
+    Vppv=((3*H0*T+1)*(1-2*th**2)+3*Hc*T*th)/(T**2)
+    C=math.sqrt(2*H0*T/k)
+    Vpppv=sech*(3*Hc*T-(12*H0*T+4)*th)/(C*T**2)
+    return {"a":av,"H":Hv,"pd":pdv,"V":Vv,"Vphi":Vphiv,
+            "Vpp":Vppv,"Vppp":Vpppv,"kappa":k}
+
+def hessian_at_time(tval, scale=1.0):
+    bg=background_at(tval)
+    A=bg["kappa"]*bg["pd"]/(2*bg["H"])
+    W=bg["Vphi"]+bg["kappa"]*bg["V"]*bg["pd"]/bg["H"]
+    K=[bg["kappa"]*bg["a"]**2/(2*bg["H"]*float(kk)) for kk in k2]
+    scalar_sub={a:bg["a"],H:bg["H"],kappa:bg["kappa"],pd:bg["pd"],
+                Vphi:bg["Vphi"],V:bg["V"],Vpp:bg["Vpp"],Vppp:bg["Vppp"],
+                Acoef[0]:A,Acoef[1]:A,Acoef[2]:A,
+                **{key:val*scale for key,val in Q_AMPS.items()}}
+    Ws=sp.Matrix(Wscalar.subs(scalar_sub)).applyfunc(sp.simplify)
+    hsub={Ap:A,Aq:A,Kp:K[0],Kq:K[1],Wp:W,Wq:W,
+          m1:geo_pq["m"].subs({a:bg["a"],pd:bg["pd"]}),
+          m2:geo_qp["m"].subs({a:bg["a"],pd:bg["pd"]}),
+          g11:geo_pq["g1"].subs({a:bg["a"],H:bg["H"],kappa:bg["kappa"]}),
+          g12:geo_qp["g1"].subs({a:bg["a"],H:bg["H"],kappa:bg["kappa"]}),
+          g21:geo_pq["g2"].subs({a:bg["a"],kappa:bg["kappa"]}),
+          g22:geo_qp["g2"].subs({a:bg["a"],kappa:bg["kappa"]}),
+          b1:geo_pq["b"].subs({a:bg["a"],kappa:bg["kappa"]}),
+          b2:geo_qp["b"].subs({a:bg["a"],kappa:bg["kappa"]}),
+          pd:bg["pd"],hr:H_AMP*scale,
+          Qp:Q_AMPS[Qp]*scale,Qq:Q_AMPS[Qq]*scale}
+    Wh=sp.Matrix(Whqq.subs(hsub)).applyfunc(sp.simplify)
+    Wf=sp.diag(bg["a"]**3,bg["a"]**3,bg["a"]**3,
+               bg["a"]**3/(16*bg["kappa"]))
+    Ws4=sp.zeros(4)
+    for ii in range(3):
+        for jj in range(3):
+            Ws4[ii,jj]=Ws[ii,jj]
+    total=(Wf+sp.Rational(1,1)/SQ2*(Ws4+Wh)).applyfunc(sp.simplify)
+    mat=numeric_matrix(total)
+    vals=np.linalg.eigvalsh(mat)
+    return bg,mat,vals,float(np.linalg.det(mat))
+
+class Etapa256TemporalTests(unittest.TestCase):
+    def test_background_hubble_positive(self):
+        for tv in (-3,-2,-1,0,1,2,3):
+            self.assertGreater(background_at(tv)["H"],0)
+    def test_hessian_symmetric_and_finite(self):
+        for tv in (-2,-1,0,1,2):
+            _,mat,vals,det=hessian_at_time(tv)
+            self.assertTrue(np.all(np.isfinite(mat)))
+            self.assertAlmostEqual(float(np.max(np.abs(mat-mat.T))),0.0,places=11)
+            self.assertTrue(np.all(np.isfinite(vals)))
+            self.assertTrue(np.isfinite(det))
+    def test_free_kinetic_limit_at_each_time(self):
+        for tv in (-2,0,2):
+            bg=background_at(tv)
+            free=np.diag([bg["a"]**3]*3+[bg["a"]**3/(16*bg["kappa"])])
+            self.assertGreater(np.linalg.det(free),0)
+    def test_reference_epoch_reproduces_stage254(self):
+        _,_,vals,_=hessian_at_time(0)
+        self.assertAlmostEqual(float(vals[0]),0.0624945765,places=8)
+
+
 if __name__=="__main__":
+
+    print("\nEtapa 256 — varredura temporal da Hessiana QQQ+hQQ")
+    print("t, a, H, menor_autovalor, maior_autovalor, determinante")
+    for tv in (-2,-1,0,1,2):
+        bg,mat,vals,det=hessian_at_time(tv)
+        print(f"{tv: .1f}, {bg['a']:.9g}, {bg['H']:.9g}, "
+              f"{vals[0]:.12e}, {vals[-1]:.12e}, {det:.12e}")
+    unittest.main(verbosity=2)
+
     print("Etapa 254 — Hessiana truncada QQQ+hQQ, tríade 90 graus")
     print("W_trunc =")
     print(np.array2string(W0,precision=10,suppress_small=True))
