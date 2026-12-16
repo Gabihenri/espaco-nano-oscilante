@@ -462,3 +462,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador de Floquet](verificadores/C1_floquet_ressonancia.py)
 - [Diário e protocolo](diario_de_pesquisa/2026-12-17-C1-floquet-ressonancia.md)
 - [Workflow CI](.github/workflows/C1-floquet-ressonancia.yml)
+
+
+## C1 — amplitude da banda de Floquet (17/12/2026)
+- [Dependência da banda com a amplitude](modelo/C1-floquet-amplitude.md)
+- [Verificador Python](verificadores/C1_floquet_amplitude.py)
+- [Diário de pesquisa](diario_de_pesquisa/2026-12-17-C1-floquet-amplitude.md)
+- [Workflow CI](.github/workflows/C1-floquet-amplitude.yml)
