@@ -1,3 +1,4 @@
+- [17/12/2026 — Convergência fina da banda estreita C1](2026-12-17-C1-convergencia-banda-estreita-gamma003.md) — protocolo criado; CI pendente.
 - [17/12/2026 — Refinamento espectral local da banda estreita C1](2026-12-17-C1-banda-estreita-refino-espectral-gamma003.md) — CI 49801579192 aprovada; banda estreita detectada em toda a faixa local, revelando subamostragem na grade global.
 - [17/12/2026 — Refinamento da transição de componentes positivas em C1](2026-12-17-C1-refino-transicao-componentes-gamma003.md) — CI 49799255691 aprovada; banda estreita só concorda entre as três resoluções a partir de ε = 0,71207583005.
 - [17/12/2026 — Vale entre máximos locais em C1](2026-12-17-C1-vale-entre-picos-gamma003.md) — CI 49796896261 aprovada; uma componente na amplitude inferior e duas componentes separadas por vale negativo nas amplitudes superiores.
