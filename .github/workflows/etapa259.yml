@@ -1,0 +1,25 @@
+name: Etapa 259 Hessian polynomial structure
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/etapa259_estrutura_hessiana.py"
+      - "verificadores/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.py"
+      - ".github/workflows/etapa259.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/etapa259_estrutura_hessiana.py"
+      - "verificadores/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.py"
+      - ".github/workflows/etapa259.yml"
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade numpy sympy
+      - run: python verificadores/etapa259_estrutura_hessiana.py
