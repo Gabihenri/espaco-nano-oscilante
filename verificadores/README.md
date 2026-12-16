@@ -32,3 +32,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 mapa de estabilidade Floquet](C1_mapa_estabilidade_floquet.py): calcula o máximo do expoente líquido no plano amplitude-amortecimento.
 
 - [C1 bandas secundárias Floquet](C1_bandas_secundarias_floquet.py): varre as línguas de instabilidade de Mathieu próximas a 2ω₀/n.
+
+- [C1 convergência das bandas secundárias](C1_convergencia_bandas_secundarias.py): refinamento separado da malha espectral e temporal para ordens 3 e 4.
