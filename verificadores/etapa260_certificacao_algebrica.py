@@ -10,8 +10,8 @@ m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 x,y,z,h=sp.symbols("x y z h",real=True)
 pd0=sp.sqrt(sp.Rational(2,5)); a0=sp.Integer(1)
 H0=sp.Rational(3,10); k0=sp.Integer(1)
-V0=sp.Rational(7,100); Vphi0=sp.Integer(0)
-Vpp0=sp.Rational(8,5); Vppp0=sp.Integer(0)
+V0=sp.Rational(7,100); Vphi0=-sp.Rational(9,10)*pd0
+Vpp0=sp.Rational(8,5); Vppp0=sp.Rational(9,10)/pd0
 qref=sp.Rational(1,50); qrefq=-sp.Rational(3,200)
 qrefr=sp.Rational(1,100); href=sp.Rational(1,125)
 A0=k0*pd0/(2*H0); W0=Vphi0+k0*V0*pd0/H0
@@ -60,8 +60,8 @@ class Etapa260Tests(unittest.TestCase):
         self.assertEqual(pd0**2,sp.Rational(2,5))
         self.assertEqual(H0,sp.Rational(3,10))
         self.assertEqual(V0,sp.Rational(7,100))
-        self.assertEqual(Vphi0,0); self.assertEqual(Vpp0,sp.Rational(8,5))
-        self.assertEqual(Vppp0,0)
+        self.assertEqual(Vphi0,-sp.Rational(9,10)*pd0); self.assertEqual(Vpp0,sp.Rational(8,5))
+        self.assertEqual(Vppp0,sp.Rational(9,10)/pd0)
     def test_exact_affine_structure_in_all_four_amplitudes(self):
         self.assertEqual(res,sp.zeros(4))
         for d in seconds: self.assertEqual(d,sp.zeros(4))
