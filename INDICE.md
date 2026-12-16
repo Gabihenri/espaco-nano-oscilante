@@ -1,3 +1,9 @@
+## C1 — validação independente DOP853 da monodromia (γ = 0,03) — CI pendente
+- [Modelo](modelo/C1-validacao-independente-dop853-gamma003.md)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-validacao-independente-dop853-gamma003.md)
+- [Verificador](verificadores/C1_validacao_independente_dop853_gamma003.py)
+- [Workflow](.github/workflows/C1-validacao-independente-dop853-gamma003.yml)
+
 ## C1 — convergência fina da banda estreita (γ = 0,03) — CI 49801939731 aprovada; banda persistente e posição do máximo convergente
 - [Modelo](modelo/C1-convergencia-banda-estreita-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-convergencia-banda-estreita-gamma003.md)
