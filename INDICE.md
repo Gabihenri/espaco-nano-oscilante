@@ -1,4 +1,4 @@
-## C1 — expoente de Floquet independente por Fourier–Hill — CI pendente
+## C1 — expoente de Floquet independente por Fourier–Hill — CI 49803511793 aprovada; discrepância máxima de 1,701×10⁻¹²
 - [Modelo](modelo/C1-fourier-hill-expoente-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-fourier-hill-expoente-gamma003.md)
 - [Verificador](verificadores/C1_fourier_hill_expoente_gamma003.py)
