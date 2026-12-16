@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 278 — Sensibilidade das ordens candidatas à profundidade](diario_de_pesquisa/2026-12-16-etapa-278.md)
+- [Fundamento — sensibilidade à profundidade das ordens](fundamentos/sensibilidade-profundidade-ordens-etapa278.md)
+- [Verificador — comparação em profundidade 7](verificadores/etapa278_estabilidade_profundidade.py)
 - [Etapa 277 — Refinamento comparativo das ordens candidatas](diario_de_pesquisa/2026-12-16-etapa-277.md)
 - [Fundamento — refinamento das ordens de bisseção](fundamentos/refinamento-ordens-bissecao-etapa277.md)
 - [Verificador — refinamento das ordens 23401 e 34012](verificadores/etapa277_refinamento_ordens.py)
