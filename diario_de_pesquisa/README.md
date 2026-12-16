@@ -35,3 +35,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Média uniforme de fase dos estados Hadamard](2026-12-15-media-fase-estados-hadamard.md)
 - [15/12/2026 — Dependência da média de fase Hadamard na escala característica](2026-12-15-escala-media-fase-hadamard.md)
 - [15/12/2026 — Assíntota ultravioleta da média de fase Hadamard](2026-12-15-assintotica-uv-media-fase-hadamard.md)
+
+- [16/12/2026 — Investigação física derivada dos resultados homologados: padrões, escalas e conjecturas](2026-12-16-investigacao-fisica-derivada.md)
