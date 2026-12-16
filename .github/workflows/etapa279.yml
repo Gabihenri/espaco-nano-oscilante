@@ -1,0 +1,28 @@
+name: Etapa 279 bisseção adaptativa
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/etapa279_bissecao_adaptativa.py"
+      - "verificadores/etapa275_ordem_bissecao.py"
+      - "verificadores/etapa268_auditoria_arb.py"
+      - ".github/workflows/etapa279.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/etapa279_bissecao_adaptativa.py"
+      - "verificadores/etapa275_ordem_bissecao.py"
+      - "verificadores/etapa268_auditoria_arb.py"
+      - ".github/workflows/etapa279.yml"
+  workflow_dispatch:
+jobs:
+  adaptive-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "python-flint==0.9.0" sympy numpy
+      - run: cd verificadores && python etapa279_bissecao_adaptativa.py
