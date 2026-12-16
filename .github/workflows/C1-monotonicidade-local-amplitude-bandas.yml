@@ -1,0 +1,24 @@
+name: C1 — local amplitude monotonicity and resolution audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/C1_monotonicidade_local_amplitude_bandas.py"
+      - ".github/workflows/C1-monotonicidade-local-amplitude-bandas.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/C1_monotonicidade_local_amplitude_bandas.py"
+      - ".github/workflows/C1-monotonicidade-local-amplitude-bandas.yml"
+  workflow_dispatch:
+jobs:
+  local-amplitude-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy
+      - run: python verificadores/C1_monotonicidade_local_amplitude_bandas.py
