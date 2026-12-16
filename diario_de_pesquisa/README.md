@@ -43,3 +43,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [17/12/2026 — Generalização C1: pesos e correlações](2026-12-17-generalizacao-C1-pesos-correlacoes.md)
 
 - [17/12/2026 — C1 derivada do tensor de tensão escalar](2026-12-17-C1-tensor-tensao-campo-escalar.md)
+
+- [17/12/2026 — C1 correlação de fases](2026-12-17-C1-fases-correlacionadas.md)
