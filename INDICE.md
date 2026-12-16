@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 243 — Separação dos espaços de jatos A–B](diario_de_pesquisa/2026-12-16-etapa-243.md)
+- [Fundamento — separação dos espaços de jatos A–B](fundamentos/separacao-espacos-jatos-A-B-etapa243.md)
 - [Etapa 242 — Livro modal comum dos blocos geométricos e variacionais](diario_de_pesquisa/2026-12-16-etapa-242.md)
 - [Fundamento — livro modal comum](fundamentos/livro-modal-comum-etapa242.md)
 - [Etapa 241 — Auditoria modal pareada: Lie do shift e matéria–shift](diario_de_pesquisa/2026-12-16-etapa-241.md)
