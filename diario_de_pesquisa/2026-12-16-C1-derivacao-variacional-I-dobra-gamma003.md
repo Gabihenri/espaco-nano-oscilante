@@ -1,7 +1,7 @@
 # Derivação variacional do coeficiente I da dobra C1
 
 **Data:** 16/12/2026  
-**Estado:** CI em execução; resultado ainda não homologado.  
+**Estado:** homologado por CI aprovada.  
 **Verificador:** `verificadores/C1_derivacao_variacional_I_dobra_gamma003.py`
 
 ## Pergunta
@@ -42,6 +42,10 @@ Foram adicionados o verificador e o workflow à branch main. As primeiras execu�
 ## Critério de decisão
 
 A etapa só será aprovada se a CI terminar com sucesso, os logs forem revisados, o coeficiente permanecer estável entre configurações e a expansão de seis termos reduzir o erro máximo frente à de cinco termos. Se o ganho não ocorrer, o resultado será registrado como negativo ou inconclusivo, sem forçar aprovação.
+
+## Próxima investigação
+
+Testar a lei assintótica dos resíduos após incluir \\(I\\). Como o próximo termo permitido pela paridade é \\(\\sigma Js^7\\), a previsão formal é erro absoluto \\(O(s^7)=O(\\delta^{7/2})\\) e erro relativo normalizado por \\(Cs\\) igual a \\(O(s^6)=O(\\delta^3)\\). Estimar inclinações log-log por ramo e configuração; esses expoentes ainda não estão validados.
 
 ## Limitações
 
