@@ -15,3 +15,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — primeiro teste de Floquet](C1-floquet-ressonancia-parametrica.md)
 
 - [C1 — amplitude da banda de Floquet](C1-floquet-amplitude.md)
+
+- [C1 — Floquet com amortecimento](C1-floquet-amortecimento.md)
