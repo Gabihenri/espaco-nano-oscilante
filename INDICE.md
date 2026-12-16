@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 262 — Enclosures intervalares do fundo FLRW](diario_de_pesquisa/2026-12-16-etapa-262.md)
+- [Fundamento — enclosures intervalares do fundo](fundamentos/enclosures-intervalares-fundo-etapa262.md)
 - [Etapa 261 — Auditoria temporal do cubo de amplitudes](diario_de_pesquisa/2026-12-16-etapa-261.md)
 - [Fundamento — auditoria temporal da Hessiana](fundamentos/auditoria-temporal-hessiana-etapa261.md)
 - [Etapa 260 — Certificação algébrica exata da Hessiana](diario_de_pesquisa/2026-12-16-etapa-260.md)
