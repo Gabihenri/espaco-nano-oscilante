@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 237 — Projeção TT dos canais ressonantes de Fourier](diario_de_pesquisa/2026-12-16-etapa-237.md)
+- [Fundamento — projeção TT dos canais de Fourier](fundamentos/projecao-TT-canais-fourier-etapa237.md)
 - [Etapa 236 — Classificação algébrica das ressonâncias de Fourier](diario_de_pesquisa/2026-12-16-etapa-236.md)
 - [Fundamento — ressonâncias de pares de modos](fundamentos/ressonancias-pares-modos-fourier-etapa236.md)
 - [Etapa 235 — Classificação de degenerescências na soma de Fourier](diario_de_pesquisa/2026-12-16-etapa-235.md)
