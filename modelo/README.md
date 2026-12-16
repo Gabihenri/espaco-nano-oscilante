@@ -1,4 +1,4 @@
-- [C1 — refinamento da transição entre componentes positivas (γ = 0,03)](C1-refino-transicao-componentes-gamma003.md) — CI pendente; nove amplitudes e três resoluções temporais.
+- [C1 — refinamento da transição entre componentes positivas (γ = 0,03)](C1-refino-transicao-componentes-gamma003.md) — CI 49799255691 aprovada; detecção da banda estreita dependente da resolução temporal nas amplitudes intermediárias.
 - [C1 — vale entre máximos locais (γ = 0,03)](C1-vale-entre-picos-gamma003.md) — CI 49796896261 aprovada; uma componente positiva na amplitude inferior e duas nas amplitudes superiores, separadas por vale μ = −0,03.
 # Modelo matemático
 
