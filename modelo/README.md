@@ -5,3 +5,5 @@ Desenvolver o ansatz para uma métrica com componente oscilatória de pequena es
 A média nula da perturbação não será tomada como prova de média nula de sua contribuição às equações de campo.
 
 - [Generalização C1 — pesos espectrais e correlações entre modos](generalizacao-C1-pesos-correlacoes.md)
+
+- [C1 — derivação pelo tensor de tensão de um campo escalar real](C1-tensor-tensao-campo-escalar.md)
