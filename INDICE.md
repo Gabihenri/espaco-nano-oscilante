@@ -1,4 +1,4 @@
-## C1 — verificação da transformação para Mathieu por monodromia — CI pendente
+## C1 — verificação da transformação para Mathieu por monodromia — CI 49802907402 aprovada; erros matriciais máximos abaixo de 8×10⁻¹⁵
 - [Modelo](modelo/C1-mapeamento-mathieu-monodromia.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-mapeamento-mathieu-monodromia.md)
 - [Verificador](verificadores/C1_mapeamento_mathieu_monodromia.py)
