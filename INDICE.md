@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 250 — Restauração do funcional tensor–escalar](diario_de_pesquisa/2026-12-16-etapa-250.md)
+- [Fundamento — variação conjunta e Hessiano modal](fundamentos/restauracao-funcional-tensor-escalar-etapa250.md)
 - [Etapa 249 — Reconstrução funcional condicional do resíduo](diario_de_pesquisa/2026-12-16-etapa-249.md)
 - [Fundamento — funcional candidato e medida temporal](fundamentos/reconstrucao-funcional-condicional-etapa249.md)
 - [Etapa 248 — Substituição do fundo no resíduo on-shell](diario_de_pesquisa/2026-12-16-etapa-248.md)
