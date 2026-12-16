@@ -25,6 +25,12 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 286 — Comparação das cinco fases cíclicas na escala s=8 (CI aprovada; todas cobrem 16/16)](diario_de_pesquisa/2026-12-16-etapa-286.md)
+- [Fundamento — comparação das cinco fases na escala s=8](fundamentos/comparacao-cinco-fases-escala8-etapa286.md)
+- [Verificador — cinco fases cíclicas na escala s=8](verificadores/etapa286_fases_escala8.py)
+- [Etapa 285 — Comparação das cinco fases cíclicas em profundidade 5 (CI aprovada; todas cobrem 16/16)](diario_de_pesquisa/2026-12-16-etapa-285.md)
+- [Fundamento — comparação das cinco fases em profundidade 5](fundamentos/comparacao-cinco-fases-profundidade5-etapa285.md)
+- [Verificador — cinco fases cíclicas em profundidade 5](verificadores/etapa285_fases_profundidade5.py)
 - [Etapa 285 — Comparação das cinco fases cíclicas em profundidade 5 (CI aprovada; todas cobrem 16/16)](diario_de_pesquisa/2026-12-16-etapa-285.md)
 - [Fundamento — comparação das cinco fases em profundidade 5](fundamentos/comparacao-cinco-fases-profundidade5-etapa285.md)
 - [Verificador — cinco fases cíclicas em profundidade 5](verificadores/etapa285_fases_profundidade5.py)
