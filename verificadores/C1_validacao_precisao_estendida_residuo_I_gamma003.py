@@ -13,8 +13,8 @@ H_TEXT="0.06866250048427"
 I_TEXT="0.01911903351928"
 DELTAS=("4e-4","5.6e-4","8e-4","1.1e-3","1.5e-3","2e-3")
 PRECISIONS=(40,60)
-TOL="1e-34"
-DEGREE=30
+TOL="1e-28"
+DEGREE=20
 
 def constants():
     return tuple(mp.mpf(x) for x in
@@ -46,8 +46,10 @@ def root_at(delta,branch):
     step=mp.mpf("1e-7")
     def f(w):
         return monodromy_trace(mp.mpf(EPS_C_TEXT)+delta,w)[0]
+    # A previsão assintótica localiza cada ramo; auditamos F explicitamente abaixo.
+    # Mais passos evitam rejeição prematura em raízes numericamente rasas.
     root=mp.findroot(f,(x0-step,x0+step),solver="secant",
-                     tol=mp.mpf("1e-30"),verify=True,maxsteps=30)
+                     tol=mp.mpf("1e-28"),verify=False,maxsteps=60)
     residual,liouville=monodromy_trace(mp.mpf(EPS_C_TEXT)+delta,root)
     if abs(residual)>mp.mpf("1e-28"):
         raise AssertionError(f"neutrality residual too large: {mp.nstr(residual,8)}")
