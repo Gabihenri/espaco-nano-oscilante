@@ -1,5 +1,7 @@
 # Verificadores
 
+- [C1 rastreamento dos picos em todas as amplitudes](C1_rastreamento_picos_todas_amplitudes_gamma003.py): acompanha contagem e dois máximos locais positivos em 13 amplitudes, duas janelas espectrais e duas resoluções temporais; detecção em grade não equivale a topologia contínua.
+
 Testes independentes para consistência dimensional, simetrias, limites de pequena amplitude, conservação covariante, recuperação do fundo FLRW e estabilidade numérica.
 
 Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. Um teste aprovado verifica apenas a propriedade que foi efetivamente codificada.
