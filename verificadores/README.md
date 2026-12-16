@@ -1,3 +1,4 @@
+- `C1_termo_delta_tres_meios_dobra_gamma003.py` — estima empiricamente E por ajuste assintótico das raízes diretas e compara aproximações de um, dois e três termos; CI pendente.
 - `C1_refino_limiar_precisao_expansao_dobra_gamma003.py` — cinco amplitudes na faixa de transição E₂ = 10⁻⁴; CI 49834103052 aprovada.
 - `C1_extensao_alcance_expansao_dobra_gamma003.py` — estende o teste de raízes diretas até δ = 10⁻⁴, em quatro amplitudes e três configurações; CI pendente.
 - `C1_alcance_expansao_dobra_gamma003.py` — localiza diretamente as duas raízes de F em oito amplitudes e compara aproximações de um e dois termos em três configurações DOP853; CI pendente.
