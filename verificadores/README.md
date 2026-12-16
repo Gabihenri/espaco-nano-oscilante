@@ -1,3 +1,4 @@
+- `C1_refino_transicao_componentes_gamma003.py` — nove amplitudes, três resoluções temporais e extremos interpolados das componentes positivas; CI pendente.
 - [C1 vale entre picos](C1_vale_entre_picos_gamma003.py): mede o vale entre os dois máximos positivos e o número de componentes de μ>0 em duas resoluções temporais.
 # Verificadores
 
