@@ -35,7 +35,7 @@ def run():
           f"certificadas={RESULT['certified']}; inconclusivas={RESULT['unresolved']}; "
           f"menor_limite={RESULT['minimum']}")
 
-class Etapa292Tests(unittest.TestCase):
+class Etapa293Tests(unittest.TestCase):
     def test_fixed_configuration(self):
         self.assertEqual(stage.SCALE,18)
         self.assertEqual(DEPTH,8)
