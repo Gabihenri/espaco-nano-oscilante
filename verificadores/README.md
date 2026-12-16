@@ -1,4 +1,4 @@
-- `C1_convergencia_banda_estreita_gamma003.py` — testa bordas, largura e máximo local com Δω = 2×10⁻⁷ e até 65536 subpassos; CI pendente.
+- `C1_convergencia_banda_estreita_gamma003.py` — testa bordas, largura e máximo local com Δω = 2×10⁻⁷ e até 65536 subpassos; CI 49801939731 aprovada.
 - `C1_banda_estreita_refino_espectral_gamma003.py` — refina a banda secundária em janela local com Δω = 10⁻⁶; CI 49801579192 aprovada, detectando a banda em todas as cinco amplitudes e três resoluções.
 - `C1_refino_transicao_componentes_gamma003.py` — nove amplitudes e três resoluções temporais; CI 49799255691 aprovada, mostrando sensibilidade da banda estreita à resolução.
 - [C1 vale entre picos](C1_vale_entre_picos_gamma003.py): mede o vale entre os dois máximos positivos e o número de componentes de μ>0 em duas resoluções temporais.
