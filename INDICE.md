@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 270 — Fronteira de amplitudes e cobertura adaptativa](diario_de_pesquisa/2026-12-16-etapa-270.md)
+- [Fundamento — fronteira de amplitudes e cobertura adaptativa](fundamentos/fronteira-amplitudes-cobertura-adaptativa-etapa270.md)
+- [Verificador — varredura Arb e subdivisão adaptativa](verificadores/etapa270_fronteira_amplitudes_arb.py)
 - [Etapa 269 — Robustez do certificado Arb](diario_de_pesquisa/2026-12-16-etapa-269.md)
 - [Fundamento — robustez do certificado Arb](fundamentos/robustez-certificado-arb-etapa269.md)
 - [Verificador — precisão, subdivisão e amplitudes](verificadores/etapa269_robustez_arb.py)
