@@ -71,10 +71,12 @@ class Etapa269RobustnessTests(unittest.TestCase):
         self.assertLess(enlarged["minimum_positive_lower"],
                         baseline["minimum_positive_lower"])
 
-    def test_large_amplitude_stress_box_is_inconclusive(self):
-        # Failure of Gershgorin is inconclusive, not evidence of instability.
-        result = audit_grid(16, 70, 4)
-        self.assertFalse(result["all_certified"])
+    def test_amplitude_scale_four_retains_positive_certificate(self):
+        baseline = audit_grid(16, 70, 1)
+        enlarged = audit_grid(16, 70, 4)
+        self.assertTrue(enlarged["all_certified"])
+        self.assertLess(enlarged["minimum_positive_lower"],
+                        baseline["minimum_positive_lower"])
 
     def test_precision_setting_is_applied(self):
         for precision in (40, 60, 70, 100):
