@@ -25,6 +25,12 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+## Etapa 306 — Concordância dos mínimos e larguras adaptativas em s=21 (CI aprovada; 80/80 macrocélulas; mínimos baseline/instrumentação coincidentes)
+- [Diário Etapa 306](diario_de_pesquisa/2026-12-16-etapa-306.md)
+- [Fundamento — concordância dos mínimos e larguras adaptativas](fundamentos/concordancia-minimos-larguras-s21-etapa306.md)
+- [Verificador — mínimo e larguras em s=21](verificadores/etapa306_minimo_e_larguras_s21.py)
+- [Workflow — CI Etapa 306](.github/workflows/etapa306.yml)
+
 ## Etapa 305 — Diagnóstico de terminação da árvore adaptativa em s=21 (CI aprovada; 80/80 macrocélulas, 9.270 folhas certificadas, zero inconclusivas)
 - [Diário Etapa 305](diario_de_pesquisa/2026-12-16-etapa-305.md)
 - [Fundamentação — terminação da árvore adaptativa](fundamentos/diagnostico-terminacao-arvore-s21-etapa305.md)
