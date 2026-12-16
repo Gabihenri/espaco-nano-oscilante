@@ -68,13 +68,16 @@ def background_arb(t0, t1):
     return {"a": a, "H": H, "pd": pd, "V": V, "Vphi": Vphi,
             "Vpp": Vpp, "Vppp": Vppp}
 
+def arb_sqrt(value):
+    return (value if isinstance(value, arb) else arb(value)).sqrt()
+
 def eval_expr(expr, values):
     symbols = tuple(sorted(expr.free_symbols, key=str))
     if not symbols:
         return arb(str(expr))
     fn = sp.lambdify(
         symbols, expr,
-        modules=[{"sqrt": lambda x: x.sqrt(), "Abs": abs}, "math"],
+        modules=[{"sqrt": arb_sqrt, "Abs": abs}, "math"],
     )
     return fn(*(values[s] for s in symbols))
 
