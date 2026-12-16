@@ -547,3 +547,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador](verificadores/C1_janela_espectral_maximos_concorrentes_gamma003.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-janela-espectral-maximos-concorrentes-gamma003.md)
 - [Workflow CI](.github/workflows/C1-janela-espectral-maximos-concorrentes-gamma003.yml)
+
+
+## C1 — domínio espectral ampliado (γ = 0,03)
+- [Modelo e protocolo](modelo/C1-dominio-espectral-ampliado-gamma003.md)
+- [Verificador](verificadores/C1_dominio_espectral_ampliado_gamma003.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-dominio-espectral-ampliado-gamma003.md)
+- [Workflow CI](.github/workflows/C1-dominio-espectral-ampliado-gamma003.yml)
