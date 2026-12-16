@@ -81,3 +81,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [17/12/2026 — refinamento espectral da curvatura local (γ = 0,03)](2026-12-17-C1-curvatura-refinamento-espectral-gamma003.md)
 
 - [17/12/2026 — C1 interpolação subgrade do máximo espectral (γ = 0,03)](2026-12-17-C1-pico-interpolacao-subgrade-gamma003.md)
+
+- [17/12/2026 — C1 janela espectral e máximos concorrentes (γ = 0,03)](2026-12-17-C1-janela-espectral-maximos-concorrentes-gamma003.md)
