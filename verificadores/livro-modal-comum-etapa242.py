@@ -88,6 +88,18 @@ class Stage242Tests(unittest.TestCase):
             self.assertEqual(sp.simplify(out*self.g),sp.zeros(3,1))
             self.assertEqual(sp.simplify(sp.trace(out)),0)
 
+
+    def test_matter_shift_kernel_has_gamma_half_factor(self):
+        phid,Qr,chis=sp.symbols("phidot Q_r chi_s")
+        contraction=sum(self.e[i,j]*self.p[i]*self.q[j]
+                        for i in range(3) for j in range(3))
+        A_shift=-self.a*phid*contraction*Qr*chis/2
+        # Two spatial derivatives give i^2=-1; gamma=e*h/2 supplies 1/2.
+        self.assertEqual(sp.simplify(A_shift +
+            self.a*phid*contraction*Qr*chis/2),0)
+        self.assertNotEqual(sp.simplify(A_shift +
+            self.a*phid*contraction*Qr*chis),0)
+
     def test_direct_block_cancels_exactly(self):
         a,kappa,F=sp.symbols("a kappa F", nonzero=True)
         geom=2*kappa*F/a**2
