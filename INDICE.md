@@ -25,6 +25,12 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+## Etapa 305 — Diagnóstico de terminação da árvore adaptativa em s=21 (CI aprovada; 80/80 macrocélulas, 9.270 folhas certificadas, zero inconclusivas)
+- [Diário Etapa 305](diario_de_pesquisa/2026-12-16-etapa-305.md)
+- [Fundamentação — terminação da árvore adaptativa](fundamentos/diagnostico-terminacao-arvore-s21-etapa305.md)
+- [Verificador — diagnóstico de terminação](verificadores/etapa305_diagnostico_terminacao_s21.py)
+- [Workflow — CI Etapa 305](.github/workflows/etapa305.yml)
+
 - [Etapa 304 — Sensibilidade à profundidade 11 em s=21, cinco fases (CI aprovada; 80/80 macrocélulas, zero inconclusivas; profundidade efetiva 10)](diario_de_pesquisa/2026-12-16-etapa-304.md)
 - [Fundamento — sensibilidade à profundidade 11 em s=21](fundamentos/sensibilidade-profundidade11-s21-etapa304.md)
 - [Verificador — sensibilidade à profundidade 11, cinco fases](verificadores/etapa304_profundidade11_cinco_fases_s21.py)
