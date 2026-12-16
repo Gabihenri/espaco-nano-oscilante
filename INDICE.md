@@ -1,3 +1,8 @@
+## C1 — derivação formal do coeficiente G da dobra — fórmula obtida pela condição de ordem s⁵; CI simbólica 49845066493 pendente
+- [Derivação](modelo/C1-derivacao-coeficiente-G-dobra-gamma003.md)
+- [Verificador simbólico](verificadores/C1_derivacao_simbolica_G_dobra_gamma003.py)
+- [Workflow](.github/workflows/C1-derivacao-simbolica-G-dobra-gamma003.yml)
+
 ## C1 — extensão do domínio da expansão de três termos com E variacional — CI 49842424040 aprovada; 42 raízes até δ = 10⁻³, erro relativo máximo 4,686793×10⁻⁵ e ganho máximo 36,50× frente à expansão de dois termos
 - [Diário](diario_de_pesquisa/2026-12-16-C1-extensao-dominio-expansao-tres-termos-E-variacional-gamma003.md)
 - [Verificador](verificadores/C1_extensao_dominio_expansao_tres_termos_E_variacional_gamma003.py)
