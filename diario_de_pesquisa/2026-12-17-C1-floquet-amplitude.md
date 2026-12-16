@@ -28,3 +28,25 @@ O modelo continua sendo um oscilador linear periódico isolado. A modulação n�
 
 **EM TESTE:** tendência da largura e do pico com a amplitude.  
 **EM ABERTO:** convergência de malha, correções não lineares e origem cosmológica da modulação.
+
+
+## Auditoria da CI — execução 49773661205
+
+Job `153338551211`: **completed / success**. Resultados observados:
+
+| \(\epsilon\) | Borda inferior | Borda superior | Largura | \(\mu_{max}\) |
+|---:|---:|---:|---:|---:|
+| 0.05 | 1.970511 | 2.024933 | 0.054422 | 0.012499065 |
+| 0.10 | 1.945182 | 2.049953 | 0.104770 | 0.024992642 |
+| 0.20 | 1.895066 | 2.099963 | 0.204897 | 0.049941492 |
+| 0.30 | 1.845037 | 2.149959 | 0.304922 | 0.074807037 |
+
+Razões observadas:
+- \(\Delta\Omega/\epsilon\): 1.088442, 1.047702, 1.024483, 1.016406.
+- \(\mu_{max}/\epsilon\): 0.249981, 0.249926, 0.249707, 0.249357.
+
+O determinante da monodromia desviou no máximo \(1.177\times10^{-14}\) de um. As quatro amplitudes passaram os critérios de crescimento monotônico e localização do pico.
+
+**Conclusão:** no oscilador de teste, a largura da primeira banda é aproximadamente proporcional a \(\epsilon\), e o expoente máximo segue \(\mu_{max}\approx\epsilon/4\) no intervalo avaliado. A razão da largura se aproxima de 1 quando a amplitude diminui, consistente com a previsão de primeira ordem. O pequeno deslocamento do pico em \(\epsilon=0.30\) (\(\Omega=1.995\)) é compatível com a resolução da malha e possíveis correções de ordem superior.
+
+**Limite:** bordas dependem do limiar operacional \(\mu>10^{-4}\), da discretização da frequência e do integrador. Não é uma previsão física do Espaço Nano-Oscilante.
