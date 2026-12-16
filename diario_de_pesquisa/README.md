@@ -39,3 +39,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [16/12/2026 — Investigação física derivada dos resultados homologados: padrões, escalas e conjecturas](2026-12-16-investigacao-fisica-derivada.md)
 
 - [16/12/2026 — Benchmark estatístico da conjectura C1](2026-12-16-benchmark-estatistico-C1.md)
+
+- [17/12/2026 — Generalização C1: pesos e correlações](2026-12-17-generalizacao-C1-pesos-correlacoes.md)
