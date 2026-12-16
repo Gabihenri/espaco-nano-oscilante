@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Recalcula a dobra C1 e os coeficientes C..I em precisão arbitrária.
 
-Integra simultaneamente a matriz fundamental e todas as sensibilidades
-mistas F_(i,j), i+j<=7, i<=3, em u=Omega*t. Não importa coeficientes
-truncados do cálculo anterior.
+Integra a matriz fundamental e as sensibilidades necessárias, 2i+j<=7,
+em u=Omega*t. A busca crítica usa apenas M_(0,0), M_(0,1); a integração
+completa ocorre uma única vez por precisão. Constantes são recriadas após
+configurar mp.dps, evitando truncamento prematuro.
 """
 import math
 import mpmath as mp
@@ -11,8 +12,7 @@ import mpmath as mp
 GAMMA=mp.mpf("0.03")
 K=4*mp.pi*GAMMA
 TWO_PI=2*mp.pi
-INDICES=tuple((i,j) for total in range(8) for i in range(4)
-              for j in range(8) if i+j==total)
+INDICES=tuple((i,j) for i in range(4) for j in range(8) if 2*i+j<=7)
 INDEX_POS={ij:n for n,ij in enumerate(INDICES)}
 DEGREE=22
 TOL_BY_DPS={40:"1e-32",60:"1e-48"}
@@ -35,8 +35,9 @@ def z_derivatives(omega,order=7):
         out.append(mp.exp(-K/omega)*sum(c*omega**(-k) for k,c in p.items()))
     return out
 
-def integrate_jets(eps,omega):
+def integrate_jets(eps,omega,indices=INDICES):
     tol=mp.mpf(ACTIVE_TOL)
+    index_pos={ij:n for n,ij in enumerate(indices)}
     def rhs(u,y):
         co=mp.cos(u)
         # A_(a,b)=d_epsilon^a d_omega^b A; only a=0,1 are nonzero.
@@ -54,11 +55,11 @@ def integrate_jets(eps,omega):
                     -co*(-1)**j*mp.factorial(j+1)*omega**(-(j+2)),
                     mp.mpf(0))
         mats={}
-        for ij,n in INDEX_POS.items():
+        for ij,n in index_pos.items():
             k=4*n
             mats[ij]=(y[k],y[k+1],y[k+2],y[k+3])
         out=[]
-        for i,j in INDICES:
+        for i,j in indices:
             acc=[mp.mpf(0)]*4
             for a in range(min(i,1)+1):
                 for b in range(j+1):
@@ -77,7 +78,7 @@ def integrate_jets(eps,omega):
             out.extend(acc)
         return tuple(out)
     y0=[]
-    for ij in INDICES:
+    for ij in indices:
         y0.extend((mp.mpf(1),mp.mpf(0),mp.mpf(0),mp.mpf(1))
                   if ij==(0,0) else (mp.mpf(0),)*4)
     sol=mp.odefun(rhs,mp.mpf(0),tuple(y0),tol=tol,degree=DEGREE)
@@ -130,15 +131,19 @@ def coeffs_from_jets(F):
     return c,d,e,g,h,i
 
 def one_precision(dps):
-    global ACTIVE_TOL
+    global ACTIVE_TOL,GAMMA,K,TWO_PI
     mp.mp.dps=dps
     ACTIVE_TOL=TOL_BY_DPS[dps]
+    # Recria constantes somente depois de elevar a precisão.
+    GAMMA=mp.mpf("0.03")
+    K=4*mp.pi*GAMMA
+    TWO_PI=2*mp.pi
     guess=tuple(mp.mpf(x) for x in GUESS)
     calls=0
     def critical(eps,omega):
         nonlocal calls
         calls+=1
-        F,_=integrate_jets(eps,omega)
+        F,_=integrate_jets(eps,omega,indices=((0,0),(0,1)))
         return F[(0,0)],F[(0,1)]
     epsc,omegac=mp.findroot(critical,guess,tol=mp.mpf(TOL_BY_DPS[dps]),
                             maxsteps=20,solver="mdnewton")
