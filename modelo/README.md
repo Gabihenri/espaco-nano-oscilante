@@ -43,3 +43,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — inclinação e curvatura locais das bandas amortecidas](C1-inclinacao-curvatura-local-amplitude.md)
 
 - [C1 — refinamento espectral da curvatura local (γ = 0,03)](C1-curvatura-refinamento-espectral-gamma003.md)
+
+- [C1 — interpolação subgrade do máximo espectral (γ = 0,03)](C1-pico-interpolacao-subgrade-gamma003.md)
