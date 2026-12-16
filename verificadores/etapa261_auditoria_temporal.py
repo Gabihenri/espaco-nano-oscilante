@@ -111,3 +111,5 @@ class Etapa261TemporalAudit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+# Workflow is now present on main; subsequent push should execute CI.
