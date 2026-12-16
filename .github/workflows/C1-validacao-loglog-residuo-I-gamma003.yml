@@ -1,0 +1,18 @@
+name: C1 — validação log-log do resíduo após coeficiente I
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/C1_validacao_loglog_residuo_I_gamma003.py'
+      - '.github/workflows/C1-validacao-loglog-residuo-I-gamma003.yml'
+  workflow_dispatch:
+jobs:
+  loglog-residual-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - run: python verificadores/C1_validacao_loglog_residuo_I_gamma003.py
