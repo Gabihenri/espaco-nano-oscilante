@@ -1,3 +1,4 @@
+- [C1 — validação independente DOP853 da monodromia (γ = 0,03)](C1-validacao-independente-dop853-gamma003.md) — CI pendente; comparação direta com propagador de 65536 passos e identidade de Liouville.
 - [C1 — convergência fina da banda estreita (γ = 0,03)](C1-convergencia-banda-estreita-gamma003.md) — CI 49801939731 aprovada; uma banda positiva em todas as nove combinações, com posição do máximo convergente.
 - [C1 — refinamento espectral local da banda estreita (γ = 0,03)](C1-banda-estreita-refino-espectral-gamma003.md) — CI 49801579192 aprovada; banda estreita positiva detectada em todas as cinco amplitudes e três resoluções, corrigindo a hipótese de onset anterior.
 - [C1 — refinamento da transição entre componentes positivas (γ = 0,03)](C1-refino-transicao-componentes-gamma003.md) — CI 49799255691 aprovada; detecção da banda estreita dependente da resolução temporal nas amplitudes intermediárias.
