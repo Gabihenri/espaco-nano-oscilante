@@ -30,6 +30,7 @@ def monodromy(eps, omega):
 
 
 def brackets(x, y):
+    # Registra zeros exatos como raízes isoladas e mudanças de sinal como brackets.
     out = []
     for i in range(len(x) - 1):
         if y[i] == 0.0:
