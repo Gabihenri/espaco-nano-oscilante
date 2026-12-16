@@ -22,3 +22,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 média temporal e frequências](C1_media_temporal_frequencias.py): compara covariância temporal analítica e quadratura direta para frequências degeneradas e separadas.
 
 - [C1 Floquet/ressonância paramétrica](C1_floquet_ressonancia.py): calcula a monodromia de um oscilador linear com modulação periódica e verifica a banda primária.
+
+- [C1 amplitude Floquet](C1_floquet_amplitude.py): mede largura e expoente máximo da primeira banda para quatro amplitudes de modulação.
