@@ -98,6 +98,13 @@ def coefficients(cfg,guess):
         +f[(0,4)]*c**3*d/6+f[(0,5)]*c**5/120
         +f[(1,1)]*e+f[(1,2)]*c*d+f[(1,3)]*c**3/6+f[(2,1)]*c/2)
     g=-nG/(f[(0,2)]*c)
+    nh=(c**6*f[(0,6)]/720+c**4*d*f[(0,5)]/24+c**4*f[(1,4)]/24
+        +c**3*e*f[(0,4)]/6+c*c*d*d*f[(0,4)]/4+c*c*d*f[(1,3)]/2
+        +c*c*g*f[(0,3)]/2+c*c*f[(2,2)]/4+c*d*e*f[(0,3)]
+        +c*e*f[(1,2)]+d**3*f[(0,3)]/6+d*d*f[(1,2)]/2
+        +d*g*f[(0,2)]+d*f[(2,1)]/2+e*e*f[(0,2)]/2
+        +g*f[(1,1)]+f[(3,0)]/6)
+    h=-nh/(c*f[(0,2)])
     # Extrai numericamente [s^7] F(ec+s^2, oc+x(s)) por convolução
     # de Taylor. O coeficiente de I em x=...+I*s^6 é linear e igual
     # a sigma*C*F_02; usar sigma=+1 basta após dividir a identidade.
@@ -189,8 +196,8 @@ def main():
     print(f"SUMMARY configs={len(CONFIGS)}; deltas={len(DELTAS)}; roots={len(rel6)}; "
           f"critical_point_drift={drift:.6e}; coefficient_relative_drift={coeff_drift:.6e}; "
           f"H={coef[4]:.12e}; I={coef[5]:.12e}; max_relative_five_term={max(rel5):.6e}; max_relative_six_term={max(rel6):.6e}; "
-          f"max_error_four_terms={max(e4):.6e}; max_error_five_terms={max(e5):.6e}; "
-          f"gain_vs_four_terms={gain:.6e}; root_config_drift={root_drift:.6e}; "
+          f"max_error_four_terms={max(e4):.6e}; max_error_five_terms={max(e5):.6e}; max_error_six_terms={max(e6):.6e}; "
+          f"gain_six_vs_five={gain:.6e}; root_config_drift={root_drift:.6e}; "
           f"max_liouville={max(dets):.6e}")
     if root_drift>MAX_ROOT_DRIFT: raise AssertionError("raízes variam entre configurações")
     if gain<1.05: raise AssertionError("termo I não melhora o erro máximo suficientemente")
