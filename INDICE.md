@@ -25,7 +25,7 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
-- [Etapa 280 — Custo operacional das estratégias de bisseção](diario_de_pesquisa/2026-12-16-etapa-280.md)
+- [Etapa 280 — Custo operacional das estratégias de bisseção (CI aprovada; adaptativa 14/16, 1.312 chamadas)](diario_de_pesquisa/2026-12-16-etapa-280.md)
 - [Fundamento — custo operacional das bisseções](fundamentos/custo-operacional-bissecao-etapa280.md)
 - [Verificador — chamadas ao certificador e tempo](verificadores/etapa280_custo_bissecao.py)
 - [Etapa 279 — Bisseção adaptativa guiada pela folga de Gershgorin (CI aprovada: 14/16 macrocélulas)](diario_de_pesquisa/2026-12-16-etapa-279.md)
