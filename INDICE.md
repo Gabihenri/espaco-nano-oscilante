@@ -26,6 +26,13 @@ Testes simbólicos e numéricos de consistência, limites, dimensões, conserva�
 
 ## Etapas recentes
 
+### C1 — refinamento do limiar operacional do segundo pico (γ = 0,03)
+- [Modelo e protocolo](modelo/C1-refino-limiar-segundo-pico-gamma003.md)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-refino-limiar-segundo-pico-gamma003.md)
+- [Verificador](verificadores/C1_refino_limiar_segundo_pico_gamma003.py)
+- [Workflow](.github/workflows/C1-refino-limiar-segundo-pico-gamma003.yml)
+
+
 ### C1 — Floquet amortecido: rastreamento de máximos concorrentes
 - [Rastreamento nas 13 amplitudes — protocolo e estado da CI](modelo/C1-rastreamento-picos-todas-amplitudes-gamma003.md)
 - [Diário do rastreamento](diario_de_pesquisa/2026-12-17-C1-rastreamento-picos-todas-amplitudes-gamma003.md)
