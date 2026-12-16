@@ -448,3 +448,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador Monte Carlo](verificadores/C1_fases_correlacionadas.py)
 - [Diário de pesquisa](diario_de_pesquisa/2026-12-17-C1-fases-correlacionadas.md)
 - [Workflow CI](.github/workflows/C1-fases-correlacionadas.yml)
+
+
+## C1 — média temporal e degenerescência espectral (17/12/2026)
+- [Derivação da covariância temporal](modelo/C1-media-temporal-frequencias.md)
+- [Verificador de média temporal](verificadores/C1_media_temporal_frequencias.py)
+- [Diário da investigação](diario_de_pesquisa/2026-12-17-C1-media-temporal-frequencias.md)
+- [Workflow CI](.github/workflows/C1-media-temporal-frequencias.yml)
