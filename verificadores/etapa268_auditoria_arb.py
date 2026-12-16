@@ -11,7 +11,7 @@ import unittest
 from flint import arb, ctx
 import sympy as sp
 
-ctx.dps = 60
+ctx.dps = 70  # precisão reforçada na auditoria independente
 ROOT = Path(__file__).parent
 spec = importlib.util.spec_from_file_location(
     "nano_model", ROOT / "avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.py"
