@@ -80,7 +80,26 @@ def main():
             max_drift=max(max_drift,drift)
             max_abs_error=max(max_abs_error,abs(b-center(mp.mpf(delta_text),branch)))
     print(f"SUMMARY roots={len(DELTAS)*2}; max_precision_drift={mp.nstr(max_drift,8)}; max_six_term_error={mp.nstr(max_abs_error,8)}")
-    print("LIMIT: precisão estendida e concordância entre dps não constituem prova intervalar nem bound rigoroso global.")
+    # Inclinações log-log separadas por ramo, calculadas sobre os erros da
+    # expansão de seis termos e normalizadas por C*sqrt(delta).
+    mp.mp.dps=PRECISIONS[-1]
+    gamma,ec,oc,c,d,e,g,h,i=constants()
+    for branch in (-1,1):
+        xs=[mp.log(mp.mpf(v)) for v in DELTAS]
+        errs=[]
+        for delta_text in DELTAS:
+            root=records[(delta_text,branch,PRECISIONS[-1])]
+            errs.append(abs(root-center(mp.mpf(delta_text),branch)))
+        ys_abs=[mp.log(v) for v in errs]
+        ys_rel=[mp.log(v/(c*mp.sqrt(mp.mpf(delta_text)))) for v,delta_text in zip(errs,DELTAS)]
+        xbar=sum(xs)/len(xs)
+        denom=sum((x-xbar)**2 for x in xs)
+        def slope(ys):
+            ybar=sum(ys)/len(ys)
+            return sum((x-xbar)*(y-ybar) for x,y in zip(xs,ys))/denom
+        print("SLOPE branch={:+d}; absolute={}; relative_normalized={}".format(
+            branch,mp.nstr(slope(ys_abs),12),mp.nstr(slope(ys_rel),12)))
+    print("LIMIT: precisão estendida e concordância entre dps não constituem prova intervalar nem bound rigoroso global; inclinações são ajustes em janela finita.")
     if max_drift>mp.mpf("1e-25"):
         raise AssertionError("precision drift exceeds acceptance threshold")
 
