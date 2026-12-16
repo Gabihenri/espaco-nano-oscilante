@@ -9,3 +9,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — derivação pelo tensor de tensão de um campo escalar real](C1-tensor-tensao-campo-escalar.md)
 
 - [C1 — tensor escalar com fases correlacionadas](C1-fases-correlacionadas-tensor-escalar.md)
+
+- [C1 — média temporal e frequências](C1-media-temporal-frequencias.md)
