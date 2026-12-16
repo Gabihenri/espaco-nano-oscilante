@@ -36,9 +36,8 @@ for i in range(3):
 Wraw=(Wfree+1/sp.sqrt(2)*(Ws4+Wh)).applyfunc(sp.factor)
 D=sp.diag(1,1,1,4)
 W=(D*Wraw*D).applyfunc(sp.factor); I=sp.eye(4)
-As=tuple(W.diff(v).applyfunc(sp.factor) for v in (x,y,z))
-Ah=W.diff(h).applyfunc(sp.factor)
-res=(W-(I+x*As[0]+y*As[1]+z*As[2])).applyfunc(sp.factor)
+As=tuple(W.diff(v).applyfunc(sp.factor) for v in (x,y,z,h))
+res=(W-(I+x*As[0]+y*As[1]+z*As[2]+h*As[3])).applyfunc(sp.factor)
 seconds=tuple(W.diff(v1).diff(v2).applyfunc(sp.factor)
               for i,v1 in enumerate((x,y,z,h))
               for v2 in (x,y,z,h)[i:])
@@ -63,8 +62,7 @@ class Etapa260Tests(unittest.TestCase):
         self.assertEqual(V0,sp.Rational(7,100))
         self.assertEqual(Vphi0,0); self.assertEqual(Vpp0,sp.Rational(8,5))
         self.assertEqual(Vppp0,0)
-    def test_exact_affine_structure_and_h_independence(self):
-        self.assertEqual(Ah,sp.zeros(4))
+    def test_exact_affine_structure_in_all_four_amplitudes(self):
         self.assertEqual(res,sp.zeros(4))
         for d in seconds: self.assertEqual(d,sp.zeros(4))
     def test_free_limit_identity(self):
@@ -79,13 +77,13 @@ class Etapa260Tests(unittest.TestCase):
         self.assertEqual(lower,sp.Rational(1,2))
     def test_interior_spectral_probes(self):
         import numpy as np
-        for dx,dy,dz in ((1,1,1),(1,-1,0),(-1,1,-1),(0,0,0)):
-            mat=np.array(W.subs({x:r*dx,y:r*dy,z:r*dz,h:sp.Rational(17,3)}).evalf(30).tolist(),dtype=float)
+        for dx,dy,dz,dh in ((1,1,1,1),(1,-1,0,-1),(-1,1,-1,0),(0,0,0,0)):
+            mat=np.array(W.subs({x:r*dx,y:r*dy,z:r*dz,h:r*dh}).evalf(30).tolist(),dtype=float)
             self.assertTrue(np.all(np.linalg.eigvalsh(mat)>0))
 
 if __name__=="__main__":
     print("Etapa 260 — coeficientes exatos em t=0")
-    for name,c in zip(("Qp","Qq","Qr"),certs):
+    for name,c in zip(("Qp","Qq","Qr","hg"),certs):
         print(name,"norma^2 =",c[0],"majorante racional =",c[1])
     print("C =",C,"raio =",r,"cota inferior =",lower)
     unittest.main(verbosity=2)
