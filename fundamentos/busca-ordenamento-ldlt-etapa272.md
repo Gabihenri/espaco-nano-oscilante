@@ -14,3 +14,23 @@ Aguardando execução e inspeção da CI 49702178001. Nenhum resultado numérico
 
 ## Limites
 A busca de 24 ordens é um critério suficiente, não necessário. Se nenhuma ordem certificar, o resultado é inconclusivo; não demonstra autovalor negativo. O objeto continua sendo a Hessiana truncada, não a estabilidade dinâmica completa.
+
+
+## Resultados da CI 49702178001
+
+A execução concluiu com sucesso; cinco testes passaram. Foram testadas as 24 permutações simétricas possíveis da matriz 4x4, em precisão Arb de 70 dígitos.
+
+| Escala | Células temporais | Gershgorin | LDL com permutações |
+|---:|---:|---:|---:|
+| 4 | 16 | 16/16 | 0/16 |
+| 4 | 32 | 32/32 | 0/32 |
+| 8 | 16 | 9/16 | 0/16 |
+| 8 | 32 | 21/32 | 0/32 |
+| 12 | 16 | 6/16 | 0/16 |
+| 12 | 32 | 15/32 | 0/32 |
+| 16 | 16 | 4/16 | 0/16 |
+| 16 | 32 | 11/32 | 0/32 |
+
+Nenhuma permutação certificou células adicionais. A busca exaustiva de ordenamentos, portanto, não resolveu a limitação observada na Etapa 271. O resultado sugere que a largura/dependência dos intervalos, e não apenas a ordem fixa dos pivôs, é um obstáculo relevante. Isso é diagnóstico, não prova de indefinição.
+
+CI: https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49702178001
