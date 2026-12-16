@@ -37,3 +37,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [15/12/2026 — Assíntota ultravioleta da média de fase Hadamard](2026-12-15-assintotica-uv-media-fase-hadamard.md)
 
 - [16/12/2026 — Investigação física derivada dos resultados homologados: padrões, escalas e conjecturas](2026-12-16-investigacao-fisica-derivada.md)
+
+- [16/12/2026 — Benchmark estatístico da conjectura C1](2026-12-16-benchmark-estatistico-C1.md)
