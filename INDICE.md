@@ -25,6 +25,13 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+
+### C1 — Floquet amortecido: rastreamento de máximos concorrentes
+- [Rastreamento nas 13 amplitudes — protocolo e estado da CI](modelo/C1-rastreamento-picos-todas-amplitudes-gamma003.md)
+- [Diário do rastreamento](diario_de_pesquisa/2026-12-17-C1-rastreamento-picos-todas-amplitudes-gamma003.md)
+- [Verificador](verificadores/C1_rastreamento_picos_todas_amplitudes_gamma003.py)
+- [Workflow](.github/workflows/C1-rastreamento-picos-todas-amplitudes-gamma003.yml)
+
 ## Etapa 307 — Auditoria dos gaps e escolhas adaptativas em s=21 (CI aprovada; 9.190 decisões; zero empates exatos)
 - [Diário Etapa 307](diario_de_pesquisa/2026-12-16-etapa-307.md)
 - [Fundamento — análise dos gaps e escolhas adaptativas](fundamentos/analise-gaps-escolhas-s21-etapa307.md)
