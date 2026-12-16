@@ -1,0 +1,21 @@
+name: Covariant-modal normalization bridge Etapa 240
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/ponte-normalizacao-covariante-modal-etapa240.py'
+      - '.github/workflows/ponte-normalizacao-covariante-modal-etapa240.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install sympy
+      - run: python verificadores/ponte-normalizacao-covariante-modal-etapa240.py
