@@ -236,3 +236,5 @@ if __name__=="__main__":
     unittest.main(verbosity=2)
 
 # Aciona a execução controlada da Etapa 306 após inclusão do workflow.
+
+# Execução da auditoria quantitativa acionada após inclusão do workflow.
