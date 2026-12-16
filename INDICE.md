@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 283 — Robustez à fase da seleção cíclica k=3 (CI aprovada; fase 1 cobre 14/16)](diario_de_pesquisa/2026-12-16-etapa-283.md)
+- [Fundamento — robustez da fase cíclica](fundamentos/robustez-fase-ciclica-etapa283.md)
+- [Verificador — comparação das cinco fases cíclicas](verificadores/etapa283_fase_ciclica.py)
 - [Etapa 282 — Triagem adaptativa sob orçamento de candidatas (CI aprovada; k=3 cobre 13/16)](diario_de_pesquisa/2026-12-16-etapa-282.md)
 - [Fundamento — orçamento de candidatas adaptativas](fundamentos/orcamento-candidatas-adaptativas-etapa282.md)
 - [Verificador — triagem k=2, k=3 e k=5](verificadores/etapa282_orcamento_candidatas.py)
