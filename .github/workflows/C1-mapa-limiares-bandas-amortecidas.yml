@@ -1,0 +1,24 @@
+name: C1 — damped secondary tongue threshold map
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/C1_mapa_limiares_bandas_amortecidas.py"
+      - ".github/workflows/C1-mapa-limiares-bandas-amortecidas.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/C1_mapa_limiares_bandas_amortecidas.py"
+      - ".github/workflows/C1-mapa-limiares-bandas-amortecidas.yml"
+  workflow_dispatch:
+jobs:
+  threshold-map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy
+      - run: python verificadores/C1_mapa_limiares_bandas_amortecidas.py
