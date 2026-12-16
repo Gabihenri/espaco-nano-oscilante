@@ -41,3 +41,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [16/12/2026 — Benchmark estatístico da conjectura C1](2026-12-16-benchmark-estatistico-C1.md)
 
 - [17/12/2026 — Generalização C1: pesos e correlações](2026-12-17-generalizacao-C1-pesos-correlacoes.md)
+
+- [17/12/2026 — C1 derivada do tensor de tensão escalar](2026-12-17-C1-tensor-tensao-campo-escalar.md)
