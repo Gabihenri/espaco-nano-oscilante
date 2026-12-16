@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Etapa 279 — bisseção adaptativa guiada pela folga de Gershgorin."""
 import importlib.util
+import sys
 from fractions import Fraction
 from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).parent
-spec = importlib.util.spec_from_file_location("etapa275", ROOT / "etapa275_ordem_bissecao.py")
-etapa275 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(etapa275)
+if "etapa275" in sys.modules:
+    etapa275 = sys.modules["etapa275"]
+else:
+    spec = importlib.util.spec_from_file_location("etapa275", ROOT / "etapa275_ordem_bissecao.py")
+    etapa275 = importlib.util.module_from_spec(spec)
+    sys.modules["etapa275"] = etapa275
+    spec.loader.exec_module(etapa275)
 arbmod = etapa275.etapa268
 
 SCALE = 12
