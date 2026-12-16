@@ -420,3 +420,10 @@ Testes simbólicos e numéricos de consistência, limites, dimensões, conserva�
 - [Diário — investigação física derivada dos resultados homologados](diario_de_pesquisa/2026-12-16-investigacao-fisica-derivada.md)
 
 Esta investigação não é uma homologação da Etapa 308 e não altera as pendências das Etapas 178 e 179.
+
+
+## Benchmark C1 — isotropização estatística
+- [Modelo: benchmark estatístico de isotropização C1](modelo/benchmark-estatistico-isotropizacao-C1.md)
+- [Verificador: ensemble isotropização C1](verificadores/ensemble_isotropizacao_C1.py)
+- [Diário: benchmark estatístico C1 — 16/12/2026](diario_de_pesquisa/2026-12-16-benchmark-estatistico-C1.md)
+- [Workflow CI: ensemble-isotropizacao-C1](.github/workflows/ensemble-isotropizacao-C1.yml)
