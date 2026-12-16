@@ -1,6 +1,6 @@
 # Modelo matemático
 
-- [C1 — auditoria do pequeno expoente do segundo pico (γ = 0,03)](C1-auditoria-limiar-pos-expoente-segundo-pico-gamma003.md) — experimento preparado; aguarda CI.
+- [C1 — auditoria do pequeno expoente do segundo pico (γ = 0,03)](C1-auditoria-limiar-pos-expoente-segundo-pico-gamma003.md) — CI 49790646233 aprovada; onset dependente do limiar, com divergência no limiar zero.
 
 - [C1 — varredura fina do onset do segundo pico (γ = 0,03)](C1-varredura-fina-onset-segundo-pico-gamma003.md) — CI aprovada; onset operacional refinado para (0,7120757324; 0,7120759277].
 
