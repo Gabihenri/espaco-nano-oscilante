@@ -31,3 +31,17 @@ O verificador usa 24 direções fixas, pesos \(0.82^a\), cinco valores de \(\sig
 **DERIVADO:** covariância de fase e tensor médio para a família construída.  
 **EM TESTE:** convergência numérica para os cinco níveis de coerência.  
 **EM ABERTO:** mecanismo dinâmico que selecionaria a distribuição de fases do modelo físico.
+
+
+## Auditoria da CI — execução 49772790662
+
+Job `153335553867`: **completed / success**. O verificador terminou sem falhas. Saída observada:
+- \(\sigma=2\), \(\rho=0.018315639\): anisotropia média 0.131219514; erro tensorial Monte Carlo 0.646673%.
+- \(\sigma=1\), \(\rho=0.367879441\): anisotropia média 0.131855375; erro 0.602843%.
+- \(\sigma=0.5\), \(\rho=0.778800783\): anisotropia média 0.241663580; erro 0.543022%.
+- \(\sigma=0.1\), \(\rho=0.990049834\): anisotropia média 0.746454142; erro 0.487717%.
+- \(\sigma=0\), \(\rho=1\): anisotropia média 0.816496581; erro 0.557605%.
+
+**Leitura:** para a configuração fixa sorteada, a coerência forte conduz ao limite de posto um. A resposta não é monotônica em todos os níveis intermediários: a interferência vetorial pode reforçar ou parcialmente cancelar a anisotropia da contribuição incoerente. Portanto, não se deve inferir uma lei universal monotônica apenas do parâmetro \(\rho\).
+
+**Conclusão CI:** a amostragem reproduziu \(B^TCB\) em todos os cinco cenários, com erros inferiores a 0.65%. Isso valida a implementação da covariância proposta, não a existência física dessa distribuição de fases no sistema cosmológico.
