@@ -94,7 +94,8 @@ class Etapa275ScheduleTests(unittest.TestCase):
     def test_amplitude_split_is_exact(self):
         box=(-2,2,-3,3,-4,4,-5,5)
         left,right=split_box(box,3)
-        self.assertEqual(left[4],right[4])
+        self.assertEqual(left[5],right[4])
+        self.assertEqual(left[4],-4)
         self.assertEqual(left[5],0)
         self.assertEqual(right[4],0)
         self.assertEqual(right[5],4)
