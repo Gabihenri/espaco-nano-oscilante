@@ -1,0 +1,24 @@
+name: C1 — correlação de fases no tensor escalar
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/C1_fases_correlacionadas.py"
+      - ".github/workflows/C1-fases-correlacionadas.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/C1_fases_correlacionadas.py"
+      - ".github/workflows/C1-fases-correlacionadas.yml"
+  workflow_dispatch:
+jobs:
+  correlated-phases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy
+      - run: python verificadores/C1_fases_correlacionadas.py
