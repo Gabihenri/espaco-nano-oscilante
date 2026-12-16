@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 284 — Sensibilidade da fase cíclica à profundidade (CI aprovada; fase depende do critério e da profundidade)](diario_de_pesquisa/2026-12-16-etapa-284.md)
+- [Fundamento — sensibilidade da fase à profundidade](fundamentos/sensibilidade-fase-profundidade-etapa284.md)
+- [Verificador — comparação fases 0 e 1 em profundidades 3, 4 e 5](verificadores/etapa284_sensibilidade_profundidade.py)
 - [Etapa 283 — Robustez à fase da seleção cíclica k=3 (CI aprovada; fase 1 cobre 14/16)](diario_de_pesquisa/2026-12-16-etapa-283.md)
 - [Fundamento — robustez da fase cíclica](fundamentos/robustez-fase-ciclica-etapa283.md)
 - [Verificador — comparação das cinco fases cíclicas](verificadores/etapa283_fase_ciclica.py)
