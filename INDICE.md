@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 272 — Busca de ordenamento para LDL intervalar](diario_de_pesquisa/2026-12-16-etapa-272.md)
+- [Fundamento — busca de ordenamento LDL](fundamentos/busca-ordenamento-ldlt-etapa272.md)
+- [Verificador — permutações LDL](verificadores/etapa272_permutacao_ldlt.py)
 - [Etapa 271 — Fatoração intervalar LDL^T](diario_de_pesquisa/2026-12-16-etapa-271.md)
 - [Fundamento — fatoração LDL intervalar](fundamentos/fatoracao-ldlt-intervalar-etapa271.md)
 - [Verificador — comparação Gershgorin e LDL](verificadores/etapa271_ldlt_intervalar.py)
