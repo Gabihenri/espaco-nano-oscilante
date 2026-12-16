@@ -26,7 +26,7 @@ Testes simbólicos e numéricos de consistência, limites, dimensões, conserva�
 
 ## Etapas recentes
 
-## C1 — auditoria do vale entre máximos locais (γ = 0,03) — CI pendente
+## C1 — auditoria do vale entre máximos locais (γ = 0,03) — CI 49796896261 aprovada; uma componente positiva na amplitude inferior e duas nas amplitudes superiores, separadas por vale μ = −0,03
 - [Modelo](modelo/C1-vale-entre-picos-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-vale-entre-picos-gamma003.md)
 - [Verificador](verificadores/C1_vale_entre_picos_gamma003.py)
