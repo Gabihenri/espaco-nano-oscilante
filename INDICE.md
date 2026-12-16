@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 242 — Livro modal comum dos blocos geométricos e variacionais](diario_de_pesquisa/2026-12-16-etapa-242.md)
+- [Fundamento — livro modal comum](fundamentos/livro-modal-comum-etapa242.md)
 - [Etapa 241 — Auditoria modal pareada: Lie do shift e matéria–shift](diario_de_pesquisa/2026-12-16-etapa-241.md)
 - [Fundamento — auditoria modal Lie e matéria–shift](fundamentos/auditoria-modal-lie-materia-shift-etapa241.md)
 - [Etapa 240 — Ponte de normalização covariante–modal](diario_de_pesquisa/2026-12-16-etapa-240.md)
