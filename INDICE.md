@@ -1,4 +1,9 @@
-## C1 — extensão do alcance da expansão local da dobra (γ = 0,03) — CI pendente
+## C1 — refinamento do limiar de precisão da expansão local da dobra — CI pendente
+- [Diário](diario_de_pesquisa/2026-12-16-C1-refino-limiar-precisao-expansao-dobra-gamma003.md)
+- [Verificador](verificadores/C1_refino_limiar_precisao_expansao_dobra_gamma003.py)
+- [Workflow](.github/workflows/C1-refino-limiar-precisao-expansao-dobra-gamma003.yml)
+
+## C1 — extensão do alcance da expansão local da dobra (γ = 0,03) — CI 49833948822 aprovada; 24 raízes até δ = 10⁻⁴; erro relativo corrigido máximo 1,678274×10⁻⁴
 - [Diário](diario_de_pesquisa/2026-12-16-C1-extensao-alcance-expansao-dobra-gamma003.md)
 - [Verificador](verificadores/C1_extensao_alcance_expansao_dobra_gamma003.py)
 - [Workflow](.github/workflows/C1-extensao-alcance-expansao-dobra-gamma003.yml)
