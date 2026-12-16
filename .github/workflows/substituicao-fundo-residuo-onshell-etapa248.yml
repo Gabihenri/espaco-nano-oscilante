@@ -1,0 +1,21 @@
+name: Background substitution and on-shell residual Etapa 248
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/substituicao-fundo-residuo-onshell-etapa248.py'
+      - '.github/workflows/substituicao-fundo-residuo-onshell-etapa248.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install sympy
+      - run: python verificadores/substituicao-fundo-residuo-onshell-etapa248.py
