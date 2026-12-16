@@ -1,3 +1,4 @@
+- [16/12/2026 — Expansão do domínio de frequência C1](2026-12-16-C1-expansao-dominio-frequencia-fourier-hill-gamma003.md) — protocolo ampliado; CI pendente.
 - [16/12/2026 — Mapa local bidimensional Fourier–Hill C1](2026-12-16-C1-mapa-2d-fourier-hill-gamma003.md) — CI 49804302034 aprovada; mapa 9×37 com janela única local e checagem DOP853.
 - [16/12/2026 — Fronteira neutra amortecida por Fourier–Hill](2026-12-16-C1-fronteira-neutra-fourier-hill-gamma003.md) — CI 49803956122 aprovada; raízes neutras confirmadas por DOP853 e Fourier–Hill.
 - [16/12/2026 — Expoente Fourier–Hill independente para C1](2026-12-16-C1-fourier-hill-expoente-gamma003.md) — CI 49803511793 aprovada; discrepância Fourier–Hill/monodromia máxima 1,701×10⁻¹².
