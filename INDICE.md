@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 295 — Comparação das cinco fases em s=18, profundidade 9 (CI aprovada; todas 16/16)](diario_de_pesquisa/2026-12-16-etapa-295.md)
+- [Fundamento — comparação das cinco fases em s=18, profundidade 9](fundamentos/comparacao-cinco-fases-s18-profundidade9-etapa295.md)
+- [Verificador — cinco fases em s=18, profundidade 9](verificadores/etapa295_fases_escala18_profundidade9.py)
 - [Etapa 294 — Certificação integral em s=18, fase 3, profundidade 9 (CI aprovada; 16/16, zero inconclusivas)](diario_de_pesquisa/2026-12-16-etapa-294.md)
 - [Fundamento — certificação em s=18, fase 3, profundidade 9](fundamentos/escala18-fase3-profundidade9-etapa294.md)
 - [Verificador — s=18, profundidade 9](verificadores/etapa294_profundidade9_escala18.py)
