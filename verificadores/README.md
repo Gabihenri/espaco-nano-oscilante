@@ -1,3 +1,4 @@
+- [C1 vale entre picos](C1_vale_entre_picos_gamma003.py): mede o vale entre os dois máximos positivos e o número de componentes de μ>0 em duas resoluções temporais.
 # Verificadores
 
 - [C1 auditoria do pequeno expoente do segundo pico](C1_auditoria_limiar_pos_expoente_segundo_pico_gamma003.py): compara seis limiares explícitos em duas resoluções espectrais e temporais; CI 49790646233 aprovada, com uma divergência no limiar zero.
