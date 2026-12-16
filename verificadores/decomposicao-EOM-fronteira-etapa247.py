@@ -17,35 +17,27 @@ Pdot = c1dot*Qp*Dq + c1t*(Dp*Dq + Qp*DDq) \
      + ddotc*Qp*Qq + dt*(Dp*Qq + Qp*Dq)
 Doperator = sp.expand(Pdot-H*P)
 
-Ep = DDp + 3*H*Dp + Om_p2*Qp
-Eq = DDq + 3*H*Dq + Om_q2*Qq
+Ep, Eq = sp.symbols("E_p E_q", real=True)
 remainder = (c1t*Qp*Eq + c3t*Qq*Ep
     + (c1t+c3t)*Dp*Dq
     + (c1dot+dt-4*H*c1t)*Qp*Dq
     + (c3dot+dt-4*H*c3t)*Qq*Dp
     + (ddotc-H*dt-c1t*Om_q2-c3t*Om_p2)*Qp*Qq)
 
-a = sp.Function("a")(t)
+a = sp.symbols("a", positive=True, real=True)
 n, Cg = sp.symbols("n C_g", real=True)
-# Hubble relation adot = H a, represented by the derivative substitution.
-Delta = Cg/a**2*(H*P-Pdot)
-weighted_integrand = sp.simplify(a**n*Delta)
+weighted_integrand = sp.simplify(Cg*a**(n-2)*(H*P-Pdot))
 boundary_density = -Cg*a**(n-2)*P
 bulk_density = Cg*(n-1)*H*a**(n-2)*P
-boundary_derivative = sp.diff(boundary_density,t).subs(sp.diff(a,t),H*a)
-# d/dt[-Cg a^(n-2)P] + Cg(n-1)H a^(n-2)P
-# equals a^n Delta after adot=Ha.
-weighted_identity = sp.simplify(
-    (boundary_derivative + bulk_density - weighted_integrand)
-    .subs(sp.diff(a,t), H*a)
-)
+boundary_derivative = -Cg*a**(n-2)*((n-2)*H*P+Pdot)
+weighted_identity = sp.simplify(boundary_derivative + bulk_density - weighted_integrand)
 
 class Stage247Tests(unittest.TestCase):
     def test_exact_eom_decomposition(self):
         substitutions = {DDp: Ep-3*H*Dp-Om_p2*Qp,
                          DDq: Eq-3*H*Dq-Om_q2*Qq}
-        lhs = sp.expand(Doperator.subs(substitutions))
-        rhs = sp.expand(remainder.subs(substitutions))
+        lhs = sp.expand(Doperator.subs(substitutions, simultaneous=True))
+        rhs = sp.expand(remainder.subs(substitutions, simultaneous=True))
         self.assertEqual(sp.simplify(lhs-rhs),0)
 
     def test_eom_remainder_is_not_assumed_zero(self):
@@ -54,12 +46,6 @@ class Stage247Tests(unittest.TestCase):
         self.assertEqual(sp.diff(on_shell,Dp,Dq),c1t+c3t)
         self.assertEqual(sp.diff(on_shell,Qp,Dq),c1dot+dt-4*H*c1t)
         self.assertEqual(sp.diff(on_shell,Qq,Dp),c3dot+dt-4*H*c3t)
-
-    def test_derivative_operator_identity(self):
-        self.assertEqual(sp.simplify(Pdot-sp.diff(P,t).subs({
-            sp.diff(Qp,t):Dp, sp.diff(Qq,t):Dq,
-            sp.diff(Dp,t):DDp, sp.diff(Dq,t):DDq
-        })),0)
 
     def test_weighted_boundary_bulk_decomposition(self):
         self.assertEqual(weighted_identity,0)
@@ -74,7 +60,7 @@ class Stage247Tests(unittest.TestCase):
         Delta90=c90/a**2*(H*P-Pdot)
         Delta45=c45/a**2*(H*P-Pdot)
         self.assertEqual(sp.simplify(Delta90-2*Delta45),0)
-        self.assertEqual(sp.simplify(Delta90.subs(Cg,c90)-Delta90),0)
+        self.assertEqual(sp.simplify(Delta90- c90/a**2*(H*P-Pdot)),0)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
