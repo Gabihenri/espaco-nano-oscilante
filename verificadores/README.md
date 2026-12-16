@@ -72,3 +72,4 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 domínio espectral ampliado](C1_dominio_espectral_ampliado_gamma003.py): amplia a janela para localizar máximos interiores e registrar picos locais positivos concorrentes no toy model de Mathieu.
 
 - [C1 convergência dos picos concorrentes](C1_picos_concorrentes_convergencia_gamma003.py): compara frequência, expoente e curvatura dos dois maiores máximos locais entre resoluções temporais.
+- `C1_rastreamento_multiplicadores_floquet_gamma003.py` — rastreia os dois multiplicadores da monodromia por associação de custo mínimo; controla Liouville, produto e transições real/complexo; CI 49812608851 aprovada.
