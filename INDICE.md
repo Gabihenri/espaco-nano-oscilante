@@ -25,6 +25,10 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 304 — Sensibilidade à profundidade 11 em s=21, cinco fases (CI aprovada; 80/80 macrocélulas, zero inconclusivas; profundidade efetiva 10)](diario_de_pesquisa/2026-12-16-etapa-304.md)
+- [Fundamento — sensibilidade à profundidade 11 em s=21](fundamentos/sensibilidade-profundidade11-s21-etapa304.md)
+- [Verificador — sensibilidade à profundidade 11, cinco fases](verificadores/etapa304_profundidade11_cinco_fases_s21.py)
+- [Workflow — CI da Etapa 304](.github/workflows/etapa304.yml)
 - [Etapa 303 — Rastreamento adaptativo em s=21, fases 3–4 (CI aprovada; 32/32 macrocélulas, zero inconclusivas, profundidade 10)](diario_de_pesquisa/2026-12-16-etapa-303.md)
 - [Fundamento — rastreamento adaptativo em s=21, fases 3 e 4](fundamentos/rastreamento-adaptativo-s21-etapa303-fases34.md)
 - [Verificador — rastreamento em s=21, fases 3 e 4](verificadores/etapa303_rastreamento_s21_fases34.py)
