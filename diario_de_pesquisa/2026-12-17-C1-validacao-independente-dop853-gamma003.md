@@ -1,16 +1,27 @@
 # Diário — validação independente DOP853 da monodromia C1
 
 **Data:** 17/12/2026  
-**Motivação:** testar a banda estreita com um integrador adaptativo independente do propagador matricial de passos fixos.
+**CI final:** [49802386148](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49802386148) — aprovada.
 
-## Protocolo
+## Resultado
 
-Integração direta do sistema amortecido original com DOP853, três amplitudes e três frequências locais. A matriz de monodromia será comparada com o produto de exponenciais de matrizes congeladas usado como controle. O determinante também será confrontado com a identidade de Liouville, det M = exp(−2γT).
+A integração DOP853 foi comparada com o propagador por exponenciais matriciais congeladas em nove combinações de três amplitudes e três frequências. Discrepâncias máximas:
+- traço: 1,611×10⁻¹⁰;
+- expoente líquido: 3,667×10⁻¹¹;
+- determinante frente à identidade de Liouville: 3,886×10⁻¹⁵.
 
-## Estado
+## Registro da falha inicial
 
-Verificador e workflow criados; CI pendente. A checagem é numérica e local.
+A CI 49802263696 falhou porque o propagador de referência omitia o fator escalar exp(−γh) da exponencial matricial. A integração DOP853 já respeitava o determinante de Liouville. O verificador foi corrigido no commit 92832ea e a execução seguinte aprovou. A primeira falha permanece registrada para rastreabilidade.
 
-- [Modelo e protocolo](../modelo/C1-validacao-independente-dop853-gamma003.md)
+## Interpretação
+
+Dois métodos numéricos independentes concordam no traço e no expoente dentro das tolerâncias estabelecidas para os nove pontos. Isso fortalece a validação numérica local da banda estreita, mas não prova resultados globais nem conexão com o modelo físico do Espaço Nano-Oscilante.
+
+## Próximo passo
+
+Documentar a transformação para a forma padrão de Mathieu e fixar a correspondência entre parâmetros (a,q), frequência e expoente de Floquet.
+
+- [Modelo e resultados](../modelo/C1-validacao-independente-dop853-gamma003.md)
 - [Verificador](../verificadores/C1_validacao_independente_dop853_gamma003.py)
 - [Workflow](../.github/workflows/C1-validacao-independente-dop853-gamma003.yml)
