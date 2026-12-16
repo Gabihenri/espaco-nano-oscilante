@@ -1,4 +1,4 @@
-## C1 — fronteira neutra amortecida por Fourier–Hill — CI pendente
+## C1 — fronteira neutra amortecida por Fourier–Hill — CI 49803956122 aprovada; largura crescente em cinco amplitudes, raízes verificadas por DOP853
 - [Modelo](modelo/C1-fronteira-neutra-fourier-hill-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-fronteira-neutra-fourier-hill-gamma003.md)
 - [Verificador](verificadores/C1_fronteira_neutra_fourier_hill_gamma003.py)
