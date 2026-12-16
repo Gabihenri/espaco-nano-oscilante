@@ -4,22 +4,18 @@ import sympy as sp
 import unittest
 
 t=sp.symbols("t", real=True)
-Qp,Qq,Dp,Dq=sp.symbols("Q_p Q_q dot_Q_p dot_Q_q")
+Qpf,Qqf=sp.Function("Q_p")(t),sp.Function("Q_q")(t)
+Dp,Dq=sp.diff(Qpf,t),sp.diff(Qqf,t)
 c1,c3,d,J=sp.Function("c1")(t),sp.Function("c3")(t),sp.Function("d")(t),sp.Function("J")(t)
-P=c1*Qp*Dq+c3*Qq*Dp+d*Qp*Qq
+P=c1*Qpf*Dq+c3*Qqf*Dp+d*Qpf*Qqf
 L=J*P
-ELp=sp.diff(L,Qp)-sp.diff(sp.diff(L,Dp),t)
-ELq=sp.diff(L,Qq)-sp.diff(sp.diff(L,Dq),t)
-ELp_expected=J*(c1-c3)*Dq+(J*d-sp.diff(J*c3,t))*Qq
-ELq_expected=J*(c3-c1)*Dp+(J*d-sp.diff(J*c1,t))*Qp
+ELp=sp.diff(L,Qpf)-sp.diff(sp.diff(L,Dp),t)
+ELq=sp.diff(L,Qqf)-sp.diff(sp.diff(L,Dq),t)
+ELp_expected=J*(c1-c3)*Dq+(J*d-sp.diff(J*c3,t))*Qqf
+ELq_expected=J*(c3-c1)*Dp+(J*d-sp.diff(J*c1,t))*Qpf
 
-# Source residual Delta = G(H P - Pdot), with arbitrary temporal measure mu.
 mu,G,H,h=sp.symbols("mu G H h", cls=sp.Function)
 mut,Gt,Ht,ht=mu(t),G(t),H(t),h(t)
-Pdot=sp.diff(P,t).subs({sp.diff(Qp,t):Dp,sp.diff(Qq,t):Dq,
-                       sp.diff(Dp,t):sp.symbols("DDp"),
-                       sp.diff(Dq,t):sp.symbols("DDq")})
-# Integrate -mu*h*G*Pdot by parts: boundary + derivative(mu*h*G)*P.
 J_from_measure=sp.diff(mut*Gt*ht,t)+mut*Gt*Ht
 
 class Stage249Tests(unittest.TestCase):
@@ -41,7 +37,6 @@ class Stage249Tests(unittest.TestCase):
         self.assertEqual(sp.simplify(J_from_measure-expected),0)
 
     def test_boundary_is_not_measure_independent(self):
-        # The bulk coefficient contains hdot and h independently for arbitrary h.
         self.assertEqual(sp.diff(J_from_measure,sp.diff(ht,t)),mut*Gt)
         self.assertEqual(sp.diff(J_from_measure,ht),sp.diff(mut*Gt,t))
         self.assertNotEqual(sp.simplify(mut*Gt),0)
