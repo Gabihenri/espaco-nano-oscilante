@@ -1,3 +1,10 @@
+## C1 — derivação simbólica do coeficiente G — CI 49845066493 aprovada; fórmula comum aos dois ramos validada simbolicamente; derivação numérica pendente
+- [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-simbolica-G-dobra-gamma003.md)
+- [Derivação](modelo/C1-derivacao-coeficiente-G-dobra-gamma003.md)
+- [Verificador simbólico](verificadores/C1_derivacao_simbolica_G_dobra_gamma003.py)
+- [Workflow simbólico](.github/workflows/C1-derivacao-simbolica-G-dobra-gamma003.yml)
+- [Verificador variacional em desenvolvimento](verificadores/C1_derivacao_variacional_G_dobra_gamma003.py)
+
 ## C1 — derivação formal do coeficiente G da dobra — fórmula obtida pela condição de ordem s⁵; CI simbólica 49845066493 pendente
 - [Derivação](modelo/C1-derivacao-coeficiente-G-dobra-gamma003.md)
 - [Verificador simbólico](verificadores/C1_derivacao_simbolica_G_dobra_gamma003.py)
