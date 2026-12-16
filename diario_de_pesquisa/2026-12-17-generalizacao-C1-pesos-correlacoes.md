@@ -29,3 +29,17 @@ O verificador compara (i) um ensemble independente com pesos geométricos e (ii)
 ## Próximo passo
 
 Derivar \(T_{\mu\nu}\) dos modos escalares com amplitudes e fases explícitas, antes de interpretar \(w_a\) como energia física. Não identificar pesos direcionais arbitrários com energia sem essa derivação.
+
+
+## Auditoria da CI — 16/12/2026
+
+Workflow [49772132129](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49772132129), job `153333308236`: **completed / success**.
+
+Saída efetiva:
+- Ensemble independente ponderado: (N=32), (N_{ef}=6.142522926), RMS (0.330026480), previsão (0.329443526), erro relativo (0.176951\%).
+- Ensemble correlacionado em pares idênticos: 32 contribuições, 16 direções independentes efetivas, RMS (0.205809223), previsão (0.204124145), erro relativo (0.825516\%).
+- Referência ingênua que contaria 32 direções independentes: RMS (0.144337567).
+
+**Conclusão do teste:** os dois casos reproduzem a fórmula analítica dentro da tolerância de 3%. O espectro de pesos reduz o número efetivo de modos para cerca de 6,14, e o pareamento correlacionado dobra a variância prevista relativamente ao caso de 32 direções independentes.
+
+**Alcance:** CI valida a implementação do proxy e as identidades estatísticas. Não valida a redução do tensor de tensão físico a esse proxy, nem a conjectura cosmológica C1.
