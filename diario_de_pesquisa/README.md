@@ -57,3 +57,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [17/12/2026 — convergência do limiar amortecido](2026-12-17-C1-floquet-limiar-convergencia.md)
 
 - [17/12/2026 — mapa de estabilidade de Floquet](2026-12-17-C1-mapa-estabilidade-floquet.md)
+
+- [17/12/2026 — bandas secundárias de Floquet](2026-12-17-C1-bandas-secundarias-floquet.md)
