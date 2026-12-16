@@ -388,6 +388,8 @@ class Etapa258IndependentAmplitudeTests(unittest.TestCase):
                 _,_,_,vals=hessian_at_independent_amplitudes(0,(x,y,z,h))
                 self.assertTrue(np.all(np.isfinite(vals)),
                     msg=f"nonfinite spectrum at {(x,y,z,h)}")
+                self.assertTrue(np.all(vals>0),
+                    msg=f"nonpositive spectrum at {(x,y,z,h)}: {vals}")
 
 
 if __name__=="__main__":
