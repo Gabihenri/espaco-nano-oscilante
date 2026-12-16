@@ -110,3 +110,4 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 
 - [17/12/2026 — C1 convergência dos picos concorrentes (γ = 0,03)](2026-12-17-C1-picos-concorrentes-convergencia-gamma003.md)
 - [16/12/2026 — Rastreamento dos multiplicadores de Floquet C1](2026-12-16-C1-rastreamento-multiplicadores-floquet-gamma003.md) — CI 49812608851 aprovada; 5×81 pontos, zero ambiguidades/transições real-complexo, controles de Liouville e produto.
+- [16/12/2026 — Diagnóstico do discriminante e da neutralidade de Floquet C1](2026-12-16-C1-diagnostico-discriminante-neutralidade-gamma003.md) — protocolo ponto a ponto; CI pendente, sem resultados antecipados.
