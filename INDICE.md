@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 285 — Comparação das cinco fases cíclicas em profundidade 5 (CI aprovada; todas cobrem 16/16)](diario_de_pesquisa/2026-12-16-etapa-285.md)
+- [Fundamento — comparação das cinco fases em profundidade 5](fundamentos/comparacao-cinco-fases-profundidade5-etapa285.md)
+- [Verificador — cinco fases cíclicas em profundidade 5](verificadores/etapa285_fases_profundidade5.py)
 - [Etapa 284 — Sensibilidade da fase cíclica à profundidade (CI aprovada; fase depende do critério e da profundidade)](diario_de_pesquisa/2026-12-16-etapa-284.md)
 - [Fundamento — sensibilidade da fase à profundidade](fundamentos/sensibilidade-fase-profundidade-etapa284.md)
 - [Verificador — comparação fases 0 e 1 em profundidades 3, 4 e 5](verificadores/etapa284_sensibilidade_profundidade.py)
