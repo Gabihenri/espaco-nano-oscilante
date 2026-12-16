@@ -483,3 +483,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador Python](verificadores/C1_floquet_limiar_convergencia.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-floquet-limiar-convergencia.md)
 - [Workflow CI](.github/workflows/C1-floquet-limiar-convergencia.yml)
+
+
+## C1 — mapa de estabilidade de Floquet (17/12/2026)
+- [Modelo e classificação](modelo/C1-mapa-estabilidade-floquet.md)
+- [Verificador Python](verificadores/C1_mapa_estabilidade_floquet.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-mapa-estabilidade-floquet.md)
+- [Workflow CI](.github/workflows/C1-mapa-estabilidade-floquet.yml)
