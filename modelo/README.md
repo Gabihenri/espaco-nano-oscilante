@@ -1,4 +1,4 @@
-- [C1 — expansão do domínio de frequência Fourier–Hill](C1-expansao-dominio-frequencia-fourier-hill-gamma003.md) — CI pendente; 101 frequências em [0,6375; 0,6395].
+- [C1 — expansão do domínio de frequência por monodromia direta](C1-expansao-dominio-frequencia-fourier-hill-gamma003.md) — CI pendente; 101 frequências em [0,6375; 0,6395], por monodromia direta; CI em execução.
 - [C1 — mapa local 2D de estabilidade por Fourier–Hill](C1-mapa-2d-fourier-hill-gamma003.md) — CI 49804302034 aprovada; uma componente positiva por linha e largura crescente em 9 amplitudes.
 - [C1 — fronteira neutra amortecida por Fourier–Hill](C1-fronteira-neutra-fourier-hill-gamma003.md) — CI 49803956122 aprovada; largura local cresce de 1,893×10⁻⁵ a 4,048×10⁻⁵ em cinco amplitudes.
 - [C1 — expoente de Floquet independente por Fourier–Hill](C1-fourier-hill-expoente-gamma003.md) — CI 49803511793 aprovada; expoentes Fourier–Hill concordam com monodromia em até 1,701×10⁻¹².
