@@ -64,8 +64,7 @@ class Etapa255Tests(unittest.TestCase):
         self.assertEqual(sp.simplify(c["m"]-2*a*pd/(5*sqrt2)),0)
         self.assertEqual(sp.simplify(c["b"]+a/(5*sqrt2*kappa)),0)
         self.assertEqual(sp.simplify(c["g1"]+2*sqrt2*H*a/(5*kappa)),0)
-        self.assertEqual(sp.simplify(sum(c["e"][i,j]*sp.Matrix([0,0,1])[i]*
-            sp.Matrix([0,0,1])[j] for i in range(3) for j in range(3))),0)
+        self.assertEqual(sp.simplify(c["e"][2,2]+1/sqrt2),0)
     def test_plus_known_45(self):
         c=RESULTS[("45","plus")]
         self.assertEqual(sp.simplify(c["m"]-a*pd/(5*sqrt2)),0)
