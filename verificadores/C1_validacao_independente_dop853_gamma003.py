@@ -64,6 +64,7 @@ def midpoint_monodromy(eps,omega,steps=65536):
             E=np.cos(delta*h)*np.eye(2)+(np.sin(delta*h)/delta)*B
         else:
             E=np.eye(2)+h*B
+        E=np.exp(half*h)*E
         M=E@M
     tr=float(np.trace(M)); det=float(np.linalg.det(M))
     disc=tr*tr-4*np.exp(-2*GAMMA*period)
