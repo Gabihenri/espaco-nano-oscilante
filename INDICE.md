@@ -1,3 +1,7 @@
+## C1 — validação densa da expansão de cinco termos com H — CI 49861561149 em andamento; 15 valores de δ até 2×10⁻³, dois ramos e três configurações (90 raízes planejadas)
+- [Verificador](verificadores/C1_validacao_densa_expansao_cinco_termos_H_gamma003.py)
+- [Workflow](.github/workflows/C1-validacao-densa-expansao-cinco-termos-H-gamma003.yml)
+
 ## C1 — derivação variacional do coeficiente H da dobra — CI 49856680561 aprovada; H = 0,06866250048427; 36 raízes em três configurações, erro relativo máximo 1,207288×10⁻⁸ e ganho de 100,10× frente a quatro termos
 - [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-variacional-H-dobra-gamma003.md)
 - [Derivação formal](modelo/C1-derivacao-coeficiente-H-dobra-gamma003.md)
