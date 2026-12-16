@@ -1,4 +1,4 @@
-## C1 — derivação variacional do coeficiente E — CI pendente
+## C1 — derivação variacional do coeficiente E — CI 49837163057 aprovada; E = 0,09524954217961, diferença relativa 6,615×10⁻⁵ em relação à estimativa assintótica independente
 - [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-variacional-E-dobra-gamma003.md)
 - [Verificador](verificadores/C1_derivacao_variacional_E_dobra_gamma003.py)
 - [Workflow](.github/workflows/C1-derivacao-variacional-E-dobra-gamma003.yml)
