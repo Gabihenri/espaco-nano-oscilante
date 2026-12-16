@@ -75,3 +75,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [17/12/2026 — C1 sensibilidade ao corte e à resolução das bandas secundárias](2026-12-17-C1-sensibilidade-corte-resolucao-bandas.md)
 
 - [17/12/2026 — C1 monotonicidade local em amplitude](2026-12-17-C1-monotonicidade-local-amplitude-bandas.md)
+
+- [17/12/2026 — C1 inclinação e curvatura locais em amplitude](2026-12-17-C1-inclinacao-curvatura-local-amplitude.md)
