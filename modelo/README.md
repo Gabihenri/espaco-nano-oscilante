@@ -3,3 +3,5 @@
 Desenvolver o ansatz para uma métrica com componente oscilatória de pequena escala. O modelo deverá especificar amplitude, frequência, comprimento de onda, suporte, dependência espaço-temporal e acoplamento à geometria de fundo.
 
 A média nula da perturbação não será tomada como prova de média nula de sua contribuição às equações de campo.
+
+- [Generalização C1 — pesos espectrais e correlações entre modos](generalizacao-C1-pesos-correlacoes.md)
