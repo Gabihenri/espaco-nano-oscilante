@@ -1,4 +1,4 @@
-## C1 — rastreamento dos dois multiplicadores de Floquet (γ = 0,03) — CI 49810383532 em andamento; malha local de 5 amplitudes × 81 frequências
+## C1 — rastreamento dos dois multiplicadores de Floquet (γ = 0,03) — CI 49812608851 aprovada; 5×81 pontos, sem ambiguidades ou transições real/complexo
 - [Diário](diario_de_pesquisa/2026-12-16-C1-rastreamento-multiplicadores-floquet-gamma003.md)
 - [Verificador](verificadores/C1_rastreamento_multiplicadores_floquet_gamma003.py)
 - [Workflow](.github/workflows/C1-rastreamento-multiplicadores-floquet-gamma003.yml)
