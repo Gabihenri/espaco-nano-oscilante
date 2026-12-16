@@ -132,7 +132,7 @@ def coeffs_from_jets(F):
     i=-nI/(c*F[(0,2)])
     return c,d,e,g,h,i
 
-def one_precision(dps):
+def one_precision(dps, initial_guess=None):
     global ACTIVE_TOL,GAMMA,K,TWO_PI
     mp.mp.dps=dps
     print("PRECISION_START dps={}".format(dps), flush=True)
@@ -141,16 +141,32 @@ def one_precision(dps):
     GAMMA=mp.mpf("0.03")
     K=4*mp.pi*GAMMA
     TWO_PI=2*mp.pi
-    guess=tuple(mp.mpf(x) for x in GUESS)
+    seed=GUESS if initial_guess is None else initial_guess
+    epsc,omegac=(mp.mpf(x) for x in seed)
     calls=0
-    def critical(eps,omega):
-        nonlocal calls
+    critical_indices=((0,0),(0,1),(1,0),(1,1),(0,2))
+    tol=mp.mpf(TOL_BY_DPS[dps])
+    print("CRITICAL_SEARCH_START dps={} method=analytic-newton".format(dps), flush=True)
+    for iteration in range(5):
+        Fc,_=integrate_jets(epsc,omegac,indices=critical_indices)
         calls+=1
-        F,_=integrate_jets(eps,omega,indices=((0,0),(0,1)))
-        return F[(0,0)],F[(0,1)]
-    print("CRITICAL_SEARCH_START dps={}".format(dps), flush=True)
-    epsc,omegac=mp.findroot(critical,guess,tol=mp.mpf(TOL_BY_DPS[dps]),
-                            maxsteps=20,solver="mdnewton")
+        r0,r1=Fc[(0,0)],Fc[(0,1)]
+        residual=max(abs(r0),abs(r1))
+        print("CRITICAL_ITER dps={} iteration={} residual={}".format(
+            dps,iteration,mp.nstr(residual,8)),flush=True)
+        if residual<=tol:
+            break
+        jac=mp.matrix([[Fc[(1,0)],Fc[(0,1)]],
+                       [Fc[(1,1)],Fc[(0,2)] ]])
+        delta=mp.lu_solve(jac,mp.matrix([-r0,-r1]))
+        # The seed is already in the local fold neighborhood. Reject a
+        # Newton step that leaves that neighborhood instead of wandering.
+        if abs(delta[0])>mp.mpf("1e-3") or abs(delta[1])>mp.mpf("1e-3"):
+            raise AssertionError("critical Newton step left local neighborhood")
+        epsc+=delta[0]
+        omegac+=delta[1]
+    else:
+        raise AssertionError("critical Newton iteration limit")
     print("CRITICAL_SEARCH_DONE dps={} calls={}".format(dps,calls), flush=True)
     F,liouville=integrate_jets(epsc,omegac)
     if abs(F[(0,0)])>mp.mpf(TOL_BY_DPS[dps])*100:
@@ -169,8 +185,9 @@ def one_precision(dps):
     return epsc,omegac,cs,liouville
 
 def main():
-    results=[one_precision(p) for p in (40,60)]
-    a,b=results
+    a=one_precision(40)
+    seed60=(mp.nstr(a[0],38),mp.nstr(a[1],38))
+    b=one_precision(60,initial_guess=seed60)
     drift_point=max(abs(a[0]-b[0]),abs(a[1]-b[1]))
     drift_coeff=max(abs(x-y)/max(1,abs(y)) for x,y in zip(a[2],b[2]))
     print("CROSS_PRECISION critical_point_drift={}".format(mp.nstr(drift_point,8)))
