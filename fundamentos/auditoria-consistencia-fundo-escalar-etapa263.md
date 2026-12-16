@@ -26,6 +26,10 @@ mas
 \[
 V_\phi(0)=-\frac9{10}\sqrt{\frac25}\ne0.
 \]
+A derivada seguinte também diverge do valor imposto na Etapa 260:
+\[
+V_{\phi\phi\phi}(0)=\frac9{10\sqrt{2/5}}\ne0.
+\]
 
 A mesma expressão satisfaz a equação de Klein–Gordon
 \[
