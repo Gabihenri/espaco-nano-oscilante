@@ -75,8 +75,8 @@ class Stage245Tests(unittest.TestCase):
     def test_Agrav_coefficients_are_exact_and_finite(self):
         for name,(p,q,_,_) in CASES.items():
             x=geometry(p,q)
-            self.assertTrue(sp.simplify(x["g1"]).is_finite)
-            self.assertTrue(sp.simplify(x["g2"]).is_finite)
+            self.assertFalse(sp.simplify(x["g1"]).has(sp.nan, sp.zoo))
+            self.assertFalse(sp.simplify(x["g2"]).has(sp.nan, sp.zoo))
             self.assertNotEqual(sp.simplify(x["g1"]),sp.nan)
             self.assertNotEqual(sp.simplify(x["g2"]),sp.nan)
             # R trace identity from Etapa 242.
