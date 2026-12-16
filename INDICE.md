@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 273 — Cobertura adaptativa no espaço de amplitudes](diario_de_pesquisa/2026-12-16-etapa-273.md)
+- [Fundamento — cobertura adaptativa de amplitudes](fundamentos/cobertura-adaptativa-amplitudes-etapa273.md)
+- [Verificador — cobertura Arb em quatro amplitudes](verificadores/etapa273_cobertura_amplitudes.py)
 - [Etapa 272 — Busca de ordenamento para LDL intervalar](diario_de_pesquisa/2026-12-16-etapa-272.md)
 - [Fundamento — busca de ordenamento LDL](fundamentos/busca-ordenamento-ldlt-etapa272.md)
 - [Verificador — permutações LDL](verificadores/etapa272_permutacao_ldlt.py)
