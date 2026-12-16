@@ -1,4 +1,4 @@
-- `C1_expansao_dominio_frequencia_fourier_hill_gamma003.py` — amplia Ω para [0,6375; 0,6395] por monodromia DOP853; CI 49805011829 em execução.
+- `C1_expansao_dominio_frequencia_fourier_hill_gamma003.py` — amplia Ω para [0,6375; 0,6395] por monodromia DOP853; CI 49805011829 aprovada.\n- `C1_refinamento_local_sensibilidade_gamma003.py` — refina a janela em 81 frequências locais e compara fronteiras sob tolerâncias de integração distintas; CI em andamento.
 - `C1_mapa_2d_fourier_hill_gamma003.py` — mapeia expoente e fronteiras neutras em 9×37 pontos; CI 49804302034 aprovada, uma componente positiva por linha.
 - `C1_fronteira_neutra_fourier_hill_gamma003.py` — localiza raízes μq=0 por Fourier–Hill e compara com DOP853; CI 49803956122 aprovada, espalhamento das fronteiras entre truncagens inferior a 4,1×10⁻¹³.
 - `C1_fourier_hill_expoente_gamma003.py` — determina expoente por matriz de Hill tridiagonal e compara com monodromia DOP853; CI 49803511793 aprovada, discrepância máxima 1,701×10⁻¹².
