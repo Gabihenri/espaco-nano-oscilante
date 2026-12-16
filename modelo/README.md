@@ -1,3 +1,4 @@
+- [C1 — correspondência exata com Mathieu](C1-mapeamento-mathieu.md) — transformação algébrica, parâmetros e relação dos expoentes com amortecimento.
 - [C1 — validação independente DOP853 da monodromia (γ = 0,03)](C1-validacao-independente-dop853-gamma003.md) — CI 49802386148 aprovada; discrepância máxima do traço 1,611×10⁻¹⁰ e do expoente 3,667×10⁻¹¹.
 - [C1 — convergência fina da banda estreita (γ = 0,03)](C1-convergencia-banda-estreita-gamma003.md) — CI 49801939731 aprovada; uma banda positiva em todas as nove combinações, com posição do máximo convergente.
 - [C1 — refinamento espectral local da banda estreita (γ = 0,03)](C1-banda-estreita-refino-espectral-gamma003.md) — CI 49801579192 aprovada; banda estreita positiva detectada em todas as cinco amplitudes e três resoluções, corrigindo a hipótese de onset anterior.
