@@ -504,3 +504,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador](verificadores/C1_convergencia_bandas_secundarias.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-convergencia-bandas-secundarias.md)
 - [Workflow CI](.github/workflows/C1-convergencia-bandas-secundarias.yml)
+
+
+## C1 — bandas secundárias amortecidas (17/12/2026)
+- [Formulação e protocolo](modelo/C1-bandas-secundarias-amortecidas.md)
+- [Verificador](verificadores/C1_bandas_secundarias_amortecidas.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-bandas-secundarias-amortecidas.md)
+- [Workflow CI](.github/workflows/C1-bandas-secundarias-amortecidas.yml)
