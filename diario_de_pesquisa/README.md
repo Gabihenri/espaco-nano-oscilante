@@ -53,3 +53,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [17/12/2026 — C1 amplitude da banda de Floquet](2026-12-17-C1-floquet-amplitude.md)
 
 - [17/12/2026 — C1 Floquet com amortecimento](2026-12-17-C1-floquet-amortecimento.md)
+
+- [17/12/2026 — convergência do limiar amortecido](2026-12-17-C1-floquet-limiar-convergencia.md)
