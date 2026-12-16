@@ -1,4 +1,7 @@
-## C1 — diagnóstico do piso numérico do resíduo após I — CI 49892422797 em execução; compara erro da expansão com dispersão das raízes entre três configurações
+## C1 — diagnóstico do piso numérico do resíduo após I — CI 49892422797 aprovada; janela detectável a partir de δ≈5,6×10⁻⁴, inclinações próximas de 3,5 e 3, sem prova assintótica
+- [Diário e auditoria](diario_de_pesquisa/2026-12-16-C1-diagnostico-piso-numerico-residuo-I-gamma003.md)
+- [Verificador](verificadores/C1_diagnostico_piso_numerico_residuo_I_gamma003.py)
+- [Workflow](.github/workflows/C1-diagnostico-piso-numerico-residuo-I-gamma003.yml)
 - [Verificador](verificadores/C1_diagnostico_piso_numerico_residuo_I_gamma003.py)
 - [Workflow](.github/workflows/C1-diagnostico-piso-numerico-residuo-I-gamma003.yml)
 
