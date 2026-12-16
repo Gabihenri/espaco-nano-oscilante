@@ -49,3 +49,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [17/12/2026 — C1 média temporal e frequências](2026-12-17-C1-media-temporal-frequencias.md)
 
 - [17/12/2026 — C1 teste de Floquet](2026-12-17-C1-floquet-ressonancia.md)
+
+- [17/12/2026 — C1 amplitude da banda de Floquet](2026-12-17-C1-floquet-amplitude.md)
