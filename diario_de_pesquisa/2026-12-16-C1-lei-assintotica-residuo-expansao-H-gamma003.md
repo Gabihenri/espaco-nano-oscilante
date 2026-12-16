@@ -47,6 +47,3 @@ A auditoria numérica sustenta, na faixa e nas configurações testadas, a lei o
 
 As regressões são em malha finita; a faixa inferior sofre sensibilidade ao piso numérico, e a dispersão entre configurações não é um limite certificado de erro. Não há prova intervalar, raio rigoroso de convergência, analiticidade global ou completude das raízes.
 
-## Limitações previstas
-
-A regressão finita não prova convergência da série nem estabelece raio de convergência. A dispersão entre configurações é um diagnóstico, não um limite rigoroso de erro.
