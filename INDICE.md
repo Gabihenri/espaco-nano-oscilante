@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 240 — Ponte de normalização covariante–modal](diario_de_pesquisa/2026-12-16-etapa-240.md)
+- [Fundamento — ponte de normalização covariante–modal](fundamentos/ponte-normalizacao-covariante-modal-etapa240.md)
 - [Etapa 239 — Comparação da fonte geométrica e variacional](diario_de_pesquisa/2026-12-16-etapa-239.md)
 - [Fundamento — comparação da fonte geométrica e variacional](fundamentos/comparacao-fonte-geom-variacional-etapa239.md)
 - [Etapa 238 — Soma dos ordenamentos do kernel TT](diario_de_pesquisa/2026-12-16-etapa-238.md)
