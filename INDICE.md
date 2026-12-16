@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 275 — Sensibilidade à ordem de bisseção](diario_de_pesquisa/2026-12-16-etapa-275.md)
+- [Fundamento — sensibilidade à ordem de bisseção](fundamentos/sensibilidade-ordem-bissecao-etapa275.md)
+- [Verificador — ordens de bisseção em cinco dimensões](verificadores/etapa275_ordem_bissecao.py)
 - [Etapa 274 — Subdivisão adaptativa conjunta tempo–amplitudes](diario_de_pesquisa/2026-12-16-etapa-274.md)
 - [Fundamento — subdivisão adaptativa conjunta](fundamentos/subdivisao-conjunta-tempo-amplitudes-etapa274.md)
 - [Verificador — cobertura conjunta em cinco dimensões](verificadores/etapa274_cobertura_conjunta.py)
