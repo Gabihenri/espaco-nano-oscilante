@@ -35,3 +35,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — varredura adaptativa das bandas secundárias amortecidas](C1-varredura-adaptativa-bandas-secundarias.md)
 
 - [C1 — refinamento de bandas secundárias em janelas ampliadas](C1-refinamento-janelas-ampliadas-bandas.md)
+
+- [C1 — sensibilidade ao corte e à resolução dos limiares secundários](C1-sensibilidade-corte-resolucao-bandas.md)
