@@ -1,3 +1,8 @@
+## C1 — derivação variacional do coeficiente E — CI pendente
+- [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-variacional-E-dobra-gamma003.md)
+- [Verificador](verificadores/C1_derivacao_variacional_E_dobra_gamma003.py)
+- [Workflow](.github/workflows/C1-derivacao-variacional-E-dobra-gamma003.yml)
+
 ## C1 — termo de ordem δ^(3/2) da expansão local da dobra — CI 49834462495 aprovada
 - [Diário](diario_de_pesquisa/2026-12-16-C1-termo-delta-tres-meios-dobra-gamma003.md)
 - [Verificador](verificadores/C1_termo_delta_tres_meios_dobra_gamma003.py)
