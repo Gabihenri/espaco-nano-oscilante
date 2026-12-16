@@ -44,3 +44,18 @@ A conjectura física será enfraquecida/refutada se a covariância angular/tempo
 ## Decisão
 
 Este benchmark não promove C1 a resultado físico demonstrado. Ele isola uma expectativa estatística de referência e fornece um controle anisotrópico. A próxima etapa deve derivar o tensor de tensão de modos escalares explícitos e medir as correlações antes de qualquer acoplamento gravitacional.
+
+
+## Auditoria CI — 16/12/2026
+
+Workflow [49771844301](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49771844301), job `153332333511`: **completed / success**. O passo de execução do script terminou com sucesso.
+
+Saída efetiva da CI:
+- expoente log–log: (-0.49887790);
+- erro relativo contra (sqrt{2/(3N)}): entre 0,0397% e 0,5781% nos oito tamanhos;
+- controle anisotrópico: RMS (0.250250795) em (N=96) e (0.241393518) em (N=384);
+- asserções concluídas: lei (N^{-1/2}) reproduzida no ensemble isotrópico e resíduo finito no controle anisotrópico.
+
+**Alcance da homologação:** valida o script, a implementação do proxy e as propriedades estatísticas codificadas. Não homologa a conjectura física C1 no sistema Einstein–matéria.
+
+A CI da Etapa 308 continua em execução, inclusive a execução explicitamente acompanhada `49758739426`; este benchmark não alterou seu código ou estado. As Etapas 178 e 179 permanecem, respectivamente, pendente sem aprovação integral e bloqueada.
