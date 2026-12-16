@@ -51,9 +51,15 @@ Três configurações DOP853; sensibilidades mistas até ordem total sete; seis 
 
 A etapa só será aprovada se a CI terminar com sucesso, os logs forem revisados, o coeficiente permanecer estável entre configurações e a expansão de seis termos reduzir o erro máximo frente à de cinco termos. Se o ganho não ocorrer, o resultado será registrado como negativo ou inconclusivo, sem forçar aprovação.
 
+## Diagnóstico assintótico preliminar dos resíduos
+
+A partir dos 36 registros `ROOT` da CI aprovada, foi feito um pós-processamento log-log independente. Restringindo o ajuste aos três maiores valores de δ (5×10⁻⁴, 7,5×10⁻⁴ e 10⁻³), as seis inclinações do erro relativo normalizado variam de 2,9353 a 3,0641. Como o erro absoluto é o erro relativo multiplicado por C√δ, as inclinações absolutas correspondentes ficam entre 3,4353 e 3,5641. Esses valores são compatíveis, nessa pequena faixa, com as previsões 3 e 3,5.
+
+Este diagnóstico é exploratório: usa apenas três pontos por ajuste, próximos da borda superior da malha e sem um teste independente de resolução em δ. Não é ainda uma CI específica de lei assintótica e não demonstra os limites δ→0.
+
 ## Próxima investigação
 
-Testar a lei assintótica dos resíduos após incluir \\(I\\). Como o próximo termo permitido pela paridade é \\(\\sigma Js^7\\), a previsão formal é erro absoluto \\(O(s^7)=O(\\delta^{7/2})\\) e erro relativo normalizado por \\(Cs\\) igual a \\(O(s^6)=O(\\delta^3)\\). Estimar inclinações log-log por ramo e configuração; esses expoentes ainda não estão validados.
+Construir uma validação log-log dedicada, com malha mais densa e faixa ampliada de δ, estimando separadamente inclinações por ramo e configuração, testando sensibilidade à janela de ajuste e evitando a região dominada por erro numérico. As previsões formais permanecem erro absoluto \\(O(\\delta^{7/2})\\) e erro relativo normalizado por \\(Cs\\) \\(O(\\delta^3)\\); ainda não estão demonstradas.
 
 ## Limitações
 
