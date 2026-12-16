@@ -6,7 +6,7 @@ import unittest
 t = sp.symbols("t", real=True)
 
 def F(name):
-    return sp.Function(name)(t)
+    return sp.Function(name, real=True)(t)
 
 # Real background coefficients; they are not varied.
 c, A, K, p, W = [F(n) for n in ("c", "A", "K", "p", "W")]
