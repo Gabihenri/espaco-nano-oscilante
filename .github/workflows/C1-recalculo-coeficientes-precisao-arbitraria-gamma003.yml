@@ -1,0 +1,19 @@
+name: C1 — recálculo de coeficientes da dobra em precisão arbitrária
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/C1_recalculo_coeficientes_precisao_arbitraria_gamma003.py'
+      - '.github/workflows/C1-recalculo-coeficientes-precisao-arbitraria-gamma003.yml'
+  workflow_dispatch:
+jobs:
+  arbitrary-precision-jets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install mpmath
+      - run: python verificadores/C1_recalculo_coeficientes_precisao_arbitraria_gamma003.py
