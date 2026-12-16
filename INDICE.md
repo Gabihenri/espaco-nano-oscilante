@@ -1,4 +1,4 @@
-## C1 — refinamento do limiar de precisão da expansão local da dobra — CI pendente
+## C1 — refinamento do limiar de precisão da expansão local da dobra — CI 49834103052 aprovada; limiar E₂ = 10⁻⁴ entre δ = 5,75×10⁻⁵ e 6,0×10⁻⁵
 - [Diário](diario_de_pesquisa/2026-12-16-C1-refino-limiar-precisao-expansao-dobra-gamma003.md)
 - [Verificador](verificadores/C1_refino_limiar_precisao_expansao_dobra_gamma003.py)
 - [Workflow](.github/workflows/C1-refino-limiar-precisao-expansao-dobra-gamma003.yml)
