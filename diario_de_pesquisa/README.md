@@ -1,4 +1,4 @@
-- [16/12/2026 — Verificação da transformação para Mathieu por monodromia](2026-12-16-C1-mapeamento-mathieu-monodromia.md) — protocolo triplo adicionado; CI pendente.
+- [16/12/2026 — Verificação da transformação para Mathieu por monodromia](2026-12-16-C1-mapeamento-mathieu-monodromia.md) — CI 49802907402 aprovada; equivalência das três monodromias confirmada em três pares de parâmetros.
 - [17/12/2026 — Correspondência com Mathieu para C1](2026-12-17-C1-mapeamento-mathieu.md) — convenções e transformação exata registradas.
 - [17/12/2026 — Validação independente DOP853 da monodromia C1](2026-12-17-C1-validacao-independente-dop853-gamma003.md) — CI 49802386148 aprovada; comparação DOP853/propagador independente e identidade de Liouville.
 - [17/12/2026 — Convergência fina da banda estreita C1](2026-12-17-C1-convergencia-banda-estreita-gamma003.md) — CI 49801939731 aprovada; banda persistente, posição do máximo convergente e largura ainda sensível em 0,1–0,3×10⁻⁶.
