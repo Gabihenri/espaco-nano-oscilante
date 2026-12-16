@@ -67,3 +67,5 @@ Não apagar resultados negativos: corrigir entradas por adendos datados.
 - [17/12/2026 — mapa discreto dos limiares amortecidos](2026-12-17-C1-mapa-limiares-bandas-amortecidas.md)
 
 - [17/12/2026 — C1 refinamento dos limiares amortecidos](2026-12-17-C1-refinamento-limiares-bandas-amortecidas.md)
+
+- [17/12/2026 — C1 varredura adaptativa das bandas secundárias amortecidas](2026-12-17-C1-varredura-adaptativa-bandas-secundarias.md)
