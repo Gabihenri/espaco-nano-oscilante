@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 258 — Hessiana truncada com amplitudes independentes](diario_de_pesquisa/2026-12-16-etapa-258.md)
+- [Fundamento — Hessiana com amplitudes independentes](fundamentos/hessiana-amplitudes-independentes-etapa258.md)
 - [Etapa 257 — Mapa conjunto tempo–amplitude da Hessiana truncada](diario_de_pesquisa/2026-12-16-etapa-257.md)
 - [Fundamento — mapa tempo–amplitude da Hessiana](fundamentos/mapa-tempo-amplitude-hessiana-etapa257.md)
 - [Etapa 256 — Evolução temporal da Hessiana truncada QQQ + hQQ](diario_de_pesquisa/2026-12-16-etapa-256.md)
