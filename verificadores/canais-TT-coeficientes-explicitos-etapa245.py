@@ -4,12 +4,12 @@ import sympy as sp
 import unittest
 
 SQ2=sp.sqrt(2)
-a,kappa,H,phidot=sp.symbols("a kappa H phidot", nonzero=True)
+a,kappa,H,phidot=sp.symbols("a kappa H phidot", nonzero=True, real=True)
 Acoef=sp.symbols("Acoef")
 Kp,Kq=sp.symbols("Kp Kq")
 Wp,Wq=sp.symbols("Wp Wq")
 Qp,Qq,Dp,Dq=sp.symbols("Qp Qq Dp Dq")
-alphap,alphaq,chip,chiq=sp.symbols("alpha_p alpha_q chi_p chi_q")
+alphap,alphaq,chip,chiq=sp.symbols("alpha_p alpha_q chi_p chi_q", real=True)
 
 def outer(x,y):
     return sp.Matrix(3,3,lambda i,j:x[i]*y[j])
