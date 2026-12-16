@@ -1,3 +1,4 @@
+- `C1_fronteira_neutra_fourier_hill_gamma003.py` — localiza raízes μq=0 por Fourier–Hill e compara com DOP853; CI pendente.
 - `C1_fourier_hill_expoente_gamma003.py` — determina expoente por matriz de Hill tridiagonal e compara com monodromia DOP853; CI 49803511793 aprovada, discrepância máxima 1,701×10⁻¹².
 - `C1_mapeamento_mathieu_monodromia.py` — compara monodromias de q, y e Mathieu sob as transformações analíticas; CI 49802907402 aprovada, erros matriciais máximos inferiores a 8×10⁻¹⁵.
 - `C1_validacao_independente_dop853_gamma003.py` — compara DOP853 com produto de exponenciais matriciais e verifica o determinante de Liouville; CI 49802386148 aprovada após correção documentada do fator de amortecimento.
