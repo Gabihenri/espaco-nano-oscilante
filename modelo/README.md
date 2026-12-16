@@ -1,3 +1,4 @@
+- [C1 — vale entre máximos locais (γ = 0,03)](C1-vale-entre-picos-gamma003.md) — auditoria do sinal do vale e componentes positivas; CI pendente.
 # Modelo matemático
 
 - [C1 — auditoria do pequeno expoente do segundo pico (γ = 0,03)](C1-auditoria-limiar-pos-expoente-segundo-pico-gamma003.md) — CI 49790646233 aprovada; onset dependente do limiar, com divergência no limiar zero.
