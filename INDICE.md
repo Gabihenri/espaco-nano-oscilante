@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 266 — Cotas de Gershgorin intervalares](diario_de_pesquisa/2026-12-16-etapa-266.md)
+- [Fundamento — cotas de Gershgorin intervalares](fundamentos/gershgorin-intervalar-etapa266.md)
+- [Verificador — Gershgorin intervalar](verificadores/etapa266_gershgorin_intervalar.py)
 - [Etapa 265 — Diagnóstico de subdivisão intervalar e Gershgorin](diario_de_pesquisa/2026-12-16-etapa-265.md)
 - [Fundamento — diagnóstico de subdivisão intervalar](fundamentos/diagnostico-subdivisao-intervalar-etapa265.md)
 - [Etapa 264 — Enclosure intervalar da Hessiana truncada](diario_de_pesquisa/2026-12-16-etapa-264.md)
