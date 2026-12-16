@@ -47,3 +47,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — interpolação subgrade do máximo espectral (γ = 0,03)](C1-pico-interpolacao-subgrade-gamma003.md)
 
 - [C1 — janela espectral e máximos concorrentes (γ = 0,03)](C1-janela-espectral-maximos-concorrentes-gamma003.md)
+
+- [C1 — domínio espectral ampliado (γ = 0,03)](C1-dominio-espectral-ampliado-gamma003.md)
