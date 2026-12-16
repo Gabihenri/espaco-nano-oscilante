@@ -128,3 +128,5 @@ if __name__=="__main__":
     print("Etapa 308 — sensibilidade à política de seleção; s=21; fases 0–4; limite 10")
     run()
     unittest.main(verbosity=2)
+
+# Execução experimental acionada após inclusão do workflow da Etapa 308.
