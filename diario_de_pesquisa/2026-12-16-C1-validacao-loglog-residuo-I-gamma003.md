@@ -46,7 +46,7 @@ As inclinações log-log globais por configuração e ramo foram:
 
 Faixas globais observadas: erro absoluto \([2,636025;2,989483]\); erro relativo \([2,136025;2,489483]\).
 
-A sensibilidade à janela é substancial. As diferenças máximas entre inclinações nas duas janelas sobrepostas foram \(1,895988\), tanto para erro absoluto quanto para erro relativo. As inclinações das janelas menores e maiores divergem, indicando que a faixa usada não apresenta um regime de potência estável.
+A sensibilidade à janela é substancial. As diferenças máximas entre inclinações nas duas janelas sobrepostas foram \(1,895988\), tanto para erro absoluto quanto para erro relativo. As janelas menores (δ ≤ 5,6×10⁻⁴) produziram inclinações absolutas entre 1,541 e 2,435 e relativas entre 1,041 e 1,935. Já a janela superior (δ ≥ 2,8×10⁻⁴) produziu inclinações absolutas entre 3,312 e 3,566 e relativas entre 2,812 e 3,066, próximas das previsões formais 3,5 e 3. O contraste é consistente com contaminação da janela inferior por piso numérico e/ou com transição de regime; ainda não distingue essas explicações.
 
 ## Decisão científica
 
