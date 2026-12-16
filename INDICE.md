@@ -1,4 +1,4 @@
-## C1 — lei assintótica do resíduo da expansão de cinco termos com H — CI 49870917385 em execução; previsão a testar: erro absoluto O(δ³), relativo O(δ^(5/2))
+## C1 — lei assintótica do resíduo da expansão de cinco termos com H — CI 49870917385 aprovada; 90 raízes, inclinações absolutas 2,927–3,069 e relativas 2,427–2,569, compatíveis com 3 e 2,5 na faixa testada
 - [Modelo e protocolo](modelo/C1-lei-assintotica-residuo-expansao-H-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-lei-assintotica-residuo-expansao-H-gamma003.md)
 - [Verificador](verificadores/C1_lei_assintotica_residuo_H_gamma003.py)
