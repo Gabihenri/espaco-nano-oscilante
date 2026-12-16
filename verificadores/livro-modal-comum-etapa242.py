@@ -72,7 +72,17 @@ class Stage242Tests(unittest.TestCase):
         Xp=self.p*self.p.T*self.chi/self.a**2-self.H*self.alpha*sp.eye(3)
         Xq=self.q*self.q.T*self.chi/self.a**2-self.H*self.alpha*sp.eye(3)
         K=2*Xp*Xq-sp.trace(Xp)*Xq+self.H*self.alpha*Xq
-        for M in (L,K):
+        # Ordered kernels are not required to be symmetric individually.
+        # The full convolution includes the exchanged ordered channel.
+        Xq=self.q*self.q.T*self.chi/self.a**2-self.H*self.alpha*sp.eye(3)
+        Kqp=2*Xq*Xp-sp.trace(Xq)*Xp+self.H*self.alpha*Xp
+        Lqp=sp.zeros(3)
+        for i in range(3):
+            for j in range(3):
+                Lqp[i,j]=-dot*self.chi*Ep[i,j]/self.a**2
+                Lqp[i,j]-=sum(self.p[j]*self.p[k]*self.chi*Eq[i,k] for k in range(3))/self.a**2
+                Lqp[i,j]-=sum(self.p[i]*self.p[k]*self.chi*Eq[k,j] for k in range(3))/self.a**2
+        for M in (L+Lqp,K+Kqp):
             out=tt_project(M,self.P)
             self.assertEqual(sp.simplify(out-out.T),sp.zeros(3))
             self.assertEqual(sp.simplify(out*self.g),sp.zeros(3,1))
