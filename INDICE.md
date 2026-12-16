@@ -28,7 +28,6 @@ Testes simbólicos e numéricos de consistência, limites, dimensões, conserva�
 - [Etapa 260 — Certificação algébrica exata da Hessiana](diario_de_pesquisa/2026-12-16-etapa-260.md)
 - [Fundamento — certificado algébrico da Hessiana](fundamentos/certificacao-algebrica-hessiana-etapa260.md)
 - [Etapa 259 — Decomposição polinomial e cota espectral da Hessiana](diario_de_pesquisa/2026-12-16-etapa-259.md)
-- [Etapa 259 — Decomposição polinomial e cota espectral da Hessiana](diario_de_pesquisa/2026-12-16-etapa-259.md)
 - [Fundamento — decomposição polinomial da Hessiana](fundamentos/decomposicao-polinomial-hessiana-etapa259.md)
 - [Etapa 258 — Hessiana truncada com amplitudes independentes](diario_de_pesquisa/2026-12-16-etapa-258.md)
 - [Fundamento — Hessiana com amplitudes independentes](fundamentos/hessiana-amplitudes-independentes-etapa258.md)
