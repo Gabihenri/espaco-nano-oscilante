@@ -434,3 +434,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador Python: ensemble ponderado e correlacionado](verificadores/C1_pesos_correlacoes.py)
 - [Diário: generalização C1 com pesos e correlações](diario_de_pesquisa/2026-12-17-generalizacao-C1-pesos-correlacoes.md)
 - [Workflow CI](.github/workflows/C1-pesos-correlacoes.yml)
+
+
+## C1 — derivação pelo tensor de tensão escalar (17/12/2026)
+- [Derivação do tensor de tensão e média de fase](modelo/C1-tensor-tensao-campo-escalar.md)
+- [Verificador numérico](verificadores/C1_tensao_campo_escalar.py)
+- [Diário de pesquisa](diario_de_pesquisa/2026-12-17-C1-tensor-tensao-campo-escalar.md)
+- [Workflow CI](.github/workflows/C1-tensao-campo-escalar.yml)
