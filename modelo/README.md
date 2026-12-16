@@ -1,6 +1,6 @@
 # Modelo matemático
 
-- [C1 — refinamento do limiar operacional do segundo pico (γ = 0,03)](C1-refino-limiar-segundo-pico-gamma003.md)
+- [C1 — refinamento do limiar operacional do segundo pico (γ = 0,03)](C1-refino-limiar-segundo-pico-gamma003.md) — CI aprovada; onset operacional delimitado em (0,7120757324; 0,7120772949].
 
 - [C1 — rastreamento dos picos nas 13 amplitudes (γ = 0,03)](C1-rastreamento-picos-todas-amplitudes-gamma003.md)
 - [C1 — convergência dos picos concorrentes (γ = 0,03)](C1-picos-concorrentes-convergencia-gamma003.md)
