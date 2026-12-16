@@ -1,3 +1,9 @@
+## C1 — refinamento da transição entre componentes positivas (γ = 0,03) — CI pendente
+- [Modelo e protocolo](modelo/C1-refino-transicao-componentes-gamma003.md)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-refino-transicao-componentes-gamma003.md)
+- [Verificador](verificadores/C1_refino_transicao_componentes_gamma003.py)
+- [Workflow](.github/workflows/C1-refino-transicao-componentes-gamma003.yml)
+
 # Índice mestre — Espaço Nano-Oscilante
 
 ## 1. Fundamentos
