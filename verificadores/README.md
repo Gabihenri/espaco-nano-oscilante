@@ -40,3 +40,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 mapa de limiares amortecidos](C1_mapa_limiares_bandas_amortecidas.py): varredura discreta de amplitude, amortecimento e ordens 2–4.
 
 - [C1 refinamento dos limiares amortecidos](C1_refinamento_limiares_bandas_amortecidas.py): bisseção dos quatro brackets detectados, com verificações de sensibilidade espectral e temporal.
+
+- [C1 varredura adaptativa das bandas secundárias amortecidas](C1_varredura_adaptativa_bandas_secundarias.py): examina ordens 3 e 4 em cinco amortecimentos, com grade espectral e temporal refinadas; ausência de detecção permanece inconclusiva.
