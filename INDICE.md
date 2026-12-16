@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 244 — Pullback variacional do funcional hQQ](diario_de_pesquisa/2026-12-16-etapa-244.md)
+- [Fundamento — pullback variacional do funcional hQQ](fundamentos/pullback-funcional-hQQ-etapa244.md)
 - [Etapa 243 — Separação dos espaços de jatos A–B](diario_de_pesquisa/2026-12-16-etapa-243.md)
 - [Fundamento — separação dos espaços de jatos A–B](fundamentos/separacao-espacos-jatos-A-B-etapa243.md)
 - [Etapa 242 — Livro modal comum dos blocos geométricos e variacionais](diario_de_pesquisa/2026-12-16-etapa-242.md)
