@@ -1,16 +1,30 @@
 # Cobertura temporal intervalar — Etapa 267
 
 ## Objetivo
-Investigar se o certificado local da Etapa 266 pode ser estendido por união de células temporais, mantendo amplitudes independentes em \([-1,1]^4\).
+Estender o certificado local da Etapa 266 por uma união finita de células temporais, mantendo amplitudes independentes em \([-1,1]^4\).
 
 ## Método
-Particionar \([-1,1]\) em 1, 2, 4, 8 e 16 células. Em cada célula, construir a Hessiana intervalar com o fundo FLRW da Etapa 262 e calcular as cotas de Gershgorin da Etapa 266. A união das células cobre o intervalo temporal inteiro se todas as células forem fechadas e adjacentes.
+Particionamos \([-1,1]\) em 1, 2, 4, 8 e 16 células fechadas adjacentes. Em cada célula, construímos a Hessiana intervalar com o fundo FLRW da Etapa 262 e calculamos as cotas de Gershgorin da Etapa 266. A cobertura é completa porque as células são ordenadas, adjacentes e incluem os dois extremos.
 
-## Critério
-Uma partição só certifica positividade em \([-1,1]\times[-1,1]^4\) se cada célula tiver todos os limites inferiores de Gershgorin estritamente positivos. Uma célula inconclusiva impede a conclusão global para essa partição; não implica instabilidade.
+## Resultado da CI
+Execução [49697874069](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49697874069), concluída com sucesso; três testes aprovados. O workflow fixa mpmath 1.3.0.
 
-## Reprodutibilidade
-O workflow fixa mpmath 1.3.0, evitando mudança silenciosa da versão usada no cálculo intervalar. A documentação oficial alerta que o suporte intervalar de mpmath ainda é experimental; a conclusão continua condicionada à correção das funções intervalares utilizadas.
+| Número de células | Células sem certificado | Menor limite inferior de Gershgorin |
+|---:|---:|---:|
+| 1 | 1 | -0.7620601 |
+| 2 | 0 | 0.0121394 |
+| 4 | 0 | 0.2822333 |
+| 8 | 0 | 0.2979398 |
+| 16 | 0 | 0.3024782 |
+
+A partição em uma célula é inconclusiva. Com duas ou mais células testadas, todas as células temporais tiveram limites inferiores estritamente positivos. O teste de aprovação exige explicitamente que todas as 16 células sejam certificadas.
+
+## Conclusão delimitada
+Sob as hipóteses de inclusão intervalar, simetria e validade das funções usadas, o critério de Gershgorin certifica positividade definida da Hessiana truncada em toda a caixa
+\[
+t\in[-1,1],\qquad (x,y,z,h)\in[-1,1]^4.
+\]
+A união das 16 células cobre o intervalo temporal fechado completo; não se trata de amostragem pontual.
 
 ## Limites
-O resultado, se positivo, refere-se somente à Hessiana truncada, ao intervalo temporal e à caixa de amplitudes indicados. Não é estabilidade dinâmica completa nem uma afirmação sobre amplitudes fora do cubo.
+O resultado é relativo à Hessiana truncada e ao modelo implementado. Não implica estabilidade dinâmica completa, não cobre amplitudes fora do cubo nem tempos fora de \([-1,1]\). A documentação oficial do mpmath declara que iv fornece aritmética intervalar com garantia de inclusão, mas alerta que o suporte permanece experimental e que algumas funções ainda não têm suporte intervalar adequado: https://mpmath.org/doc/current/contexts.html. A conclusão permanece condicionada à correção das operações e funções intervalares utilizadas, não constituindo prova formal independente da biblioteca.
