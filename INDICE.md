@@ -1,3 +1,13 @@
+## C1 — refinamento das dez fronteiras neutras amortecidas (γ = 0,03) — CI 49817805748 aprovada; multiplicador neutro λ = −1 nas dez raízes; deslocamento máximo 4,023×10⁻¹³
+- [Diário](diario_de_pesquisa/2026-12-16-C1-refino-fronteiras-neutras-gamma003.md)
+- [Verificador](verificadores/C1_refino_fronteiras_neutras_gamma003.py)
+- [Workflow](.github/workflows/C1-refino-fronteiras-neutras-gamma003.yml)
+
+## C1 — diagnóstico do discriminante e da neutralidade (γ = 0,03) — CI 49815406435 aprovada; dez brackets de mudança de sinal em 5×81 pontos
+- [Diário](diario_de_pesquisa/2026-12-16-C1-diagnostico-discriminante-neutralidade-gamma003.md)
+- [Verificador](verificadores/C1_diagnostico_discriminante_neutralidade_gamma003.py)
+- [Workflow](.github/workflows/C1-diagnostico-discriminante-neutralidade-gamma003.yml)
+
 ## C1 — rastreamento dos dois multiplicadores de Floquet (γ = 0,03) — CI 49812608851 aprovada; 5×81 pontos, sem ambiguidades ou transições real/complexo
 - [Diário](diario_de_pesquisa/2026-12-16-C1-rastreamento-multiplicadores-floquet-gamma003.md)
 - [Verificador](verificadores/C1_rastreamento_multiplicadores_floquet_gamma003.py)
