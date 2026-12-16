@@ -120,8 +120,8 @@ def main():
         complex_mask = discriminants < -1e-12
         real_mask = discriminants > 1e-12
         transitions = int(np.count_nonzero(complex_mask[1:] != complex_mask[:-1]))
-        real_to_complex += int(np.count_nonzero(real_mask[:-1] & complex_mask[1:]))
-        complex_to_real += int(np.count_nonzero(complex_mask[:-1] & real_mask[1:]))
+        total_real_to_complex += int(np.count_nonzero(real_mask[:-1] & complex_mask[1:]))
+        total_complex_to_real += int(np.count_nonzero(complex_mask[:-1] & real_mask[1:]))
 
         # A small assignment margin flags a near-degeneracy where labels are not robust.
         ambiguous = int(np.count_nonzero(ambiguities[1:] < AMBIGUITY_REL_TOL))
@@ -151,7 +151,7 @@ f"tracked_product_rel={tracked_product_error:.3e}; "
     print(
         f"SUMMARY amplitudes={len(EPSILONS)}; omega_points={len(OMEGAS)}; "
         f"total_ambiguous_steps={total_ambiguous}; "
-        f"real_to_complex={real_to_complex}; complex_to_real={complex_to_real}; "
+        f"real_to_complex={total_real_to_complex}; complex_to_real={total_complex_to_real}; "
         f"max_Liouville={global_max_det:.3e}; "
         f"max_eigenvalue_product_rel={global_max_product_rel:.3e}; "
         f"min_assignment_margin={global_min_assignment_margin:.3e}"
