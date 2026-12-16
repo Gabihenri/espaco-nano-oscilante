@@ -1,4 +1,4 @@
-## C1 — sensibilidades locais das fronteiras neutras (γ = 0,03) — análise descritiva em cinco amplitudes; CI em andamento
+## C1 — sensibilidades locais das fronteiras neutras (γ = 0,03) — CI 49810039105 aprovada; largura crescente e fronteiras com inclinações de sinais opostos
 - [Diário](diario_de_pesquisa/2026-12-16-C1-sensibilidade-fronteiras-gamma003.md)
 - [Verificador](verificadores/C1_sensibilidade_fronteiras_gamma003.py)
 - [Workflow](.github/workflows/C1-sensibilidade-fronteiras-gamma003.yml)
