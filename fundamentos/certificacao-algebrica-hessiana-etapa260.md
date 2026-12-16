@@ -4,8 +4,8 @@
 Em t=0:
 \[
 a=1,\ H=3/10,\ \dot\phi=\sqrt{2/5},\
-V=7/100,\ V_\phi=0,\ V_{\phi\phi}=8/5,\
-V_{\phi\phi\phi}=0,\ \kappa=1.
+V=7/100,\ V_\phi=-\frac9{10}\sqrt{\frac25},\ V_{\phi\phi}=8/5,\
+V_{\phi\phi\phi}=\frac9{10\sqrt{2/5}},\ \kappa=1.
 \]
 
 ## Identidade polinomial
@@ -21,6 +21,9 @@ Para cada \(A_i\), calcula-se exatamente \(s_i=\sum_{m,n}(A_i)_{mn}^2\) e constr
 \lambda_{\min}(\widehat W)\geq1-rC=\frac12.
 \]
 O multiplicador h participa do cubo e de sua majorante, pois a Hessiana depende linearmente dele.
+
+## Revalidação após a Etapa 263
+A auditoria de consistência do fundo identificou que os valores anteriores \(V_\phi=0\) e \(V_{\phi\phi\phi}=0\) não eram compatíveis com o fundo temporal. O verificador da Etapa 260 foi corrigido para usar os valores acima, obtidos pela regra da cadeia no modelo autoconsistente. A CI de revalidação `49695696149` passou com seis testes. Os quatro \(\|A_i\|_F^2\), os majorantes racionais, \(C\), o raio \(r\) e a cota \(1/2\) permaneceram numericamente e simbolicamente idênticos após a substituição correta.
 
 ## Alcance
 Certificação algébrica exata no instante t=0, para o modelo e truncagem codificados. Não se estende automaticamente a outros tempos, amplitudes físicas, tríades, polarizações ou estabilidade dinâmica completa. A equivalência ADM completa versus ação cúbica permanece em aberto.
