@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 236 — Classificação algébrica das ressonâncias de Fourier](diario_de_pesquisa/2026-12-16-etapa-236.md)
+- [Fundamento — ressonâncias de pares de modos](fundamentos/ressonancias-pares-modos-fourier-etapa236.md)
 - [Etapa 235 — Classificação de degenerescências na soma de Fourier](diario_de_pesquisa/2026-12-16-etapa-235.md)
 - [Fundamento — classificação de degenerescências de Fourier](fundamentos/classificacao-degenerescencias-fourier-etapa235.md)
 - [Etapa 234 — Contagem de tríades de Fourier e multiplicidades](diario_de_pesquisa/2026-12-16-etapa-234.md)
