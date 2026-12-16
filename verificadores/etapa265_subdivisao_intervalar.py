@@ -8,7 +8,7 @@ iv=mp.iv
 iv.dps=40
 
 def _bounds(q):
-    return mp.mpf(str(q.a)),mp.mpf(str(q.b))
+    return mp.mpf(q._mpi_[0]),mp.mpf(q._mpi_[1])
 
 def _width(q):
     lo,hi=_bounds(q)
