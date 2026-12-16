@@ -427,3 +427,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador: ensemble isotropização C1](verificadores/ensemble_isotropizacao_C1.py)
 - [Diário: benchmark estatístico C1 — 16/12/2026](diario_de_pesquisa/2026-12-16-benchmark-estatistico-C1.md)
 - [Workflow CI: ensemble-isotropizacao-C1](.github/workflows/ensemble-isotropizacao-C1.yml)
+
+
+## Generalização C1 — pesos espectrais e correlações (17/12/2026)
+- [Modelo analítico: número efetivo de modos e correlações quadrupolares](modelo/generalizacao-C1-pesos-correlacoes.md)
+- [Verificador Python: ensemble ponderado e correlacionado](verificadores/C1_pesos_correlacoes.py)
+- [Diário: generalização C1 com pesos e correlações](diario_de_pesquisa/2026-12-17-generalizacao-C1-pesos-correlacoes.md)
+- [Workflow CI](.github/workflows/C1-pesos-correlacoes.yml)
