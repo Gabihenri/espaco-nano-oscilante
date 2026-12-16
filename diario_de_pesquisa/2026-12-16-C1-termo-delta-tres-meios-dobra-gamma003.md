@@ -56,6 +56,44 @@ O termo \(E\delta^{3/2}\) é empiricamente consistente e melhora a aproximação
 
 A faixa até \(10^{-4}\) é uma faixa testada, não raio de convergência. O resultado permanece restrito ao modelo C1 com amortecimento \(\gamma=0,03\), sem inferência direta sobre FLRW ou equivalência ADM.
 
+
+## Derivação simbólica auditável da fórmula de E
+
+Para \(s=\sqrt{\delta}\), escreva
+\[
+x=\Omega-\Omega_c=\sigma Cs+Ds^2+\sigma Es^3+O(s^4),
+\qquad \sigma\in\{-1,+1\}.
+\]
+A expansão de Taylor de \(F(\varepsilon_c+s^2,\Omega_c+x)\) até ordem \(s^4\), usando as condições de dobra \(F=F_\Omega=0\), fornece:
+
+- ordem \(s^2\): \(F_\varepsilon+\tfrac12F_{\Omega\Omega}C^2=0\);
+- ordem \(s^3\): \(F_{\varepsilon\Omega}+F_{\Omega\Omega}D+\tfrac16F_{\Omega\Omega\Omega}C^2=0\);
+- ordem \(s^4\):
+\[
+F_{\Omega\Omega}CE
++\frac12F_{\Omega\Omega}D^2
++F_{\varepsilon\Omega}D
++\frac12F_{\varepsilon\varepsilon}
++\frac12F_{\varepsilon\Omega\Omega}C^2
++\frac12F_{\Omega\Omega\Omega}C^2D
++\frac1{24}F_{\Omega\Omega\Omega\Omega}C^4=0.
+\]
+
+Portanto, a expressão analítica necessária é
+\[
+\boxed{
+E=-\frac{
+\tfrac12F_{\Omega\Omega}D^2
++F_{\varepsilon\Omega}D
++\tfrac12F_{\varepsilon\varepsilon}
++\tfrac12F_{\varepsilon\Omega\Omega}C^2
++\tfrac12F_{\Omega\Omega\Omega}C^2D
++\tfrac1{24}F_{\Omega\Omega\Omega\Omega}C^4
+}{F_{\Omega\Omega}C}.
+}
+\]
+A expansão simbólica foi conferida termo a termo. Note que \(F_\Omega=0\) no ponto crítico, eliminando o termo linear em \(x\). Para substituir a estimativa empírica por uma determinação variacional, ainda será necessário calcular \(F_{\varepsilon\Omega\Omega}\) e \(F_{\Omega\Omega\Omega\Omega}\), além de revalidar as derivadas já existentes, com integração das sensibilidades matriciais de ordem adequada.
+
 ## Limites
 
 O ajuste depende da janela assintótica, da precisão das raízes e da forma de truncagem. A estabilidade entre tolerâncias é necessária, mas não substitui uma derivação analítica independente nem fornece raio rigoroso de convergência ou completude global.
