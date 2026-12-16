@@ -108,9 +108,9 @@ def coefficients(cfg,guess):
     # Extrai numericamente [s^7] F(ec+s^2, oc+x(s)) por convolução
     # de Taylor. O coeficiente de I em x=...+I*s^6 é linear e igual
     # a sigma*C*F_02; usar sigma=+1 basta após dividir a identidade.
-    def coeff_s7(i_value):
+    def coeff_s7(i_value,branch):
         x=[0.0]*8
-        x[1]=c; x[2]=d; x[3]=e; x[4]=g; x[5]=h; x[6]=i_value
+        x[1]=branch*c; x[2]=d; x[3]=branch*e; x[4]=g; x[5]=branch*h; x[6]=i_value
         # potências truncadas de x(s)
         powers=[[0.0]*8 for _ in range(8)]; powers[0][0]=1.0
         for n in range(1,8):
@@ -122,13 +122,20 @@ def coefficients(cfg,guess):
             if ei>3 or oj>7 or 2*ei+oj>7: continue
             total += der/(math.factorial(ei)*math.factorial(oj))*powers[oj][7-2*ei]
         return total
-    n_i=coeff_s7(0.0)
-    denom=coeff_s7(1.0)-n_i
-    if abs(denom-c*f[(0,2)])>2e-7*max(1.0,abs(denom)):
-        raise AssertionError(f"coeficiente de I inconsistente: {denom} vs {c*f[(0,2)]}")
-    ivalue=-n_i/denom
+    branch_values=[]
+    for branch in (-1,1):
+        n_i=coeff_s7(0.0,branch)
+        denom=coeff_s7(1.0,branch)-n_i
+        expected=branch*c*f[(0,2)]
+        if abs(denom-expected)>2e-7*max(1.0,abs(denom)):
+            raise AssertionError(f"coeficiente de I inconsistente no ramo {branch}: {denom} vs {expected}")
+        branch_values.append(-n_i/denom)
+    ivalue=float(np.mean(branch_values))
+    branch_spread=abs(branch_values[0]-branch_values[1])/max(1.0,abs(ivalue))
+    if branch_spread>2e-7:
+        raise AssertionError(f"I não coincide entre ramos: {branch_values}")
     print(f"COEFF epsc={point[0]:.15f}; Omegac={point[1]:.15f}; "
-          f"C={c:.12e}; D={d:.12e}; E={e:.12e}; G={g:.12e}; H={h:.12e}; I={ivalue:.12e}; "
+          f"C={c:.12e}; D={d:.12e}; E={e:.12e}; G={g:.12e}; H={h:.12e}; I={ivalue:.12e}; I_minus={branch_values[0]:.12e}; I_plus={branch_values[1]:.12e}; "
           f"F_omega6={f[(0,6)]:.8e}; F_eps_omega4={f[(1,4)]:.8e}; "
           f"F_eps2_omega2={f[(2,2)]:.8e}; F_eps3={f[(3,0)]:.8e}; "
           f"Liouville={liouville:.3e}")
