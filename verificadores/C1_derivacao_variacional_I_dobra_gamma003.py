@@ -170,7 +170,7 @@ def direct_root(delta,branch,cfg,point,coef):
     print(f"ROOT delta={delta:.7e}; branch={branch:+d}; "
           f"rel4={err4/(c*s):.6e}; rel5={rel5:.6e}; rel6={rel6:.6e}; F={fv:.2e}; "
           f"Liouville={liouville:.2e}")
-    return w,err4,err5,err6,rel6,liouville
+    return w,err4,err5,err6,rel5,rel6,liouville
 
 def main():
     results=[]; guess=GUESS.copy()
@@ -188,8 +188,8 @@ def main():
         row=[]
         for delta in DELTAS:
             for branch in (-1,1):
-                w,a,b,c,d=direct_root(delta,branch,cfg,point,coef)
-                row.append(w); e4.append(a); e5.append(b); rel5.append(c); dets.append(d)
+                w,a,b,c,d,e,fv=direct_root(delta,branch,cfg,point,coef)
+                row.append(w); e4.append(a); e5.append(b); e6.append(c); rel5.append(d); rel6.append(e); dets.append(fv)
         roots.append(row)
     root_drift=float(np.max(np.ptp(np.asarray(roots),axis=0)))
     gain=max(e5)/max(e6)
