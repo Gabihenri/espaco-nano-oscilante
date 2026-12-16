@@ -1,4 +1,4 @@
-## C1 — expansão de ordem superior da dobra (γ = 0,03) — verificador registrado; CI pendente
+## C1 — expansão de ordem superior da dobra (γ = 0,03) — CI 49828358967 aprovada; coeficientes C e D estáveis em três configurações e centros de cinco janelas validados
 - [Diário e protocolo](diario_de_pesquisa/2026-12-16-C1-expansao-ordem-superior-dobra-gamma003.md)
 - [Verificador](verificadores/C1_expansao_ordem_superior_dobra_gamma003.py)
 - [Workflow](.github/workflows/C1-expansao-ordem-superior-dobra-gamma003.yml)
