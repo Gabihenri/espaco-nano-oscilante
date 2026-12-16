@@ -26,3 +26,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 amplitude Floquet](C1_floquet_amplitude.py): mede largura e expoente máximo da primeira banda para quatro amplitudes de modulação.
 
 - [C1 Floquet com amortecimento](C1_floquet_amortecimento.py): mede o limiar de modulação para superar amortecimento linear.
+
+- [C1 limiar Floquet convergência](C1_floquet_limiar_convergencia.py): refina por bisseção o limiar de modulação e compara três resoluções temporais.
