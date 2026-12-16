@@ -526,3 +526,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador](verificadores/C1_varredura_adaptativa_bandas_secundarias.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-varredura-adaptativa-bandas-secundarias.md)
 - [Workflow CI](.github/workflows/C1-varredura-adaptativa-bandas-secundarias.yml)
+
+
+## C1 — refinamento de bandas secundárias em janelas ampliadas (17/12/2026)
+- [Modelo e protocolo](modelo/C1-refinamento-janelas-ampliadas-bandas.md)
+- [Verificador](verificadores/C1_refinamento_janelas_ampliadas_bandas.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-refinamento-janelas-ampliadas-bandas.md)
+- [Workflow CI](.github/workflows/C1-refinamento-janelas-ampliadas-bandas.yml)
