@@ -14,7 +14,7 @@ K=4*mp.pi*GAMMA
 TWO_PI=2*mp.pi
 INDICES=tuple((i,j) for i in range(4) for j in range(8) if 2*i+j<=7)
 INDEX_POS={ij:n for n,ij in enumerate(INDICES)}
-DEGREE=22
+DEGREE=10
 TOL_BY_DPS={40:"1e-32",60:"1e-48"}
 ACTIVE_TOL="1e-32"
 GUESS=("0.712075729483391","0.638124856774669")
@@ -81,8 +81,10 @@ def integrate_jets(eps,omega,indices=INDICES):
     for ij in indices:
         y0.extend((mp.mpf(1),mp.mpf(0),mp.mpf(0),mp.mpf(1))
                   if ij==(0,0) else (mp.mpf(0),)*4)
+    print("JET_START components={} degree={} tol={}".format(len(y0),DEGREE,mp.nstr(tol,6)), flush=True)
     sol=mp.odefun(rhs,mp.mpf(0),tuple(y0),tol=tol,degree=DEGREE)
     y=sol(TWO_PI)
+    print("JET_DONE components={} omega={}".format(len(y0),mp.nstr(omega,10)), flush=True)
     z=z_derivatives(omega,7)
     F={}
     for ij,n in index_pos.items():
@@ -133,6 +135,7 @@ def coeffs_from_jets(F):
 def one_precision(dps):
     global ACTIVE_TOL,GAMMA,K,TWO_PI
     mp.mp.dps=dps
+    print("PRECISION_START dps={}".format(dps), flush=True)
     ACTIVE_TOL=TOL_BY_DPS[dps]
     # Recria constantes somente depois de elevar a precisão.
     GAMMA=mp.mpf("0.03")
@@ -145,8 +148,10 @@ def one_precision(dps):
         calls+=1
         F,_=integrate_jets(eps,omega,indices=((0,0),(0,1)))
         return F[(0,0)],F[(0,1)]
+    print("CRITICAL_SEARCH_START dps={}".format(dps), flush=True)
     epsc,omegac=mp.findroot(critical,guess,tol=mp.mpf(TOL_BY_DPS[dps]),
                             maxsteps=20,solver="mdnewton")
+    print("CRITICAL_SEARCH_DONE dps={} calls={}".format(dps,calls), flush=True)
     F,liouville=integrate_jets(epsc,omegac)
     if abs(F[(0,0)])>mp.mpf(TOL_BY_DPS[dps])*100:
         raise AssertionError("critical F residual")
