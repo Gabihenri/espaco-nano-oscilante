@@ -163,3 +163,5 @@ if __name__=="__main__":
 # Execução acionada por commit posterior à inclusão do workflow Etapa 303.
 
 # Revisão de acionamento do workflow Etapa 303.
+
+# Acionamento da CI após correção do caminho do verificador no workflow.
