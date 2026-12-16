@@ -25,6 +25,10 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 301 — Rastreamento adaptativo da fase 2 em s=20 (CI aprovada; profundidade real 9)](diario_de_pesquisa/2026-12-16-etapa-301.md)
+- [Fundamento — rastreamento adaptativo da fase 2 em s=20](fundamentos/rastreamento-fase2-s20-etapa301.md)
+- [Verificador — rastreamento da fase 2](verificadores/etapa301_rastreamento_fase2_s20.py)
+- [Workflow — CI da Etapa 301](.github/workflows/etapa301.yml)
 - [Etapa 300 — Rastreamento da árvore adaptativa em s=20 (CI aprovada; profundidade real 9, sem folhas inconclusivas)](diario_de_pesquisa/2026-12-16-etapa-300.md)
 - [Fundamento — estrutura efetiva da árvore adaptativa em s=20](fundamentos/arvore-adaptativa-s20-etapa300.md)
 - [Verificador — rastreamento da árvore adaptativa em s=20](verificadores/etapa300_rastreamento_arvore_s20.py)
