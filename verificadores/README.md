@@ -28,3 +28,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 Floquet com amortecimento](C1_floquet_amortecimento.py): mede o limiar de modulação para superar amortecimento linear.
 
 - [C1 limiar Floquet convergência](C1_floquet_limiar_convergencia.py): refina por bisseção o limiar de modulação e compara três resoluções temporais.
+
+- [C1 mapa de estabilidade Floquet](C1_mapa_estabilidade_floquet.py): calcula o máximo do expoente líquido no plano amplitude-amortecimento.
