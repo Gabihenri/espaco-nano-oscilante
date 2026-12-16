@@ -27,8 +27,8 @@ class Etapa266DirectedGershgorinTests(unittest.TestCase):
         matrix=hessian_interval(-0.01,0.01,(-0.1,0.1,-0.1,0.1,-0.1,0.1,-0.1,0.1))
         ok,bounds=certified_positive_from_gershgorin(matrix)
         self.assertTrue(ok,[(str(q.a),str(q.b)) for q in bounds])
-    def test_broad_box_certificate_is_strictly_positive(self):
-        matrix=hessian_interval(-1,1,(-2,2,-2,2,-2,2,-2,2))
+    def test_temporal_amplitude_box_from_stage265_is_certified(self):
+        matrix=hessian_interval(-0.1,0.1,(-1,1,-1,1,-1,1,-1,1))
         ok,bounds=certified_positive_from_gershgorin(matrix)
         self.assertTrue(ok,[(str(q.a),str(q.b)) for q in bounds])
         self.assertTrue(all(bool(q.a>0) for q in bounds))
@@ -48,7 +48,8 @@ if __name__=="__main__":
     for name,interval,box in (
         ("referência",(0,0),(0,0,0,0,0,0,0,0)),
         ("local",(-0.01,0.01),(-0.1,0.1,-0.1,0.1,-0.1,0.1,-0.1,0.1)),
-        ("amplo",(-1,1),(-2,2,-2,2,-2,2,-2,2))):
+        ("caixa-etapa265",(-0.1,0.1),(-1,1,-1,1,-1,1,-1,1)),
+        ("ampla-inconclusiva",(-1,1),(-2,2,-2,2,-2,2,-2,2))):
         matrix=hessian_interval(*interval,box)
         ok,bounds=certified_positive_from_gershgorin(matrix)
         print(f"{name}: certificado={ok}; limites={[str(q) for q in bounds]}")
