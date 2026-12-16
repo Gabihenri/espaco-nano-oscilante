@@ -1,0 +1,32 @@
+name: Etapa 287 comparacao das cinco fases na escala s16
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/etapa287_fases_escala16.py"
+      - "verificadores/etapa283_fase_ciclica.py"
+      - "verificadores/etapa279_bissecao_adaptativa.py"
+      - "verificadores/etapa275_ordem_bissecao.py"
+      - "verificadores/etapa268_auditoria_arb.py"
+      - ".github/workflows/etapa287.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/etapa287_fases_escala16.py"
+      - "verificadores/etapa283_fase_ciclica.py"
+      - "verificadores/etapa279_bissecao_adaptativa.py"
+      - "verificadores/etapa275_ordem_bissecao.py"
+      - "verificadores/etapa268_auditoria_arb.py"
+      - ".github/workflows/etapa287.yml"
+  workflow_dispatch:
+jobs:
+  phase-scale16-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "python-flint==0.9.0" sympy numpy
+      - run: cd verificadores && python etapa287_fases_escala16.py
