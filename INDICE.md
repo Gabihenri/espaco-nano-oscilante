@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 281 — Reutilização de avaliações na bisseção adaptativa (CI aprovada; 216 chamadas evitadas)](diario_de_pesquisa/2026-12-16-etapa-281.md)
+- [Fundamento — cache de avaliações da bisseção adaptativa](fundamentos/cache-bissecao-adaptativa-etapa281.md)
+- [Verificador — comparação com e sem cache](verificadores/etapa281_cache_bissecao.py)
 - [Etapa 280 — Custo operacional das estratégias de bisseção (CI aprovada; adaptativa 14/16, 1.312 chamadas)](diario_de_pesquisa/2026-12-16-etapa-280.md)
 - [Fundamento — custo operacional das bisseções](fundamentos/custo-operacional-bissecao-etapa280.md)
 - [Verificador — chamadas ao certificador e tempo](verificadores/etapa280_custo_bissecao.py)
