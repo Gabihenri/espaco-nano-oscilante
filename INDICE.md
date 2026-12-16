@@ -25,6 +25,10 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 303 — Rastreamento adaptativo em s=21, fases 3–4 (CI aprovada; 32/32 macrocélulas, zero inconclusivas, profundidade 10)](diario_de_pesquisa/2026-12-16-etapa-303.md)
+- [Fundamento — rastreamento adaptativo em s=21, fases 3 e 4](fundamentos/rastreamento-adaptativo-s21-etapa303-fases34.md)
+- [Verificador — rastreamento em s=21, fases 3 e 4](verificadores/etapa303_rastreamento_s21_fases34.py)
+- [Workflow — CI da Etapa 303](.github/workflows/etapa303.yml)
 - [Etapa 302 — Rastreamento adaptativo em s=21, fases 0–2 (CI aprovada; 48/48 macrocélulas, zero inconclusivas, profundidade 10)](diario_de_pesquisa/2026-12-16-etapa-302.md)
 - [Fundamento — rastreamento adaptativo em s=21](fundamentos/rastreamento-adaptativo-s21-etapa302.md)
 - [Verificador — rastreamento em s=21](verificadores/etapa302_rastreamento_s21.py)
