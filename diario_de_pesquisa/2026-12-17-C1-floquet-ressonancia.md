@@ -37,3 +37,18 @@ Este é um oscilador de Mathieu/Hill usado como laboratório matemático. A equa
 
 **EM TESTE:** banda de Floquet no modelo linear periódico.  
 **EM ABERTO:** origem física da modulação e extensão para FLRW/autogravitação.
+
+
+## Auditoria da CI — execução 49773398325
+
+Job `153337638315`: **completed / success**. Os 41 pontos da varredura passaram pelo critério de determinante \(|\det M-1|\le10^{-10}\). A banda primária detectada na malha foi:
+\[
+1.900\le\Omega\le2.080,
+\]
+com 10 pontos instáveis segundo o limiar \(\mu>10^{-4}\). O máximo ocorreu em \(\Omega=2.000=2\omega_0\), com
+\[
+\mu_{\max}=0.049941565.
+\]
+O controle não modulado \(\epsilon=0\) permaneceu estável nos três valores testados.
+
+**Conclusão:** a CI reproduziu a primeira banda paramétrica do oscilador periódico escolhido. O resultado é matemático/computacional para este toy model. Não demonstra que a modulação exista no campo cosmológico, nem determina uma taxa de crescimento física do Espaço Nano-Oscilante.
