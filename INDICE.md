@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 267 — Cobertura temporal intervalar](diario_de_pesquisa/2026-12-16-etapa-267.md)
+- [Fundamento — cobertura temporal intervalar](fundamentos/cobertura-temporal-intervalar-etapa267.md)
+- [Verificador — cobertura temporal](verificadores/etapa267_cobertura_temporal.py)
 - [Etapa 266 — Cotas de Gershgorin intervalares](diario_de_pesquisa/2026-12-16-etapa-266.md)
 - [Fundamento — cotas de Gershgorin intervalares](fundamentos/gershgorin-intervalar-etapa266.md)
 - [Verificador — Gershgorin intervalar](verificadores/etapa266_gershgorin_intervalar.py)
