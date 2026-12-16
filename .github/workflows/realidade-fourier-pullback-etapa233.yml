@@ -1,0 +1,17 @@
+name: Fourier reality and real-coordinate pullback Etapa 233
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/realidade-fourier-pullback-etapa233.py'
+      - '.github/workflows/realidade-fourier-pullback-etapa233.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy
+      - run: python verificadores/realidade-fourier-pullback-etapa233.py
