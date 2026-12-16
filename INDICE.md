@@ -1,3 +1,9 @@
+## C1 — derivação variacional do coeficiente H da dobra — CI 49856680561 aprovada; H = 0,06866250048427; 36 raízes em três configurações, erro relativo máximo 1,207288×10⁻⁸ e ganho de 100,10× frente a quatro termos
+- [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-variacional-H-dobra-gamma003.md)
+- [Derivação formal](modelo/C1-derivacao-coeficiente-H-dobra-gamma003.md)
+- [Verificador variacional](verificadores/C1_derivacao_variacional_H_dobra_gamma003.py)
+- [Workflow](.github/workflows/C1-derivacao-variacional-H-dobra-gamma003.yml)
+
 ## C1 — derivação variacional do coeficiente G da dobra — CI 49846576440 aprovada; G = −0,08270241182835; 36 raízes, ganho de 38,78× no erro absoluto máximo
 - [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-variacional-G-dobra-gamma003.md)
 - [Verificador](verificadores/C1_derivacao_variacional_G_dobra_gamma003.py)
