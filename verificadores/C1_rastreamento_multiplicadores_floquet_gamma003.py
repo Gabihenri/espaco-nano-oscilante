@@ -71,6 +71,7 @@ def main():
         discriminants = []
         det_errors = []
         product_errors = []
+        determinants = []
         ambiguities = []
         swaps = 0
 
@@ -98,22 +99,22 @@ def main():
             discriminants.append(float(np.trace(matrix) ** 2 - 4.0 * determinant))
             det_errors.append(det_error)
             product_errors.append(product_error)
+            determinants.append(determinant)
             ambiguities.append(ambiguity)
 
         tracked = np.asarray(tracked)
         discriminants = np.asarray(discriminants)
         det_errors = np.asarray(det_errors)
         product_errors = np.asarray(product_errors)
+        determinants = np.asarray(determinants)
         ambiguities = np.asarray(ambiguities)
 
-        # Conjugate pairing is required for a real 2x2 monodromy matrix.
-        conjugacy_error = float(np.max(np.abs(
-            np.sort_complex(tracked[:, 0] * tracked[:, 1]) - np.sort_complex(
-                np.array([np.linalg.det(monodromy(float(eps), float(w))[0]) for w in OMEGAS])
-            )
-        )))
-        if conjugacy_error > PRODUCT_REL_TOL:
-            raise AssertionError(f"Tracked product inconsistency: {conjugacy_error:.3e}")
+        # The tracked pair must preserve the characteristic polynomial's determinant.
+        tracked_product_error = float(np.max(np.abs(
+            tracked[:, 0] * tracked[:, 1] - determinants
+        ) / np.maximum(1.0, np.abs(determinants))))
+        if tracked_product_error > PRODUCT_REL_TOL:
+            raise AssertionError(f"Tracked product inconsistency: {tracked_product_error:.3e}")
 
         # Count transitions between real-spectrum and complex-conjugate regimes.
         complex_mask = discriminants < -1e-12
@@ -140,6 +141,7 @@ def main():
             f"max_modulus_gap={max_modulus_gap:.6e}; "
             f"max_Liouville={np.max(det_errors):.3e}; "
             f"max_product_rel={np.max(product_errors):.3e}; "
+f"tracked_product_rel={tracked_product_error:.3e}; "
             f"lambda1_start={tracked[0,0].real:.9e}{tracked[0,0].imag:+.3e}i; "
             f"lambda1_end={tracked[-1,0].real:.9e}{tracked[-1,0].imag:+.3e}i; "
             f"lambda2_start={tracked[0,1].real:.9e}{tracked[0,1].imag:+.3e}i; "
