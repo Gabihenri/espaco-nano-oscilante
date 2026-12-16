@@ -1,5 +1,7 @@
 # Modelo matemático
 
+- [C1 — varredura fina do onset do segundo pico (γ = 0,03)](C1-varredura-fina-onset-segundo-pico-gamma003.md) — experimento preparado; aguarda CI.
+
 - [C1 — refinamento do limiar operacional do segundo pico (γ = 0,03)](C1-refino-limiar-segundo-pico-gamma003.md) — CI aprovada; onset operacional delimitado em (0,7120757324; 0,7120772949].
 
 - [C1 — rastreamento dos picos nas 13 amplitudes (γ = 0,03)](C1-rastreamento-picos-todas-amplitudes-gamma003.md)
