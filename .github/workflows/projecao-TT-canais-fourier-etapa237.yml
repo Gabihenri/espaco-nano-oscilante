@@ -1,0 +1,16 @@
+name: TT channel projection Etapa 237
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/projecao-TT-canais-fourier-etapa237.py'
+      - '.github/workflows/projecao-TT-canais-fourier-etapa237.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python verificadores/projecao-TT-canais-fourier-etapa237.py
