@@ -1,4 +1,4 @@
-- [C1 — refinamento espectral local da banda estreita (γ = 0,03)](C1-banda-estreita-refino-espectral-gamma003.md) — CI pendente; grade local Δω = 10⁻⁶ e três resoluções temporais.
+- [C1 — refinamento espectral local da banda estreita (γ = 0,03)](C1-banda-estreita-refino-espectral-gamma003.md) — CI 49801579192 aprovada; banda estreita positiva detectada em todas as cinco amplitudes e três resoluções, corrigindo a hipótese de onset anterior.
 - [C1 — refinamento da transição entre componentes positivas (γ = 0,03)](C1-refino-transicao-componentes-gamma003.md) — CI 49799255691 aprovada; detecção da banda estreita dependente da resolução temporal nas amplitudes intermediárias.
 - [C1 — vale entre máximos locais (γ = 0,03)](C1-vale-entre-picos-gamma003.md) — CI 49796896261 aprovada; uma componente positiva na amplitude inferior e duas nas amplitudes superiores, separadas por vale μ = −0,03.
 # Modelo matemático
