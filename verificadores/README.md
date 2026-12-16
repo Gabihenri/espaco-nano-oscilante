@@ -1,4 +1,4 @@
-- `C1_validacao_independente_dop853_gamma003.py` — compara DOP853 com produto de exponenciais matriciais e verifica o determinante de Liouville; CI pendente.
+- `C1_validacao_independente_dop853_gamma003.py` — compara DOP853 com produto de exponenciais matriciais e verifica o determinante de Liouville; CI 49802386148 aprovada após correção documentada do fator de amortecimento.
 - `C1_convergencia_banda_estreita_gamma003.py` — testa bordas, largura e máximo local com Δω = 2×10⁻⁷ e até 65536 subpassos; CI 49801939731 aprovada.
 - `C1_banda_estreita_refino_espectral_gamma003.py` — refina a banda secundária em janela local com Δω = 10⁻⁶; CI 49801579192 aprovada, detectando a banda em todas as cinco amplitudes e três resoluções.
 - `C1_refino_transicao_componentes_gamma003.py` — nove amplitudes e três resoluções temporais; CI 49799255691 aprovada, mostrando sensibilidade da banda estreita à resolução.
