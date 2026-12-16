@@ -24,3 +24,13 @@ O multiplicador h participa do cubo e de sua majorante, pois a Hessiana depende 
 
 ## Alcance
 Certificação algébrica exata no instante t=0, para o modelo e truncagem codificados. Não se estende automaticamente a outros tempos, amplitudes físicas, tríades, polarizações ou estabilidade dinâmica completa. A equivalência ADM completa versus ação cúbica permanece em aberto.
+
+
+Os majorantes usados são:
+\[
+U_p=\frac{5739}{250000},\quad
+U_q=\frac{15639}{10^6},\quad
+U_r=\frac{19911}{10^6},\quad
+U_h=\frac{393}{250000}.
+\]
+A cota inferior obtida é exatamente \(1/2\).
