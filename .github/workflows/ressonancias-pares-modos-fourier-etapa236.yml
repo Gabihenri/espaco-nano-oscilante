@@ -1,0 +1,16 @@
+name: Fourier resonance classification Etapa 236
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/ressonancias-pares-modos-fourier-etapa236.py'
+      - '.github/workflows/ressonancias-pares-modos-fourier-etapa236.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python verificadores/ressonancias-pares-modos-fourier-etapa236.py
