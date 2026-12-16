@@ -25,6 +25,7 @@
 - [17/12/2026 — Refinamento espectral local da banda estreita C1](2026-12-17-C1-banda-estreita-refino-espectral-gamma003.md) — CI 49801579192 aprovada; banda estreita detectada em toda a faixa local, revelando subamostragem na grade global.
 - [17/12/2026 — Refinamento da transição de componentes positivas em C1](2026-12-17-C1-refino-transicao-componentes-gamma003.md) — CI 49799255691 aprovada; banda estreita só concorda entre as três resoluções a partir de ε = 0,71207583005.
 - [17/12/2026 — Vale entre máximos locais em C1](2026-12-17-C1-vale-entre-picos-gamma003.md) — CI 49796896261 aprovada; uma componente na amplitude inferior e duas componentes separadas por vale negativo nas amplitudes superiores.
+- [16/12/2026 — Derivação variacional do coeficiente I da dobra C1](2026-12-16-C1-derivacao-variacional-I-dobra-gamma003.md) — CI em execução; coeficiente comum de ordem s⁶ extraído da condição de ordem s⁷, sem valor homologado.
 # Diário de pesquisa
 
 - [17/12/2026 — Auditoria do pequeno expoente do segundo pico (γ = 0,03)](2026-12-17-C1-auditoria-limiar-pos-expoente-segundo-pico-gamma003.md) — CI aprovada; seis limiares e quatro configurações, onset dependente da detectabilidade.
