@@ -673,3 +673,8 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador](verificadores/C1_picos_concorrentes_convergencia_gamma003.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-picos-concorrentes-convergencia-gamma003.md)
 - [Workflow CI](.github/workflows/C1-picos-concorrentes-convergencia-gamma003.yml)
+
+## C1 — diagnóstico ponto a ponto do discriminante e da neutralidade (γ = 0,03) — verificador/workflow adicionados; CI pendente
+- [Diário](diario_de_pesquisa/2026-12-16-C1-diagnostico-discriminante-neutralidade-gamma003.md)
+- [Verificador](verificadores/C1_diagnostico_discriminante_neutralidade_gamma003.py)
+- [Workflow](.github/workflows/C1-diagnostico-discriminante-neutralidade-gamma003.yml)
