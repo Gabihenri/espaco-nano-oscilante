@@ -1,3 +1,8 @@
+## C1 — sensibilidades locais das fronteiras neutras (γ = 0,03) — análise descritiva em cinco amplitudes; CI em andamento
+- [Diário](diario_de_pesquisa/2026-12-16-C1-sensibilidade-fronteiras-gamma003.md)
+- [Verificador](verificadores/C1_sensibilidade_fronteiras_gamma003.py)
+- [Workflow](.github/workflows/C1-sensibilidade-fronteiras-gamma003.yml)
+
 ## C1 — expansão do domínio de frequência por monodromia direta — CI 49805011829 aprovada; cinco amplitudes, uma componente interior detectada por linha
 - [Modelo](modelo/C1-expansao-dominio-frequencia-fourier-hill-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-expansao-dominio-frequencia-fourier-hill-gamma003.md)
