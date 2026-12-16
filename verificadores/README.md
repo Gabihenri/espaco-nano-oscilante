@@ -16,3 +16,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 pesos e correlações](C1_pesos_correlacoes.py): compara o número efetivo de modos para pesos desiguais e o aumento da anisotropia devido a pares correlacionados.
 
 - [C1 tensor de tensão escalar](C1_tensao_campo_escalar.py): verifica a média de fase do gradiente de um campo escalar real e sua relação com o ensemble ponderado.
+
+- [C1 fases correlacionadas](C1_fases_correlacionadas.py): compara o tensor médio analítico (B^TCB) com amostragem Monte Carlo para diferentes níveis de coerência.
