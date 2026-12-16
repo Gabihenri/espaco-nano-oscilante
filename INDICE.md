@@ -497,3 +497,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador Python](verificadores/C1_bandas_secundarias_floquet.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-bandas-secundarias-floquet.md)
 - [Workflow CI](.github/workflows/C1-bandas-secundarias-floquet.yml)
+
+
+## C1 — convergência das bandas secundárias (17/12/2026)
+- [Protocolo e critérios](modelo/C1-convergencia-bandas-secundarias.md)
+- [Verificador](verificadores/C1_convergencia_bandas_secundarias.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-convergencia-bandas-secundarias.md)
+- [Workflow CI](.github/workflows/C1-convergencia-bandas-secundarias.yml)
