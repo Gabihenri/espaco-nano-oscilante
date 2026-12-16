@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 276 — Triagem limitada da ordem de bisseção](diario_de_pesquisa/2026-12-16-etapa-276.md)
+- [Fundamento — triagem limitada da ordem de bisseção](fundamentos/triagem-limitada-ordem-bissecao-etapa276.md)
+- [Verificador — triagem das cinco ordens cíclicas](verificadores/etapa276_triagem_bissecao.py)
 - [Etapa 275 — Sensibilidade à ordem de bisseção](diario_de_pesquisa/2026-12-16-etapa-275.md)
 - [Fundamento — sensibilidade à ordem de bisseção](fundamentos/sensibilidade-ordem-bissecao-etapa275.md)
 - [Verificador — ordens de bisseção em cinco dimensões](verificadores/etapa275_ordem_bissecao.py)
