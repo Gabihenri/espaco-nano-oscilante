@@ -1,3 +1,4 @@
+- `C1_fourier_hill_expoente_gamma003.py` — determina expoente por matriz de Hill tridiagonal e compara com monodromia DOP853; CI pendente.
 - `C1_mapeamento_mathieu_monodromia.py` — compara monodromias de q, y e Mathieu sob as transformações analíticas; CI 49802907402 aprovada, erros matriciais máximos inferiores a 8×10⁻¹⁵.
 - `C1_validacao_independente_dop853_gamma003.py` — compara DOP853 com produto de exponenciais matriciais e verifica o determinante de Liouville; CI 49802386148 aprovada após correção documentada do fator de amortecimento.
 - `C1_convergencia_banda_estreita_gamma003.py` — testa bordas, largura e máximo local com Δω = 2×10⁻⁷ e até 65536 subpassos; CI 49801939731 aprovada.
