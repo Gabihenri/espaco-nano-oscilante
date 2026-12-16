@@ -218,8 +218,8 @@ def main():
         for branch in (-1,1):
             subset=[r for r in records if r[0]==config_index and r[1]==branch and r[2]>=1e-4]
             xs=np.log(np.array([r[2] for r in subset]))
-            abs_err=np.array([r[4] for r in subset])
-            rel_err=np.array([r[3] for r in subset])
+            abs_err=np.array([r[3] for r in subset])
+            rel_err=np.array([r[4] for r in subset])
             if len(subset)<6 or np.any(abs_err<=0) or np.any(rel_err<=0):
                 raise AssertionError("dados insuficientes ou erro nulo para regressão log-log")
             slope_abs=float(np.polyfit(xs,np.log(abs_err),1)[0])
@@ -227,10 +227,10 @@ def main():
             # Janelas sobrepostas: 1e-4..5.6e-4 e 2.8e-4..2e-3.
             low=[r for r in subset if r[2]<=5.6e-4]
             high=[r for r in subset if r[2]>=2.8e-4]
-            low_a=float(np.polyfit(np.log([r[2] for r in low]),np.log([r[4] for r in low]),1)[0])
-            high_a=float(np.polyfit(np.log([r[2] for r in high]),np.log([r[4] for r in high]),1)[0])
-            low_r=float(np.polyfit(np.log([r[2] for r in low]),np.log([r[3] for r in low]),1)[0])
-            high_r=float(np.polyfit(np.log([r[2] for r in high]),np.log([r[3] for r in high]),1)[0])
+            low_a=float(np.polyfit(np.log([r[2] for r in low]),np.log([r[3] for r in low]),1)[0])
+            high_a=float(np.polyfit(np.log([r[2] for r in high]),np.log([r[3] for r in high]),1)[0])
+            low_r=float(np.polyfit(np.log([r[2] for r in low]),np.log([r[4] for r in low]),1)[0])
+            high_r=float(np.polyfit(np.log([r[2] for r in high]),np.log([r[4] for r in high]),1)[0])
             fit_rows.append((slope_abs,slope_rel,low_a,high_a,low_r,high_r))
             print(f"LOGLOG config={config_index+1}; branch={branch:+d}; n={len(subset)}; "
                   f"abs_slope={slope_abs:.6f}; rel_slope={slope_rel:.6f}; "
