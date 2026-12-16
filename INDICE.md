@@ -1,3 +1,9 @@
+## C1 — derivação variacional do coeficiente I da dobra — CI em execução; termo comum \(Is^6\), extração de \([s^7]\) por sensibilidades até ordem total sete
+- [Derivação formal](modelo/C1-derivacao-coeficiente-I-dobra-gamma003.md)
+- [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-variacional-I-dobra-gamma003.md)
+- [Verificador](verificadores/C1_derivacao_variacional_I_dobra_gamma003.py)
+- [Workflow](.github/workflows/C1-derivacao-variacional-I-dobra-gamma003.yml)
+
 ## C1 — lei assintótica do resíduo da expansão de cinco termos com H — CI 49870917385 aprovada; 90 raízes, inclinações absolutas 2,927–3,069 e relativas 2,427–2,569, compatíveis com 3 e 2,5 na faixa testada
 - [Modelo e protocolo](modelo/C1-lei-assintotica-residuo-expansao-H-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-lei-assintotica-residuo-expansao-H-gamma003.md)
