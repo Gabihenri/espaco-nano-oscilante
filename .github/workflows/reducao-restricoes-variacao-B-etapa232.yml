@@ -1,0 +1,17 @@
+name: Constraint reduction and variational chain rule Etapa 232
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/reducao-restricoes-variacao-B-etapa232.py'
+      - '.github/workflows/reducao-restricoes-variacao-B-etapa232.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy
+      - run: python verificadores/reducao-restricoes-variacao-B-etapa232.py
