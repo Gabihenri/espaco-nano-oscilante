@@ -311,8 +311,107 @@ class Etapa257RobustnessTests(unittest.TestCase):
                 self.assertLessEqual(result["upper_nonpositive"],32.0)
 
 
+
+
+# Etapa 258: amplitudes independentes no espaço (Qp,Qq,Qr,hg).
+AMP_REF=(float(Q_AMPS[Qp]),float(Q_AMPS[Qq]),
+         float(Q_AMPS[Qr]),float(H_AMP))
+
+def hessian_at_independent_amplitudes(tval, multipliers=(1.0,1.0,1.0,1.0)):
+    """Multipliers independentes sobre Qp,Qq,Qr,hg; demais dados fixos."""
+    if len(multipliers)!=4:
+        raise ValueError("São necessários quatro multiplicadores (Qp,Qq,Qr,hg).")
+    bg=background_at(tval)
+    A=bg["kappa"]*bg["pd"]/(2*bg["H"])
+    W=bg["Vphi"]+bg["kappa"]*bg["V"]*bg["pd"]/bg["H"]
+    K=[bg["kappa"]*bg["a"]**2/(2*bg["H"]*float(kk)) for kk in k2]
+    qvals={Qp:AMP_REF[0]*multipliers[0],
+           Qq:AMP_REF[1]*multipliers[1],
+           Qr:AMP_REF[2]*multipliers[2]}
+    scalar_sub={a:bg["a"],H:bg["H"],kappa:bg["kappa"],pd:bg["pd"],
+                Vphi:bg["Vphi"],V:bg["V"],Vpp:bg["Vpp"],Vppp:bg["Vppp"],
+                Acoef[0]:A,Acoef[1]:A,Acoef[2]:A,**qvals}
+    Ws=sp.Matrix(Wscalar.subs(scalar_sub)).applyfunc(sp.simplify)
+    hsub={Ap:A,Aq:A,Kp:K[0],Kq:K[1],Wp:W,Wq:W,
+          m1:geo_pq["m"].subs({a:bg["a"],pd:bg["pd"]}),
+          m2:geo_qp["m"].subs({a:bg["a"],pd:bg["pd"]}),
+          g11:geo_pq["g1"].subs({a:bg["a"],H:bg["H"],kappa:bg["kappa"]}),
+          g12:geo_qp["g1"].subs({a:bg["a"],H:bg["H"],kappa:bg["kappa"]}),
+          g21:geo_pq["g2"].subs({a:bg["a"],kappa:bg["kappa"]}),
+          g22:geo_qp["g2"].subs({a:bg["a"],kappa:bg["kappa"]}),
+          b1:geo_pq["b"].subs({a:bg["a"],kappa:bg["kappa"]}),
+          b2:geo_qp["b"].subs({a:bg["a"],kappa:bg["kappa"]}),
+          pd:bg["pd"],hr:AMP_REF[3]*multipliers[3],
+          Qp:qvals[Qp],Qq:qvals[Qq]}
+    Wh=sp.Matrix(Whqq.subs(hsub)).applyfunc(sp.simplify)
+    Wf=sp.diag(bg["a"]**3,bg["a"]**3,bg["a"]**3,
+               bg["a"]**3/(16*bg["kappa"]))
+    Ws4=sp.zeros(4)
+    for ii in range(3):
+        for jj in range(3):
+            Ws4[ii,jj]=Ws[ii,jj]
+    total=(Wf+sp.Rational(1,1)/SQ2*(Ws4+Wh)).applyfunc(sp.simplify)
+    mat=numeric_matrix(total)
+    free_diag=np.array([bg["a"]**3]*3+
+                       [bg["a"]**3/(16*bg["kappa"])],dtype=float)
+    invsqrt=np.diag(1.0/np.sqrt(free_diag))
+    norm=invsqrt@mat@invsqrt
+    norm=(norm+norm.T)/2
+    return bg,mat,norm,np.linalg.eigvalsh(norm)
+
+class Etapa258IndependentAmplitudeTests(unittest.TestCase):
+    def test_nominal_vector_reproduces_stage257(self):
+        for tv in (-2,0,2):
+            _,_,_,vals=hessian_at_independent_amplitudes(tv,(1,1,1,1))
+            old=normalized_hessian_at_time(tv,1.0)[3]
+            np.testing.assert_allclose(vals,old,rtol=1e-10,atol=1e-11)
+    def test_zero_vector_is_free_identity(self):
+        for tv in (-2,0,2):
+            _,_,norm,vals=hessian_at_independent_amplitudes(tv,(0,0,0,0))
+            np.testing.assert_allclose(norm,np.eye(4),rtol=1e-11,atol=1e-11)
+            np.testing.assert_allclose(vals,np.ones(4),rtol=1e-11,atol=1e-11)
+    def test_each_independent_axis_is_finite_and_symmetric(self):
+        for axis in range(4):
+            for multiplier in (-32,-10,0,10,32):
+                vector=[0.0]*4
+                vector[axis]=float(multiplier)
+                _,mat,norm,vals=hessian_at_independent_amplitudes(0,vector)
+                self.assertTrue(np.all(np.isfinite(mat)))
+                self.assertAlmostEqual(float(np.max(np.abs(mat-mat.T))),0.0,places=10)
+                self.assertTrue(np.all(np.isfinite(vals)))
+    def test_sampled_four_dimensional_corners(self):
+        # 3^4 points at t=0; this is a finite grid, not a continuum proof.
+        for x in (-10.0,0.0,10.0):
+          for y in (-10.0,0.0,10.0):
+           for z in (-10.0,0.0,10.0):
+            for h in (-10.0,0.0,10.0):
+                _,_,_,vals=hessian_at_independent_amplitudes(0,(x,y,z,h))
+                self.assertTrue(np.all(np.isfinite(vals)),
+                    msg=f"nonfinite spectrum at {(x,y,z,h)}")
+
+
 if __name__=="__main__":
 
+
+
+    print("\nEtapa 258 — varredura por amplitude independente (t=0)")
+    print("canal, multiplicador, menor_autovalor_normalizado")
+    for axis,name in enumerate(("Qp","Qq","Qr","hg")):
+        for multiplier in (-32,-16,-8,0,8,16,32):
+            vector=[0.0]*4
+            vector[axis]=float(multiplier)
+            _,_,_,vals=hessian_at_independent_amplitudes(0,vector)
+            print(f"{name}, {multiplier}, {vals[0]:.12e}")
+    print("\nGrade 4D em t=0: multiplicadores {-10,0,10}^4")
+    corner_min=(float("inf"),None)
+    for x in (-10.0,0.0,10.0):
+      for y in (-10.0,0.0,10.0):
+       for z in (-10.0,0.0,10.0):
+        for h in (-10.0,0.0,10.0):
+            _,_,_,vals=hessian_at_independent_amplitudes(0,(x,y,z,h))
+            if vals[0]<corner_min[0]:
+                corner_min=(float(vals[0]),(x,y,z,h))
+    print("menor autovalor e vetor na grade:",corner_min)
 
     print("\nEtapa 257 — mapa conjunto tempo-amplitude")
     print("t, lambda, menor_autovalor_normalizado, maior_autovalor_normalizado")
