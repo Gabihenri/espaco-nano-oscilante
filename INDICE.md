@@ -511,3 +511,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador](verificadores/C1_bandas_secundarias_amortecidas.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-bandas-secundarias-amortecidas.md)
 - [Workflow CI](.github/workflows/C1-bandas-secundarias-amortecidas.yml)
+
+
+## C1 — mapa discreto dos limiares amortecidos (17/12/2026)
+- [Modelo e protocolo](modelo/C1-mapa-limiares-bandas-amortecidas.md)
+- [Verificador](verificadores/C1_mapa_limiares_bandas_amortecidas.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-mapa-limiares-bandas-amortecidas.md)
+- [Workflow CI](.github/workflows/C1-mapa-limiares-bandas-amortecidas.yml)
