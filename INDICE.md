@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 255 — Auditoria da dependência em polarização TT](diario_de_pesquisa/2026-12-16-etapa-255.md)
+- [Fundamento — auditoria das polarizações TT](fundamentos/auditoria-polarizacao-TT-etapa255.md)
 - [Etapa 254 — Avaliação numérica da Hessiana truncada QQQ + hQQ](diario_de_pesquisa/2026-12-16-etapa-254.md)
 - [Fundamento — avaliação da Hessiana interagente na tríade de 90°](fundamentos/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.md)
 - [Etapa 253 — Hessiana interagente na tríade QQQ + hQQ](diario_de_pesquisa/2026-12-16-etapa-253.md)
