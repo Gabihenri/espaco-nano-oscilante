@@ -1,0 +1,17 @@
+name: Temporal B functional reconstruction Etapa 230
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/funcional-temporal-B-etapa230.py'
+      - '.github/workflows/funcional-temporal-B-etapa230.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy
+      - run: python verificadores/funcional-temporal-B-etapa230.py
