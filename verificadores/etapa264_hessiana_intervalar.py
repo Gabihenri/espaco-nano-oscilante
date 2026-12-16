@@ -62,7 +62,8 @@ def hessian_interval(t0,t1,box):
         for j in range(4):
             free=bg["a"]**3 if i==j and i<3 else (bg["a"]**3/16 if i==j==3 else iv.mpf(0))
             scalar=Ws[i][j] if i<3 and j<3 else iv.mpf(0)
-            row.append(free+(scalar+Wh[i][j])/iv.sqrt(2))
+            scale=(4 if i==3 else 1)*(4 if j==3 else 1)
+            row.append(scale*(free+(scalar+Wh[i][j])/iv.sqrt(2)))
         out.append(row)
     return out
 
