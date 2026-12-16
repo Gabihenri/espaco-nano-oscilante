@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 233 — Realidade de Fourier e pullback em coordenadas reais](diario_de_pesquisa/2026-12-15-etapa-233.md)
+- [Fundamento — realidade de Fourier e variação real](fundamentos/realidade-fourier-pullback-etapa233.md)
 - [Etapa 232 — Redução pelas restrições e regra da cadeia funcional](diario_de_pesquisa/2026-12-16-etapa-232.md)
 - [Fundamento — redução das restrições e regra da cadeia](fundamentos/reducao-restricoes-regra-cadeia-B-etapa232.md)
 - [Etapa 231 — Variação independente de lapse e shift no canal B](diario_de_pesquisa/2026-12-15-etapa-231.md)
