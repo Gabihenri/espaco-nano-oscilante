@@ -100,7 +100,7 @@ Estas expressões já incorporam a derivação temporal de \(A,K,W\) e a massa e
 
 Para as tríades usadas:
 - 90°: \(p^2=4,q^2=1\), \(R_{11}=5\kappa^2a^2u^2/(16H^2)\);
-- 45°: \(p^2=4,q^2=2\), \(R_{11}=3\kappa^2a^2u^2/(32H^2)\).
+- 45°: \(p^2=4,q^2=2\), \(R_{11}=3\kappa^2a^2u^2/(16H^2)\).
 
 Se \(\kappa>0\), \(a^2>0\), \(H^2>0\), \(p^2,q^2>0\) e \(u\ne0\), então \(R_{11}>0\). As EOM de segunda ordem fixam as acelerações, mas deixam \(Q_p,Q_q,\dot Q_p,\dot Q_q\) como dados iniciais independentes. Portanto esse coeficiente não pode ser cancelado por \(R_{01},R_{10},R_{00}\) como identidade em todos os dados iniciais.
 
