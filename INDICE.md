@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 264 — Enclosure intervalar da Hessiana truncada](diario_de_pesquisa/2026-12-16-etapa-264.md)
+- [Fundamento — enclosure intervalar da Hessiana](fundamentos/enclosure-hessiana-intervalar-etapa264.md)
 - [Etapa 263 — Auditoria de consistência do fundo escalar](diario_de_pesquisa/2026-12-16-etapa-263.md)
 - [Fundamento — auditoria de consistência do fundo escalar](fundamentos/auditoria-consistencia-fundo-escalar-etapa263.md)
 - [Etapa 262 — Enclosures intervalares do fundo FLRW](diario_de_pesquisa/2026-12-16-etapa-262.md)
