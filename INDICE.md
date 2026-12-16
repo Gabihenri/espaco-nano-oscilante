@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 259 — Decomposição polinomial e cota espectral da Hessiana](diario_de_pesquisa/2026-12-16-etapa-259.md)
+- [Fundamento — decomposição polinomial da Hessiana](fundamentos/decomposicao-polinomial-hessiana-etapa259.md)
 - [Etapa 258 — Hessiana truncada com amplitudes independentes](diario_de_pesquisa/2026-12-16-etapa-258.md)
 - [Fundamento — Hessiana com amplitudes independentes](fundamentos/hessiana-amplitudes-independentes-etapa258.md)
 - [Etapa 257 — Mapa conjunto tempo–amplitude da Hessiana truncada](diario_de_pesquisa/2026-12-16-etapa-257.md)
