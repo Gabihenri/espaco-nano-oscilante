@@ -25,3 +25,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — bandas secundárias de Floquet](C1-bandas-secundarias-floquet.md)
 
 - [C1 — convergência das bandas secundárias](C1-convergencia-bandas-secundarias.md)
+
+- [C1 — bandas secundárias amortecidas](C1-bandas-secundarias-amortecidas.md)
