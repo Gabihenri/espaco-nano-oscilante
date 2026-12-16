@@ -73,3 +73,4 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 
 - [C1 convergência dos picos concorrentes](C1_picos_concorrentes_convergencia_gamma003.py): compara frequência, expoente e curvatura dos dois maiores máximos locais entre resoluções temporais.
 - `C1_rastreamento_multiplicadores_floquet_gamma003.py` — rastreia os dois multiplicadores da monodromia por associação de custo mínimo; controla Liouville, produto e transições real/complexo; CI 49812608851 aprovada.
+- `C1_diagnostico_discriminante_neutralidade_gamma003.py` — mede discriminante, módulos dos multiplicadores e brackets de μ=0 em 5×81 pontos; CI pendente.
