@@ -1,3 +1,9 @@
+## C1 — fronteira neutra amortecida por Fourier–Hill — CI pendente
+- [Modelo](modelo/C1-fronteira-neutra-fourier-hill-gamma003.md)
+- [Diário](diario_de_pesquisa/2026-12-16-C1-fronteira-neutra-fourier-hill-gamma003.md)
+- [Verificador](verificadores/C1_fronteira_neutra_fourier_hill_gamma003.py)
+- [Workflow](.github/workflows/C1-fronteira-neutra-fourier-hill-gamma003.yml)
+
 ## C1 — expoente de Floquet independente por Fourier–Hill — CI 49803511793 aprovada; discrepância máxima de 1,701×10⁻¹²
 - [Modelo](modelo/C1-fourier-hill-expoente-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-fourier-hill-expoente-gamma003.md)
