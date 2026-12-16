@@ -21,3 +21,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — convergência do limiar amortecido](C1-floquet-limiar-convergencia.md)
 
 - [C1 — mapa de estabilidade de Floquet](C1-mapa-estabilidade-floquet.md)
+
+- [C1 — bandas secundárias de Floquet](C1-bandas-secundarias-floquet.md)
