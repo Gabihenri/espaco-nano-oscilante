@@ -1,4 +1,4 @@
-name: C1 — Floquet multiplier branch tracking gamma 0.03 (validated control)
+name: C1 — Floquet multiplier branch tracking gamma 0.03 (validated control v2)
 on:
   push:
     branches: [main]
