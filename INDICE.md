@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 254 — Avaliação numérica da Hessiana truncada QQQ + hQQ](diario_de_pesquisa/2026-12-16-etapa-254.md)
+- [Fundamento — avaliação da Hessiana interagente na tríade de 90°](fundamentos/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.md)
 - [Etapa 253 — Hessiana interagente na tríade QQQ + hQQ](diario_de_pesquisa/2026-12-16-etapa-253.md)
 - [Fundamento — truncagem comum e Hessiana interagente](fundamentos/hessiana-interagente-triade-QQQ-hQQ-etapa253.md)
 - [Etapa 252 — Base quadrática comum escalar–tensorial](diario_de_pesquisa/2026-12-16-etapa-252.md)
