@@ -36,3 +36,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 convergência das bandas secundárias](C1_convergencia_bandas_secundarias.py): refinamento separado da malha espectral e temporal para ordens 3 e 4.
 
 - [C1 bandas secundárias amortecidas](C1_bandas_secundarias_amortecidas.py): testa sobrevivência das bandas Mathieu de ordens 2–4 sob amortecimento.
+
+- [C1 mapa de limiares amortecidos](C1_mapa_limiares_bandas_amortecidas.py): varredura discreta de amplitude, amortecimento e ordens 2–4.
