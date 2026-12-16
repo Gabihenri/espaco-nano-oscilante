@@ -1,4 +1,4 @@
-## C1 — validação independente DOP853 da monodromia (γ = 0,03) — CI pendente
+## C1 — validação independente DOP853 da monodromia (γ = 0,03) — CI 49802386148 aprovada; traço e expoentes concordantes
 - [Modelo](modelo/C1-validacao-independente-dop853-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-validacao-independente-dop853-gamma003.md)
 - [Verificador](verificadores/C1_validacao_independente_dop853_gamma003.py)
