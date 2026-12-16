@@ -1,3 +1,7 @@
+## C1 — diagnóstico do piso numérico do resíduo após I — CI 49892422797 em execução; compara erro da expansão com dispersão das raízes entre três configurações
+- [Verificador](verificadores/C1_diagnostico_piso_numerico_residuo_I_gamma003.py)
+- [Workflow](.github/workflows/C1-diagnostico-piso-numerico-residuo-I-gamma003.yml)
+
 ## C1 — validação log-log do resíduo após I — CI 49884584378 aprovada; diagnóstico inconclusivo, regressões sensíveis à janela
 - [Diário e auditoria](diario_de_pesquisa/2026-12-16-C1-validacao-loglog-residuo-I-gamma003.md)
 - [Verificador](verificadores/C1_validacao_loglog_residuo_I_gamma003.py)
