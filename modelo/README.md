@@ -11,3 +11,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — tensor escalar com fases correlacionadas](C1-fases-correlacionadas-tensor-escalar.md)
 
 - [C1 — média temporal e frequências](C1-media-temporal-frequencias.md)
+
+- [C1 — primeiro teste de Floquet](C1-floquet-ressonancia-parametrica.md)
