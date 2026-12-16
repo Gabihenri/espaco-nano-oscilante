@@ -1,0 +1,21 @@
+name: Explicit TT channel coefficients Etapa 245
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/canais-TT-coeficientes-explicitos-etapa245.py'
+      - '.github/workflows/canais-TT-coeficientes-explicitos-etapa245.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install sympy
+      - run: python verificadores/canais-TT-coeficientes-explicitos-etapa245.py
