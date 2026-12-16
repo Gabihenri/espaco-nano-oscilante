@@ -35,9 +35,17 @@ A implementação usa convolução polinomial truncada e verifica que a diferen�
 
 Três configurações DOP853; sensibilidades mistas até ordem total sete; seis valores de \(\delta\), dois ramos e raízes diretas. A comparação contempla expansões de quatro, cinco e seis termos.
 
-## Estado operacional
+## Execução e auditoria
 
-Foram adicionados o verificador e o workflow à branch main. As primeiras execuções falharam durante o desenvolvimento do script; foram corrigidos problemas de construção do polinômio e da agregação dos erros. A execução posterior à correção está pendente de conclusão e auditoria. Não há ainda coeficiente \(I\) homologado.
+- CI `49879205583`, job `153709928766`: `success`.
+- Commit testado: `be5897fc0259f4d25af48e8291ed5386a103ce6f`.
+- Três configurações DOP853, seis valores de δ, dois ramos: 36 raízes diretas.
+- I = 0,01911903351928; valores calculados separadamente nos ramos coincidem até as casas exibidas.
+- Deriva do ponto crítico: 8,215650×10⁻¹⁵; deriva relativa máxima dos coeficientes: 2,746692×10⁻¹³.
+- Deriva máxima das raízes: 4,796163×10⁻¹⁴; resíduo máximo de Liouville: 8,770762×10⁻¹⁵.
+- Erro absoluto máximo com cinco termos: 2,185319×10⁻¹¹; com seis termos: 2,734146×10⁻¹², redução por fator 7,992691.
+
+**Decisão:** etapa aprovada para a malha auditada.
 
 ## Critério de decisão
 
