@@ -19,3 +19,15 @@ A derivada central descritiva da largura é aproximadamente (2,1860\times10^{2})
 - **Demonstrado numericamente no intervalo amostrado:** deslocamento oposto das duas fronteiras e crescimento estrito da largura.
 - **Caracterização local:** inclinações secantes e coeficientes quadráticos descritivos.
 - **Em aberto:** extrapolação fora do intervalo, continuidade global, pontos de retorno, nascimentos ou divisões de componentes e permuta de ramos de Floquet.
+
+
+## Resultado da CI
+A execução `49810039105` foi aprovada. O log confirmou:
+- inclinações secantes da fronteira esquerda negativas e da direita positivas;
+- largura estritamente crescente nos quatro subintervalos;
+- derivada central descritiva da largura (2,186031274\times10^{2});
+- derivadas centrais das fronteiras aproximadamente (-1,093915209\times10^{2}) e (+1,092116066\times10^{2});
+- erro da identidade entre derivadas (1,411\times10^{-9});
+- resíduos máximos dos ajustes quadráticos: (1,142\times10^{-7}) para cada fronteira e (2,284\times10^{-7}) para a largura.
+
+Os resíduos do ajuste e a estreiteza do intervalo reforçam que os coeficientes de segunda derivada são apenas descritores locais, não estimativas físicas robustas de curvatura. A conclusão homologada limita-se aos sinais das inclinações secantes e à monotonicidade observada.
