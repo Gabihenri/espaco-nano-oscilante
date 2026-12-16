@@ -8,3 +8,7 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 
 - [Etapa 180 — normalização FLRW e escala comóvel](normalizacao_flrw_etapa180.py)
 - [Etapa 181 — nondimensionalização do setor Hadamard](dimensoes_hadamard_etapa181.py)
+
+## Benchmark estatístico C1
+
+- [Ensemble de isotropização estatística](ensemble_isotropizacao_C1.py): testa a lei RMS (N^{-1/2}) para direções independentes isotrópicas e um controle angularmente enviesado. A propriedade verificada é apenas do tensor direcional proxy.
