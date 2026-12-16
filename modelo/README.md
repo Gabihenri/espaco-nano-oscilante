@@ -1,5 +1,8 @@
 # Modelo matemático
 
+- [C1 — rastreamento dos picos nas 13 amplitudes (γ = 0,03)](C1-rastreamento-picos-todas-amplitudes-gamma003.md)
+- [C1 — convergência dos picos concorrentes (γ = 0,03)](C1-picos-concorrentes-convergencia-gamma003.md)
+
 Desenvolver o ansatz para uma métrica com componente oscilatória de pequena escala. O modelo deverá especificar amplitude, frequência, comprimento de onda, suporte, dependência espaço-temporal e acoplamento à geometria de fundo.
 
 A média nula da perturbação não será tomada como prova de média nula de sua contribuição às equações de campo.
