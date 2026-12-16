@@ -1,5 +1,8 @@
 # Diário de pesquisa
 
+- [17/12/2026 — Rastreamento dos picos nas 13 amplitudes (γ = 0,03)](2026-12-17-C1-rastreamento-picos-todas-amplitudes-gamma003.md)
+- [17/12/2026 — Convergência dos picos concorrentes (γ = 0,03)](2026-12-17-C1-picos-concorrentes-convergencia-gamma003.md)
+
 Registro cronológico e auditável da evolução do estudo. Cada entrada deve indicar data, pergunta, hipóteses, cálculos, referências consultadas, testes, resultados, limitações e próximos passos.
 
 Não apagar resultados negativos: corrigir entradas por adendos datados.
