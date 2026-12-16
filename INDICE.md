@@ -533,3 +533,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador](verificadores/C1_refinamento_janelas_ampliadas_bandas.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-refinamento-janelas-ampliadas-bandas.md)
 - [Workflow CI](.github/workflows/C1-refinamento-janelas-ampliadas-bandas.yml)
+
+
+## C1 — interpolação subgrade do máximo espectral (17/12/2026)
+- [Modelo e protocolo](modelo/C1-pico-interpolacao-subgrade-gamma003.md)
+- [Verificador](verificadores/C1_pico_interpolacao_subgrade_gamma003.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-pico-interpolacao-subgrade-gamma003.md)
+- [Workflow CI](.github/workflows/C1-pico-interpolacao-subgrade-gamma003.yml)
