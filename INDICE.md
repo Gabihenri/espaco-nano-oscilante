@@ -1,4 +1,4 @@
-## C1 — expansão do domínio de frequência Fourier–Hill — CI pendente
+## C1 — expansão do domínio de frequência por monodromia direta — CI 49805011829 em execução
 - [Modelo](modelo/C1-expansao-dominio-frequencia-fourier-hill-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-expansao-dominio-frequencia-fourier-hill-gamma003.md)
 - [Verificador](verificadores/C1_expansao_dominio_frequencia_fourier_hill_gamma003.py)
