@@ -1,4 +1,4 @@
-- [16/12/2026 — Fronteira neutra amortecida por Fourier–Hill](2026-12-16-C1-fronteira-neutra-fourier-hill-gamma003.md) — protocolo local criado; CI pendente.
+- [16/12/2026 — Fronteira neutra amortecida por Fourier–Hill](2026-12-16-C1-fronteira-neutra-fourier-hill-gamma003.md) — CI 49803956122 aprovada; raízes neutras confirmadas por DOP853 e Fourier–Hill.
 - [16/12/2026 — Expoente Fourier–Hill independente para C1](2026-12-16-C1-fourier-hill-expoente-gamma003.md) — CI 49803511793 aprovada; discrepância Fourier–Hill/monodromia máxima 1,701×10⁻¹².
 - [16/12/2026 — Verificação da transformação para Mathieu por monodromia](2026-12-16-C1-mapeamento-mathieu-monodromia.md) — CI 49802907402 aprovada; equivalência das três monodromias confirmada em três pares de parâmetros.
 - [17/12/2026 — Correspondência com Mathieu para C1](2026-12-17-C1-mapeamento-mathieu.md) — convenções e transformação exata registradas.
