@@ -1,7 +1,7 @@
 # Lei assintótica do resíduo da expansão de cinco termos C1
 
 **Data:** 16/12/2026  
-**CI:** 49870917385 — em execução  
+**CI:** 49870917385 — aprovada; job 153680577354; commit testado `5c52c58c6012477c93b6f76d1f6ca8be9110ddd9`  
 **Verificador:** `verificadores/C1_lei_assintotica_residuo_H_gamma003.py`
 
 ## Pergunta
