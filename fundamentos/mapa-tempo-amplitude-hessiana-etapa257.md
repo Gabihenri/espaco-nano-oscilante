@@ -33,6 +33,26 @@ A saída da CI registra a tabela completa de 30 pares \((t,\lambda)\), os extrem
 
 A conclusão quantitativa deve ser lida estritamente como mapa amostrado do modelo modal truncado, não como limite universal de amplitude.
 
+## Resultados CI
+
+Os 30 pontos da grade nominal foram positivos. O menor autovalor normalizado em \(\lambda=10\), para cada tempo, foi:
+
+| \(t\) | \(\lambda_{\min}(\widehat W)\), \(\lambda=10\) |
+|---:|---:|
+| -2 | 0.9533223 |
+| -1 | 0.8841654 |
+| 0 | 0.8201294 |
+| 1 | 0.8140969 |
+| 2 | 0.8319456 |
+
+A busca progressiva até \(\lambda=32\) não encontrou perda de positividade em nenhum dos cinco tempos. Os menores autovalores normalizados em \(\lambda=32\) foram, respectivamente:
+\[
+(0.8506314,\ 0.6293293,\ 0.4244141,\ 0.4051100,\ 0.4622258).
+\]
+A CI executou 13 testes e todos passaram. O menor valor nessa amostra ampliada foi aproximadamente \(0.40511\), em \(t=1,\lambda=32\).
+
+Esse resultado é mais forte que a grade nominal, mas continua sendo uma busca discreta e limitada a \(\lambda\leq32\). Não foi encontrada uma fronteira crítica de amplitude no domínio investigado.
+
 ## Classificação
 
 **Verificado numericamente pela CI:** positividade da Hessiana normalizada nos 30 pontos da grade \(t\in\{-2,-1,0,1,2\}\), \(\lambda\in\{0,0.5,1,2,5,10\}\); equivalência de inércia entre \(W\) e \(\widehat W\) nos casos testados; busca de primeira faixa de perda até \(\lambda=32\).
