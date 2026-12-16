@@ -1,3 +1,8 @@
+## C1 — sensibilidade implícita das fronteiras pela função de traço (γ = 0,03) — protocolo registrado; CI pendente, sem resultados homologados
+- [Diário e estado](diario_de_pesquisa/2026-12-16-C1-sensibilidade-implicita-traco-gamma003.md)
+- [Verificador](verificadores/C1_sensibilidade_implicita_traco_gamma003.py)
+- [Workflow](.github/workflows/C1-sensibilidade-implicita-traco-gamma003.yml)
+
 ## C1 — validação cruzada da neutralidade antiperiódica (γ = 0,03) — CI 49820348468 aprovada; dez raízes, conjugação matricial e condições de traço verificadas com resíduos abaixo de 8,5×10⁻¹⁵
 - [Diário](diario_de_pesquisa/2026-12-16-C1-validacao-antiperiodica-conjugacao-gamma003.md)
 - [Verificador](verificadores/C1_validacao_antiperiodica_conjugacao_gamma003.py)
