@@ -561,3 +561,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador](verificadores/C1_dominio_espectral_ampliado_gamma003.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-dominio-espectral-ampliado-gamma003.md)
 - [Workflow CI](.github/workflows/C1-dominio-espectral-ampliado-gamma003.yml)
+
+
+## C1 — convergência dos picos concorrentes (γ = 0,03)
+- [Modelo](modelo/C1-picos-concorrentes-convergencia-gamma003.md)
+- [Verificador](verificadores/C1_picos_concorrentes_convergencia_gamma003.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-picos-concorrentes-convergencia-gamma003.md)
+- [Workflow CI](.github/workflows/C1-picos-concorrentes-convergencia-gamma003.yml)
