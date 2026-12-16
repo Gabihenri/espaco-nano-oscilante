@@ -1,4 +1,9 @@
-## C1 — alcance numérico da expansão local da dobra (γ = 0,03) — protocolo registrado; CI pendente
+## C1 — extensão do alcance da expansão local da dobra (γ = 0,03) — CI pendente
+- [Diário](diario_de_pesquisa/2026-12-16-C1-extensao-alcance-expansao-dobra-gamma003.md)
+- [Verificador](verificadores/C1_extensao_alcance_expansao_dobra_gamma003.py)
+- [Workflow](.github/workflows/C1-extensao-alcance-expansao-dobra-gamma003.yml)
+
+## C1 — alcance numérico da expansão local da dobra (γ = 0,03) — CI 49831508957 aprovada; 48 raízes, erro relativo corrigido máximo 1,66834×10⁻⁵ e ganho máximo 298,8×
 - [Diário](diario_de_pesquisa/2026-12-16-C1-alcance-expansao-dobra-gamma003.md)
 - [Verificador](verificadores/C1_alcance_expansao_dobra_gamma003.py)
 - [Workflow](.github/workflows/C1-alcance-expansao-dobra-gamma003.yml)
