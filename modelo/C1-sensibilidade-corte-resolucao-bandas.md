@@ -25,3 +25,27 @@ Três amplitudes por caso são diagnóstico local e não demonstram monotonicida
 ## Limitações
 
 O cálculo continua sendo o oscilador de Mathieu amortecido com modulação prescrita. A janela espectral é finita, o propagador usa coeficiente congelado por subpasso e o critério \(\max_\Omega\mu_q>\mu_{corte}\) é operacional. Nada aqui demonstra ressonância no modelo cosmológico do Espaço Nano-Oscilante.
+
+
+## Resultados auditados — CI 49778706487
+
+A execução [49778706487](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49778706487) terminou com sucesso. A tabela resume os expoentes máximos medidos nas três amplitudes locais:
+
+| \(\gamma\) | \(\epsilon\) | \(\mu_{max}\), (3201,1024) | \(\mu_{max}\), (6401,2048) |
+|---:|---:|---:|---:|
+| 0.01 | 0.4974121094 | 2.2570×10⁻⁷ | 2.6155×10⁻⁷ |
+| 0.01 | 0.4974182129 | 5.9957×10⁻⁷ | 6.3542×10⁻⁷ |
+| 0.01 | 0.4974243164 | 9.7342×10⁻⁷ | 1.0093×10⁻⁶ |
+| 0.03 | 0.7120727539 | −5.9378×10⁻⁷ | −4.2166×10⁻⁷ |
+| 0.03 | 0.7120788574 | 1.8974×10⁻⁷ | 3.6401×10⁻⁷ |
+| 0.03 | 0.7120849609 | 9.7325×10⁻⁷ | 1.1497×10⁻⁶ |
+
+### Efeito do corte
+
+- Para \(\gamma=0.01\), o extremo superior é classificado como instável no corte \(10^{-7}\) nas duas resoluções, mas só ultrapassa \(10^{-6}\) na resolução maior; nunca ultrapassa \(10^{-5}\) nas amostras.
+- Para \(\gamma=0.03\), o ponto médio e o extremo superior são instáveis no corte \(10^{-7}\) nas duas resoluções; apenas o extremo superior cruza \(10^{-6}\) na resolução maior; nenhuma amostra cruza \(10^{-5}\).
+- Os extremos inferiores permanecem estáveis no corte \(10^{-6}\) nas duas resoluções.
+
+Os erros do determinante ficaram entre \(1.38\times10^{-14}\) e \(2.21\times10^{-14}\). O diagnóstico confirma que as ressalvas anteriores decorrem de expoentes muito próximos do corte escolhido, e não de falha do controle do determinante. A classificação perto do limiar é operacional e sensível ao valor de corte.
+
+**Conclusão restrita:** os brackets não são robustos como fronteiras físicas independentes de convenção. Devem ser apresentados como limiares definidos pelo corte \(10^{-6}\), pela janela e pela resolução declaradas. As três amplitudes não provam monotonicidade nem determinam uma fronteira contínua.
