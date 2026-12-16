@@ -85,7 +85,7 @@ def integrate_jets(eps,omega,indices=INDICES):
     y=sol(TWO_PI)
     z=z_derivatives(omega,7)
     F={}
-    for ij,n in INDEX_POS.items():
+    for ij,n in index_pos.items():
         k=4*n
         val=y[k]+y[k+3]
         if ij==(0,0):
