@@ -27,3 +27,7 @@ A detecção por mudança de sinal encontra apenas brackets visíveis na grade; 
 
 ## Próximo passo
 Executar a CI; se aprovada, registrar os brackets e refinar cada fronteira neutra individualmente. Se não houver execução automática, disparar o workflow manualmente pela interface do GitHub.
+
+
+## Adendo — correção de caso de borda
+Na revisão estática, a rotina de brackets foi explicitada para registrar zeros exatos de μ na grade como raízes isoladas, além das mudanças de sinal. Correção no commit `8601a55610af192de83ae16ab3344795cebb61a7`. A CI continua sem execução retornada pela integração; não há resultados numéricos homologados para esta etapa.
