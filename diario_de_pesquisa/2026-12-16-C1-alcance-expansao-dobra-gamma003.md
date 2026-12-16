@@ -1,7 +1,7 @@
 # Alcance numérico da expansão local da dobra C1 (γ = 0,03)
 
 **Data:** 16/12/2026  
-**Estado:** protocolo registrado; homologação pendente da CI.
+**Estado:** homologado pela CI 49831508957 (job 153540439206).
 
 ## Pergunta
 
