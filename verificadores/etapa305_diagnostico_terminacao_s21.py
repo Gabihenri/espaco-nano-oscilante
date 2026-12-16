@@ -189,3 +189,5 @@ if __name__=="__main__":
     print("Etapa 305 — diagnóstico de terminação; s=21; cinco fases; limite 10")
     run()
     unittest.main(verbosity=2)
+
+# Aciona a execução controlada da Etapa 305 após inclusão do workflow.
