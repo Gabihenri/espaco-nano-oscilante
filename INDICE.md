@@ -1,3 +1,8 @@
+## C1 — validação em precisão estendida do resíduo após I — CI 49901771561 aprovada; 12 raízes, inclinações log-log próximas de 3,5 e 3, lei assintótica ainda não provada
+- [Diário e auditoria](diario_de_pesquisa/2026-12-16-C1-validacao-precisao-estendida-residuo-I-gamma003.md)
+- [Verificador](verificadores/C1_validacao_precisao_estendida_residuo_I_gamma003.py)
+- [Workflow](.github/workflows/C1-validacao-precisao-estendida-residuo-I-gamma003.yml)
+
 ## C1 — diagnóstico do piso numérico do resíduo após I — CI 49892422797 aprovada; janela detectável a partir de δ≈5,6×10⁻⁴, inclinações próximas de 3,5 e 3, sem prova assintótica
 - [Diário e auditoria](diario_de_pesquisa/2026-12-16-C1-diagnostico-piso-numerico-residuo-I-gamma003.md)
 - [Verificador](verificadores/C1_diagnostico_piso_numerico_residuo_I_gamma003.py)
