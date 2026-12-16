@@ -1,3 +1,9 @@
+## C1 — mapa local 2D de estabilidade por Fourier–Hill — CI pendente
+- [Modelo](modelo/C1-mapa-2d-fourier-hill-gamma003.md)
+- [Diário](diario_de_pesquisa/2026-12-16-C1-mapa-2d-fourier-hill-gamma003.md)
+- [Verificador](verificadores/C1_mapa_2d_fourier_hill_gamma003.py)
+- [Workflow](.github/workflows/C1-mapa-2d-fourier-hill-gamma003.yml)
+
 ## C1 — fronteira neutra amortecida por Fourier–Hill — CI 49803956122 aprovada; largura crescente em cinco amplitudes, raízes verificadas por DOP853
 - [Modelo](modelo/C1-fronteira-neutra-fourier-hill-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-fronteira-neutra-fourier-hill-gamma003.md)
