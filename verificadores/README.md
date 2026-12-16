@@ -1,5 +1,7 @@
 # Verificadores
 
+- [C1 auditoria do pequeno expoente do segundo pico](C1_auditoria_limiar_pos_expoente_segundo_pico_gamma003.py): aumenta resolução temporal/espectral e compara seis limiares explícitos para a altura do segundo máximo.
+
 - [C1 varredura fina do onset do segundo pico](C1_varredura_fina_onset_segundo_pico_gamma003.py): refina o intervalo de amplitude em nove pontos, duas resoluções espectrais e duas temporais; detector local não certifica bifurcação contínua.
 
 - [C1 refinamento do limiar do segundo pico](C1_refino_limiar_segundo_pico_gamma003.py): varre uma faixa estreita de amplitudes em duas resoluções espectrais e duas temporais; identifica limiar operacional na grade.
