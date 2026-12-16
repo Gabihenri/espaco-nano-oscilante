@@ -1,4 +1,4 @@
-- [C1 — fronteira neutra amortecida por Fourier–Hill](C1-fronteira-neutra-fourier-hill-gamma003.md) — CI pendente; raízes locais em cinco amplitudes e truncagens N=8,12,16.
+- [C1 — fronteira neutra amortecida por Fourier–Hill](C1-fronteira-neutra-fourier-hill-gamma003.md) — CI 49803956122 aprovada; largura local cresce de 1,893×10⁻⁵ a 4,048×10⁻⁵ em cinco amplitudes.
 - [C1 — expoente de Floquet independente por Fourier–Hill](C1-fourier-hill-expoente-gamma003.md) — CI 49803511793 aprovada; expoentes Fourier–Hill concordam com monodromia em até 1,701×10⁻¹².
 - [C1 — verificação da transformação exata para Mathieu por monodromia](C1-mapeamento-mathieu-monodromia.md) — CI 49802907402 aprovada; matrizes q, y e Mathieu concordam com erros máximos inferiores a 8×10⁻¹⁵.
 - [C1 — correspondência exata com Mathieu](C1-mapeamento-mathieu.md) — transformação algébrica, parâmetros e relação dos expoentes com amortecimento.
