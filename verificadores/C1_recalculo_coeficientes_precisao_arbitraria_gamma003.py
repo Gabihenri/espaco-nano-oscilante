@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Recalcula a dobra C1 e os coeficientes C..I em precisão arbitrária.
+
+Integra simultaneamente a matriz fundamental e todas as sensibilidades
+mistas F_(i,j), i+j<=7, i<=3, em u=Omega*t. Não importa coeficientes
+truncados do cálculo anterior.
+"""
+import math
+import mpmath as mp
+
+GAMMA=mp.mpf("0.03")
+K=4*mp.pi*GAMMA
+TWO_PI=2*mp.pi
+INDICES=tuple((i,j) for total in range(8) for i in range(4)
+              for j in range(8) if i+j==total)
+INDEX_POS={ij:n for n,ij in enumerate(INDICES)}
+DEGREE=22
+TOL_BY_DPS={40:"1e-32",60:"1e-48"}
+GUESS=("0.712075729483391","0.638124856774669")
+
+def binom(n,k):
+    return math.comb(n,k)
+
+def z_derivatives(omega,order=7):
+    # Derivadas de z=exp(-K/omega), z^(j)=z*P_j(1/omega).
+    p={0:mp.mpf(1)}
+    out=[mp.exp(-K/omega)]
+    for _ in range(order):
+        q={}
+        for power,coef in p.items():
+            q[power+1]=q.get(power+1,mp.mpf(0))-power*coef
+            q[power+2]=q.get(power+2,mp.mpf(0))+K*coef
+        p=q
+        out.append(mp.exp(-K/omega)*sum(c*omega**(-k) for k,c in p.items()))
+    return out
+
+def integrate_jets(eps,omega):
+    tol=mp.mpf(TOL_BY_DPS[mp.mp.dps])
+    def rhs(u,y):
+        co=mp.cos(u)
+        # A_(a,b)=d_epsilon^a d_omega^b A; only a=0,1 are nonzero.
+        derivs={}
+        for j in range(8):
+            if j+0<=7:
+                fac=(-1)**j*mp.factorial(j)
+                derivs[(0,j)]=(
+                    mp.mpf(0), fac*omega**(-(j+1)),
+                    -(1+eps*co)*(-1)**j*mp.factorial(j+1)*omega**(-(j+2)),
+                    -2*GAMMA*fac*omega**(-(j+1)))
+            if j+1<=7:
+                derivs[(1,j)]=(
+                    mp.mpf(0),mp.mpf(0),
+                    -co*(-1)**j*mp.factorial(j+1)*omega**(-(j+2)),
+                    mp.mpf(0))
+        mats={}
+        for ij,n in INDEX_POS.items():
+            k=4*n
+            mats[ij]=(y[k],y[k+1],y[k+2],y[k+3])
+        out=[]
+        for i,j in INDICES:
+            acc=[mp.mpf(0)]*4
+            for a in range(min(i,1)+1):
+                for b in range(j+1):
+                    aa=(a,b); bb=(i-a,j-b)
+                    if aa not in derivs or bb not in mats:
+                        continue
+                    A=derivs[aa]; M=mats[bb]
+                    factor=binom(i,a)*binom(j,b)
+                    # A and M stored row-major; multiply 2x2.
+                    prod=(A[0]*M[0]+A[1]*M[2],
+                          A[0]*M[1]+A[1]*M[3],
+                          A[2]*M[0]+A[3]*M[2],
+                          A[2]*M[1]+A[3]*M[3])
+                    for k in range(4):
+                        acc[k]+=factor*prod[k]
+            out.extend(acc)
+        return tuple(out)
+    y0=[]
+    for ij in INDICES:
+        y0.extend((mp.mpf(1),mp.mpf(0),mp.mpf(0),mp.mpf(1))
+                  if ij==(0,0) else (mp.mpf(0),)*4)
+    sol=mp.odefun(rhs,mp.mpf(0),tuple(y0),tol=tol,degree=DEGREE)
+    y=sol(TWO_PI)
+    z=z_derivatives(omega,7)
+    F={}
+    for ij,n in INDEX_POS.items():
+        k=4*n
+        val=y[k]+y[k+3]
+        if ij==(0,0):
+            val+=1+z[0]
+        elif ij[0]==0:
+            val+=z[ij[1]]
+        F[ij]=val
+    det0=y[0]*y[3]-y[2]*y[1]
+    return F,abs(det0-z[0])
+
+def coeffs_from_jets(F):
+    c=mp.sqrt(-2*F[(1,0)]/F[(0,2)])
+    d=-(F[(1,1)]+F[(0,3)]*c*c/6)/F[(0,2)]
+    nE=(F[(0,2)]*d*d/2+F[(1,1)]*d+F[(2,0)]/2
+        +F[(1,2)]*c*c/2+F[(0,3)]*c*c*d/2+F[(0,4)]*c**4/24)
+    e=-nE/(F[(0,2)]*c)
+    nG=(F[(0,2)]*d*e+F[(0,3)]*(c*c*e+c*d*d)/2
+        +F[(0,4)]*c**3*d/6+F[(0,5)]*c**5/120
+        +F[(1,1)]*e+F[(1,2)]*c*d+F[(1,3)]*c**3/6
+        +F[(2,1)]*c/2)
+    g=-nG/(F[(0,2)]*c)
+    nh=(c**6*F[(0,6)]/720+c**4*d*F[(0,5)]/24+c**4*F[(1,4)]/24
+        +c**3*e*F[(0,4)]/6+c**2*d**2*F[(0,4)]/4
+        +c**2*d*F[(1,3)]/2+c**2*g*F[(0,3)]/2
+        +c**2*F[(2,2)]/4+c*d*e*F[(0,3)]+c*e*F[(1,2)]
+        +d**3*F[(0,3)]/6+d**2*F[(1,2)]/2+d*g*F[(0,2)]
+        +d*F[(2,1)]/2+e**2*F[(0,2)]/2+g*F[(1,1)]+F[(3,0)]/6)
+    h=-nh/(c*F[(0,2)])
+    # [s^7] F(e_c+s^2, Omega_c+X_0(s)); I multiplies C*F_02.
+    x=[mp.mpf(0)]*8
+    x[1],x[2],x[3],x[4],x[5]=c,d,e,g,h
+    powers=[[mp.mpf(0)]*8 for _ in range(8)]
+    powers[0][0]=1
+    for n in range(1,8):
+        for a in range(1,8):
+            for b in range(8-a):
+                powers[n][a+b]+=powers[n-1][b]*x[a]
+    nI=mp.mpf(0)
+    for (ei,oj),der in F.items():
+        if ei<=3 and 2*ei+oj<=7:
+            nI+=der/(mp.factorial(ei)*mp.factorial(oj))*powers[oj][7-2*ei]
+    i=-nI/(c*F[(0,2)])
+    return c,d,e,g,h,i
+
+def one_precision(dps):
+    mp.mp.dps=dps
+    guess=tuple(mp.mpf(x) for x in GUESS)
+    calls=0
+    def critical(eps,omega):
+        nonlocal calls
+        calls+=1
+        F,_=integrate_jets(eps,omega)
+        return F[(0,0)],F[(0,1)]
+    epsc,omegac=mp.findroot(critical,guess,tol=mp.mpf(TOL_BY_DPS[dps]),
+                            maxsteps=20,solver="mdnewton")
+    F,liouville=integrate_jets(epsc,omegac)
+    if abs(F[(0,0)])>mp.mpf(TOL_BY_DPS[dps])*100:
+        raise AssertionError("critical F residual")
+    if abs(F[(0,1)])>mp.mpf(TOL_BY_DPS[dps])*100:
+        raise AssertionError("critical F_omega residual")
+    if abs(F[(1,0)])<mp.mpf("1e-5") or abs(F[(0,2)])<mp.mpf("1e-3"):
+        raise AssertionError("fold degeneracy")
+    cs=coeffs_from_jets(F)
+    print("PRECISION dps={} integrations={} tol={}".format(dps,calls+1,TOL_BY_DPS[dps]))
+    print("CRITICAL eps={} omega={} F={} Fomega={} liouville={}".format(
+        mp.nstr(epsc,dps-5),mp.nstr(omegac,dps-5),mp.nstr(F[(0,0)],6),
+        mp.nstr(F[(0,1)],6),mp.nstr(liouville,6)))
+    for name,val in zip(("C","D","E","G","H","I"),cs):
+        print("COEFF {}={}".format(name,mp.nstr(val,dps-5)))
+    return epsc,omegac,cs,liouville
+
+def main():
+    results=[one_precision(p) for p in (40,60)]
+    a,b=results
+    drift_point=max(abs(a[0]-b[0]),abs(a[1]-b[1]))
+    drift_coeff=max(abs(x-y)/max(1,abs(y)) for x,y in zip(a[2],b[2]))
+    print("CROSS_PRECISION critical_point_drift={}".format(mp.nstr(drift_point,8)))
+    print("CROSS_PRECISION max_relative_coefficient_drift={}".format(mp.nstr(drift_coeff,8)))
+    print("LIMIT: derivação por sensibilidades em precisão arbitrária; sem aritmética intervalar, prova de convergência ou bound rigoroso.")
+    if drift_point>mp.mpf("1e-25") or drift_coeff>mp.mpf("1e-20"):
+        raise AssertionError("cross-precision drift above threshold")
+
+if __name__=="__main__":
+    main()
