@@ -1,4 +1,4 @@
-- [16/12/2026 — Termo de ordem δ^(3/2) da expansão local da dobra C1](2026-12-16-C1-termo-delta-tres-meios-dobra-gamma003.md) — estimativa assintótica de E e comparação de três ordens; CI pendente.
+- [16/12/2026 — Termo de ordem δ^(3/2) da expansão local da dobra C1](2026-12-16-C1-termo-delta-tres-meios-dobra-gamma003.md) — estimativa assintótica de E = 0,09525584305972 e comparação de três ordens; CI 49834462495 aprovada.
 - [16/12/2026 — Refinamento do limiar de precisão da expansão local da dobra C1 (γ = 0,03)](2026-12-16-C1-refino-limiar-precisao-expansao-dobra-gamma003.md) — CI 49834103052 aprovada; cruzamento do critério E₂ = 10⁻⁴ entre δ = 5,75×10⁻⁵ e 6,0×10⁻⁵.
 - [16/12/2026 — Extensão do alcance da expansão local da dobra C1 (γ = 0,03)](2026-12-16-C1-extensao-alcance-expansao-dobra-gamma003.md) — CI 49833948822 aprovada; 24 raízes até δ = 10⁻⁴; erro relativo corrigido máximo 1,6783×10⁻⁴.
 - [16/12/2026 — Alcance numérico da expansão local da dobra C1 (γ = 0,03)](2026-12-16-C1-alcance-expansao-dobra-gamma003.md) — CI 49831508957 aprovada; 48 raízes em oito amplitudes, ganho máximo 298,8× com a correção de dois termos.
