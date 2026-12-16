@@ -39,3 +39,18 @@ Em cada ponto, \(\partial_i\phi\partial_j\phi\) é um produto externo de posto u
 - **EM ABERTO:** justificativa física das hipóteses de fase e isotropia, média apropriada em FLRW e resposta métrica.
 
 A análise permanece em patch local/Minkowski (ou WKB). Não é uma solução cosmológica acoplada.
+
+
+## Auditoria CI — 16/12/2026
+
+Workflow [49772496334](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49772496334), job `153334549854`: **completed / success**. O passo de execução do verificador terminou com sucesso.
+
+Saída efetiva:
+- Ensemble do tensor de tensão médio em fase: (N=32), (N_{ef}=6.142522926), RMS (0.328664507), previsão (0.329443526), erro relativo (0.236465\%).
+- Média de fase finita: 32768 amostras, erro relativo de Frobenius entre tensor amostrado e tensor analítico (0.434601\%).
+- Anisotropia da configuração fixa após média de fase: (0.328503950).
+- Anisotropia local de posto um: (0.816496581=\sqrt{2/3}).
+
+**Conclusão:** a CI reproduziu a redução da tensão média ao tensor direcional ponderado e confirmou numericamente que a média de fase finita converge para a expressão analítica neste caso. A configuração fixa permaneceu anisotrópica após média de fase, enquanto a anisotropia local manteve o valor universal de posto um.
+
+**Alcance:** homologação restrita ao campo escalar canônico em patch local, à média de fases independentes e ao ensemble isotrópico especificado. Não demonstra fases independentes no sistema físico, FLRW autoconsistente ou backreaction.
