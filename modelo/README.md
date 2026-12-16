@@ -41,3 +41,5 @@ A média nula da perturbação não será tomada como prova de média nula de su
 - [C1 — monotonicidade local em amplitude das bandas amortecidas](C1-monotonicidade-local-amplitude-bandas.md)
 
 - [C1 — inclinação e curvatura locais das bandas amortecidas](C1-inclinacao-curvatura-local-amplitude.md)
+
+- [C1 — refinamento espectral da curvatura local (γ = 0,03)](C1-curvatura-refinamento-espectral-gamma003.md)
