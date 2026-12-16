@@ -1,0 +1,24 @@
+name: C1 — antiperiodic trace and damped-to-undamped monodromy check
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/C1_validacao_antiperiodica_conjugacao_gamma003.py"
+      - ".github/workflows/C1-validacao-antiperiodica-conjugacao-gamma003.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/C1_validacao_antiperiodica_conjugacao_gamma003.py"
+      - ".github/workflows/C1-validacao-antiperiodica-conjugacao-gamma003.yml"
+  workflow_dispatch:
+jobs:
+  antiperiodic-cross-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy scipy
+      - run: python verificadores/C1_validacao_antiperiodica_conjugacao_gamma003.py
