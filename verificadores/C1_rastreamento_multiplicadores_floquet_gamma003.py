@@ -156,7 +156,7 @@ f"tracked_product_rel={tracked_product_error:.3e}; "
         f"max_eigenvalue_product_rel={global_max_product_rel:.3e}; "
         f"min_assignment_margin={global_min_assignment_margin:.3e}"
     )
-    print("OK: both multipliers tracked with determinant and product controls.")
+    print("OK: both multipliers tracked with determinant and product controls; validated script revision.")
     print("LIMIT: local finite grid; near-degenerate labels may be ambiguous; no global branch classification.")
 
 
