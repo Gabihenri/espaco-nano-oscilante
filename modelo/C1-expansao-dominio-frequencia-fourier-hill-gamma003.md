@@ -1,24 +1,28 @@
-# C1 — expansão do domínio de frequência por Fourier–Hill (γ = 0,03)
+# C1 — expansão do domínio de frequência por monodromia direta (γ = 0,03)
 
 ## Objetivo
+Ampliar o domínio em frequência sem forçar a continuação do ramo antiperiódico real de Fourier–Hill. A primeira tentativa espectral fora da janela estreita falhou porque o autovalor selecionado tornou-se complexo; portanto, a parametrização real nu=1-i sigma não pode ser presumida válida em todo o domínio ampliado.
 
-Testar se a janela positiva local observada anteriormente permanece única quando o intervalo de frequência é ampliado substancialmente, mantendo a faixa estreita de amplitudes já auditada.
+## Método revisado
+O crescimento líquido é calculado pela matriz de monodromia do sistema amortecido:
+\[
+\dot X=A(t)X,\qquad \mu_q=\frac{1}{T}\log\rho(M(T)),\quad T=\frac{2\pi}{\Omega}.
+\]
+O determinante é verificado pela identidade de Liouville:
+\[
+\det M(T)=e^{-2\gamma T}.
+\]
 
 ## Protocolo
-
-- amplitudes: cinco valores uniformes entre 0,7120757568125 e 0,7120758544625;
-- frequências: 101 pontos uniformes em [0,6375; 0,6395], intervalo 22,2 vezes maior que o domínio anterior [0,63808; 0,63817];
-- Fourier–Hill no ramo antiperiódico, truncagens N=8,12,16;
-- refinamento das duas raízes neutras por Brent;
-- checagem DOP853 nas fronteiras;
-- controle do determinante de Liouville.
-
-A unicidade é testada apenas na grade e no ramo especificados. A busca de raízes exige que a janela positiva permaneça interior ao intervalo ampliado.
+- cinco amplitudes na faixa previamente auditada;
+- 101 frequências em [0,6375; 0,6395];
+- integração DOP853 com tolerâncias fixas;
+- contagem de componentes com mu_q>0;
+- refinamento das raízes neutras por Brent;
+- verificação do determinante e do resíduo nas raízes.
 
 ## Estado
-
-Verificador e workflow adicionados; CI pendente.
+CI pendente. A tentativa anterior 49804757735 falhou antes de produzir mapa: a seleção do autovalor Fourier–Hill tornou-se complexa fora do setor real. A falha está registrada e motivou o uso da monodromia direta.
 
 ## Limites
-
-O protocolo amplia apenas a frequência, não a amplitude. Não exclui outros ramos de Floquet nem bandas fora do intervalo [0,6375; 0,6395]. O modelo continua sendo um oscilador com modulação prescrita, não uma derivação física do Espaço Nano-Oscilante.
+A malha é finita, mantém a faixa estreita de amplitudes e não classifica todos os ramos de Floquet. A ausência de outras componentes será válida apenas no retângulo amostrado.
