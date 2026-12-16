@@ -40,15 +40,13 @@ Gamma^m_{ell j}(g)=i/4(g_ell e_mj+g_j e_mell-g_m e_ell j)h_g.
 Escreva R^i_j=Rhat^i_j(g,s)h_g chi_s. A contração de traço satisfaz
 tr Rhat(g,s)=-e_ij s_i s_j/(2a^2).
 
-O coeficiente estático gravitacional A_grav é a soma ordenada dos termos sem dot(h) da ação cúbica da Etapa 200:
-A_grav(g;r,s)=a^3/(2kappa)[4H alpha_r tr(Rhat_s)
-+2 tr(S_r Rhat_s)-2 tr(S_r)tr(Rhat_s)]chi_r chi_s,
-entendendo que o fator chi_s já está incorporado em R e em S_r contém chi_r. Equivalentemente, para evitar ambiguidade de fatores, a expressão de canal é
+O coeficiente estático gravitacional é obtido diretamente dos três termos sem dot(h) da ação cúbica da Etapa 200. Para o canal ordenado:
 A_grav(g;r,s)=a^3/(2kappa)[4H alpha_r tr(R(g,s))
 +2 tr(S(r)R(g,s))-2 tr(S(r))tr(R(g,s))]/h_g.
+Aqui S(r) já contém chi_r e R(g,s) já contém h_g chi_s; a divisão por h_g extrai o coeficiente que multiplica h_g. A soma sobre r,s percorre todos os canais ordenados, sem multiplicidade adicional.
 
 O vértice matéria–shift dá
-A_shift(g;r,s)=-a phidot e_ij(g)r_i s_j Q_r chi_s.
+A_shift(g;r,s)=-(a phidot/2)e_ij(g)r_i s_j Q_r chi_s. O fator 1/2 vem de gamma_ij=e_ij h_g/2; o sinal negativo vem de i^2=-1.
 O coeficiente temporal é mantido exatamente como estabelecido na Etapa 231:
 B(g;r,s)=-a/(4kappa)e_ij(g)s_i s_j alpha_r chi_s.
 A contribuição variacional tensorial completa deste setor é, portanto,
