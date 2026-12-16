@@ -1,0 +1,26 @@
+name: Etapa 268 independent Arb interval audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/etapa268_auditoria_arb.py"
+      - "verificadores/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.py"
+      - ".github/workflows/etapa268.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/etapa268_auditoria_arb.py"
+      - "verificadores/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.py"
+      - ".github/workflows/etapa268.yml"
+  workflow_dispatch:
+jobs:
+  independent-arb-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "python-flint==0.9.0" sympy
+      - run: cd verificadores && python etapa268_auditoria_arb.py
