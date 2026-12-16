@@ -28,3 +28,27 @@ Após verificar a convergência temporal e a localização dos picos secundário
 - Determinante da monodromia transformada verificado contra 1.
 
 **Estado:** aguardando CI; resultados serão inseridos após auditoria dos logs.
+
+
+## Auditoria da CI — execução 49775777722
+
+Job `153345887628`: **completed / success**. Todos os passos passaram; os logs foram extraídos.
+
+### Resultado observado
+
+Para \(\epsilon=0.20\), nenhuma instabilidade amortecida foi detectada nas ordens 2, 3 e 4 para \(\gamma=0.01,0.03,0.05\).
+
+Para \(\epsilon=0.30\):
+- \(\gamma=0.01\): ordem 2 instável, com \(\mu_{q,max}=0.001275804\) e intervalo amostrado [0.98735, 0.99755]; ordens 3 e 4 estáveis na janela.
+- \(\gamma=0.03\) e \(0.05\): ordens 2, 3 e 4 estáveis nas janelas examinadas.
+
+Todos os determinantes da monodromia transformada ficaram a menos de \(1.6\times10^{-14}\) de 1.
+
+### Interpretação limitada
+
+Os dados sustentam supressão das bandas secundárias testadas pelo amortecimento. Não demonstram que a ordem 2 seja universalmente a última a sobreviver, nem localizam limiares contínuos. A busca foi feita em janelas finitas e em duas amplitudes.
+
+**Homologado:** cálculo de \(\mu_q\), estabilidade/instabilidade nas grades e verificação do determinante.  
+**Em aberto:** curvas limiares \(\epsilon_c(\gamma,n)\), convergência das fronteiras e comportamento fora das janelas.
+
+As execuções 49758739426 e 49758757994 da antiga Etapa 308 terminaram como canceladas. Não há resultados homologáveis delas.
