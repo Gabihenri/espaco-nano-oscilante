@@ -45,3 +45,5 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Assíntota ultravioleta da média de fase Hadamard](assintotica-ultravioleta-media-fase-hadamard.md)
 - [Normalização do fator de escala e significado físico de $k_c$](normalizacao-fator-escala-kc-si.md)
 - [Auditoria dimensional do setor Hadamard em FLRW — Etapa 181](auditoria-dimensional-hadamard-flrw.md)
+
+- [Padrões, escalas e conjecturas físicas derivadas dos resultados homologados — 16/12/2026](padroes-escalas-conjecturas-fisicas-2026-12-16.md)
