@@ -82,6 +82,21 @@ class Etapa264IntervalHessianTests(unittest.TestCase):
                 target=1 if i==j else 0
                 self.assertTrue(bool(mat[i][j].a<=target))
                 self.assertTrue(bool(mat[i][j].b>=target))
+    def test_enclosure_contains_independent_point_evaluations(self):
+        box=(-1,1,-1,1,-1,1,-1,1)
+        enclosure=hessian_interval(-0.01,0.01,box)
+        for tval,amps in ((-0.005,(0.5,-0.3,0.7,-0.8)),
+                          (0.0,(-1.0,1.0,-0.5,0.25)),
+                          (0.007,(0.2,0.4,-0.9,0.6))):
+            _,raw,_,_=model.hessian_at_independent_amplitudes(tval,amps)
+            scales=(1.0,1.0,1.0,4.0)
+            for i in range(4):
+                for j in range(4):
+                    point=iv.mpf(str(float(raw[i,j])*scales[i]*scales[j]))
+                    self.assertTrue(bool(enclosure[i][j].a<=point),
+                                    (tval,amps,i,j,enclosure[i][j],point))
+                    self.assertTrue(bool(enclosure[i][j].b>=point),
+                                    (tval,amps,i,j,enclosure[i][j],point))
     def test_matrix_entries_are_ordered_intervals(self):
         mat=hessian_interval(-1,1,(-2,2,-2,2,-2,2,-2,2))
         for row in mat:
