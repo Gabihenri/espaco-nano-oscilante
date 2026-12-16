@@ -75,7 +75,23 @@ class Etapa279AdaptiveTests(unittest.TestCase):
         for coordinate in range(5):
             children=split_candidate(Fraction(-1),Fraction(1),box,coordinate)
             self.assertEqual(len(children),2)
-            self.assertEqual(score_split(children),score_split(children))
+            (a0,b0,box0),(a1,b1,box1)=children
+            if coordinate == 0:
+                self.assertEqual((a0,b0,a1,b1),
+                                 (Fraction(-1),Fraction(0),Fraction(0),Fraction(1)))
+                self.assertEqual(box0,box)
+                self.assertEqual(box1,box)
+            else:
+                self.assertEqual((a0,b0),(Fraction(-1),Fraction(1)))
+                self.assertEqual((a1,b1),(Fraction(-1),Fraction(1)))
+                dim=2*(coordinate-1)
+                self.assertEqual(box0[:dim],box[:dim])
+                self.assertEqual(box0[dim],box[dim])
+                self.assertEqual(box0[dim+1],box1[dim])
+                self.assertEqual(box1[dim+1],box[dim+1])
+                self.assertEqual(box0[dim+2:],box[dim+2:])
+                self.assertEqual(box1[:dim],box[:dim])
+                self.assertEqual(box1[dim+2:],box[dim+2:])
 
     def test_time_split_preserves_amplitudes(self):
         box=tuple(Fraction(v) for v in (-12,12)*4)
