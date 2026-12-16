@@ -39,7 +39,7 @@ class Stage244Tests(unittest.TestCase):
         hdot=sp.symbols("hdot")
         L0=(self.m*self.Qp*chiq+self.g1*alpha*chiq
             +self.g2*chip*chiq+self.b*alpha*chiq*hdot)
-        Ealpha=sp.diff(L0,alpha).subs({alpha:self.alpha,chip:self.chip,chiq:self.chiq})
+        Ealpha=sp.diff(L0,alpha).subs({alpha:self.alpha,chip:self.chip,chiq:self.chiq,hdot:self.hdot})
         Echip=sp.diff(L0,chip).subs({alpha:self.alpha,chip:self.chip,chiq:self.chiq})
         direct=sp.diff(L0,self.Qp).subs({alpha:self.alpha,chip:self.chip,chiq:self.chiq})
         pullback=(direct+self.Ap*Ealpha
