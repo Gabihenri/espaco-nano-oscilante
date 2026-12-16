@@ -1,0 +1,32 @@
+name: Etapa 290 escala intermediaria s18
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/etapa290_escala18_fase3.py"
+      - "verificadores/etapa283_fase_ciclica.py"
+      - "verificadores/etapa279_bissecao_adaptativa.py"
+      - "verificadores/etapa275_ordem_bissecao.py"
+      - "verificadores/etapa268_auditoria_arb.py"
+      - ".github/workflows/etapa290.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/etapa290_escala18_fase3.py"
+      - "verificadores/etapa283_fase_ciclica.py"
+      - "verificadores/etapa279_bissecao_adaptativa.py"
+      - "verificadores/etapa275_ordem_bissecao.py"
+      - "verificadores/etapa268_auditoria_arb.py"
+      - ".github/workflows/etapa290.yml"
+  workflow_dispatch:
+jobs:
+  scale18-phase3-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "python-flint==0.9.0" sympy numpy
+      - run: cd verificadores && python etapa290_escala18_fase3.py
