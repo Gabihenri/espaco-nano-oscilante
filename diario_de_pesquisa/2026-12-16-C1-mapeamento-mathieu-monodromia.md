@@ -1,12 +1,27 @@
-# Diário — verificação da transformação para Mathieu por monodromia
+# Diário — resultado da verificação da transformação para Mathieu por monodromia
 
-**Data:** 16/12/2026
+**Data:** 16/12/2026  
+**CI:** [49802907402](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49802907402) — aprovada.
 
-Foi criado um teste de três vias: integração direta do oscilador amortecido (q(t)), integração da variável desamortecida (y(t)) e integração da equação padrão de Mathieu em (z=\Omega t/2). O teste compara as matrizes fundamentais completas sob as transformações de similaridade, além dos determinantes de Liouville.
+## Resultado
 
-O objetivo é detectar erros de convenção, escala temporal ou fator de amortecimento que poderiam passar despercebidos em uma comparação apenas de expoentes.
+O teste de três vias integrou o oscilador amortecido (q(t)), a variável transformada (y(t)) e a equação padrão de Mathieu (Y(z)). As matrizes fundamentais completas concordaram sob as transformações analíticas.
 
-**Estado:** verificador e workflow adicionados; CI pendente.
+| Caso | erro máx. em M_y | erro máx. em M_q |
+|---|---:|---:|
+| ε=0,7120757568125; Ω=0,6381155 | 7,550×10⁻¹⁵ | 3,331×10⁻¹⁵ |
+| ε=0,7120758056375; Ω=0,63812485 | 4,718×10⁻¹⁵ | 5,690×10⁻¹⁵ |
+| ε=0,7120758544625; Ω=0,6381345 | 4,663×10⁻¹⁵ | 3,442×10⁻¹⁵ |
+
+A maior discrepância dos traços amortecidos foi 3,553×10⁻¹⁵. Os determinantes obedeceram às identidades de Liouville, com erros máximos da ordem de 10⁻¹⁵.
+
+## Interpretação
+
+A correspondência algébrica para Mathieu e a convenção (Q=-2ε/Ω²) foram verificadas numericamente nas três amostras. A etapa audita a equivalência entre representações, mas não é uma solução espectral independente nem uma derivação física da modulação.
+
+## Próximo passo
+
+Obter os expoentes por uma formulação espectral de Hill ou por características de Mathieu, independente da integração temporal, e comparar com o limiar de amortecimento.
 
 - [Derivação](../modelo/C1-mapeamento-mathieu.md)
 - [Protocolo e resultados](../modelo/C1-mapeamento-mathieu-monodromia.md)
