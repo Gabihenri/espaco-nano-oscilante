@@ -1,11 +1,12 @@
-# Diário — expansão do domínio de frequência C1
+# Diário — expansão de frequência: correção metodológica
 
 **Data:** 16/12/2026
 
-Após a homologação do mapa 9×37, foi planejada uma expansão de frequência para [0,6375; 0,6395], cerca de 22 vezes o intervalo anterior. Cinco amplitudes representativas serão mantidas para isolar o efeito da ampliação em Ω. A auditoria verifica componentes positivas, raízes neutras, estabilidade entre truncagens N=8,12,16 e concordância com DOP853.
+A primeira expansão espectral Fourier–Hill falhou na CI [49804757735](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49804757735). O autovalor de Hill selecionado tornou-se complexo em pontos externos à janela estreita, tornando inválido forçar ali a parametrização real nu=1-i sigma. A falha não foi apagada.
 
-**Estado:** verificador e workflow adicionados; CI pendente.
+A estratégia foi corrigida: o crescimento líquido será calculado pela matriz de monodromia amortecida integrada diretamente, usando o raio espectral dos multiplicadores. Isso evita presumir que o ramo antiperiódico real continue válido fora do domínio em que foi auditado. A identidade de Liouville permanece como controle.
 
-- [Modelo e protocolo](../modelo/C1-expansao-dominio-frequencia-fourier-hill-gamma003.md)
-- [Mapa anterior](../modelo/C1-mapa-2d-fourier-hill-gamma003.md)
+**Estado:** verificador revisado e CI pendente.
+
+- [Modelo revisado](../modelo/C1-expansao-dominio-frequencia-fourier-hill-gamma003.md)
 - [Verificador](../verificadores/C1_expansao_dominio_frequencia_fourier_hill_gamma003.py)
