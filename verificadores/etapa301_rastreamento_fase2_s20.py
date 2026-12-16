@@ -159,3 +159,5 @@ if __name__=="__main__":
     print("Etapa 301 — rastreamento da árvore adaptativa; s=20; fase 2; limite 10")
     run()
     unittest.main(verbosity=2)
+
+# Execução acionada por commit posterior à inclusão do workflow Etapa 301.
