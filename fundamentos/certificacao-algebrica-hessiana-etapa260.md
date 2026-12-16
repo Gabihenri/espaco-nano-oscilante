@@ -16,7 +16,7 @@ Com multiplicadores independentes x,y,z,h:
 A dependência linear em h é mantida; a ausência de termos cruzados e de grau dois ou superior é verificada por derivadas simbólicas exatas do modelo. O coeficiente tensorial inclui entrada simétrica não nula de valor \(-1/900\).
 
 ## Certificado racional
-Para cada \(A_i\), calcula-se exatamente \(s_i=\sum_{m,n}(A_i)_{mn}^2\) e constrói-se um racional \(U_i>0\) com a verificação exata \(U_i^2-s_i\geq0\). Definindo \(C=U_p+U_q+U_r\) e \(r=1/(2C)\), no cubo \(|x|,|y|,|z|\leq r\):
+Para cada \(A_i\), calcula-se exatamente \(s_i=\sum_{m,n}(A_i)_{mn}^2\) e constrói-se um racional \(U_i>0\) com a verificação exata \(U_i^2-s_i\geq0\). Definindo \\(C=U_p+U_q+U_r+U_h=30039/500000\\) e \\(r=1/(2C)=250000/30039\\), no cubo \\(|x|,|y|,|z|,|h|\\leq r\\):
 \[
 \lambda_{\min}(\widehat W)\geq1-rC=\frac12.
 \]
