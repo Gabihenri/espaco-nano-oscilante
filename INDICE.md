@@ -1,4 +1,4 @@
-## C1 — refinamento espectral local da banda estreita (γ = 0,03) — CI pendente
+## C1 — refinamento espectral local da banda estreita (γ = 0,03) — CI 49801579192 aprovada; banda persistente na faixa local, com correção da interpretação de onset por subamostragem global
 - [Modelo](modelo/C1-banda-estreita-refino-espectral-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-banda-estreita-refino-espectral-gamma003.md)
 - [Verificador](verificadores/C1_banda_estreita_refino_espectral_gamma003.py)
