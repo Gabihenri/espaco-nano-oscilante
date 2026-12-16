@@ -20,6 +20,42 @@ Este procedimento **não** constitui ainda uma derivação analítica de \(E\) p
 
 A validação compara aproximações de um, dois e três termos em seis amplitudes até \(10^{-4}\), dois ramos, com resíduos de \(F\) e identidade de Liouville.
 
+
+## Resultados homologados — CI 49834462495
+
+A execução aprovou o verificador no commit de workflow `90dc21e2bc100b8a722aa5af3ae5fc0e86b7b371` (job `153550970118`).
+
+### Estimativa do coeficiente
+
+Três configurações DOP853 forneceram:
+- configuração 1: \(E=9,525885120124\times10^{-2}\);
+- configuração 2: \(E=9,525490475395\times10^{-2}\);
+- configuração 3: \(E=9,525584305972\times10^{-2}\).
+
+Adota-se provisoriamente a estimativa da configuração mais estrita:
+\[
+\boxed{E_{\rm assint}=0,09525584305972.}
+\]
+A dispersão relativa máxima entre as três estimativas foi \(3,158\times10^{-5}\). O ajuste também estimou \(G\) e \(H\), mas estes são parâmetros auxiliares e não foram promovidos a coeficientes homologados da série.
+
+### Comparação das expansões
+
+Foram avaliadas seis amplitudes, dois ramos e três configurações (36 raízes):
+- erro absoluto máximo da expansão de dois termos: \(9,608344\times10^{-8}\);
+- erro absoluto máximo da expansão de três termos: \(8,275994\times10^{-10}\);
+- ganho no erro absoluto máximo: fator \(116,099\);
+- erro relativo máximo normalizado pelo semilargura: dois termos \(1,678274\times10^{-4}\), três termos \(1,445555\times10^{-6}\);
+- dispersão máxima das raízes entre configurações: \(2,642331\times10^{-14}\);
+- erro máximo de Liouville: \(4,552\times10^{-15}\).
+
+Em toda a faixa testada até \(\delta=10^{-4}\), a expansão de três termos reduziu substancialmente o erro. Em particular, no maior valor testado, o erro relativo máximo caiu de aproximadamente \(1,68\times10^{-4}\) para \(1,45\times10^{-6}\).
+
+### Interpretação e limites
+
+O termo \(E\delta^{3/2}\) é empiricamente consistente e melhora a aproximação em cerca de 116 vezes na métrica de erro absoluto máximo desta amostra. A estabilidade entre tolerâncias sustenta a robustez numérica do ajuste, mas **não** transforma \(E\) em derivada analítica exata: ainda falta derivar a expressão de \(E\) por expansão de Taylor completa de \(F\) ou por sensibilidades variacionais de ordem suficiente.
+
+A faixa até \(10^{-4}\) é uma faixa testada, não raio de convergência. O resultado permanece restrito ao modelo C1 com amortecimento \(\gamma=0,03\), sem inferência direta sobre FLRW ou equivalência ADM.
+
 ## Limites
 
 O ajuste depende da janela assintótica, da precisão das raízes e da forma de truncagem. A estabilidade entre tolerâncias é necessária, mas não substitui uma derivação analítica independente nem fornece raio rigoroso de convergência ou completude global.
