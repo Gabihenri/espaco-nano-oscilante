@@ -13,6 +13,8 @@ Vdot = sp.diff(V, t)
 Vphi_from_chain = sp.simplify(Vdot / pd)
 pdot = sp.diff(pd, t)
 kg_residual = sp.simplify(pdot + 3 * H * pd + Vphi_from_chain)
+Vpp = sp.Rational(8, 5) * (1 - 2 * th**2) + sp.Rational(9, 10) * th
+Vppp_from_chain = sp.simplify(sp.diff(Vpp, t) / pd)
 
 class Etapa263ConsistencyTests(unittest.TestCase):
     def test_potential_derivative_matches_klein_gordon(self):
@@ -20,6 +22,10 @@ class Etapa263ConsistencyTests(unittest.TestCase):
     def test_reference_value_of_vphi_is_not_zero(self):
         exact = sp.simplify(Vphi_from_chain.subs(t, 0))
         self.assertEqual(exact, -sp.Rational(9, 10) * sp.sqrt(sp.Rational(2, 5)))
+        self.assertNotEqual(exact, 0)
+    def test_third_potential_derivative_reference_is_not_zero(self):
+        exact = sp.simplify(Vppp_from_chain.subs(t, 0))
+        self.assertEqual(exact, sp.Rational(9, 10) / sp.sqrt(sp.Rational(2, 5)))
         self.assertNotEqual(exact, 0)
     def test_potential_and_hubble_reference_values(self):
         self.assertEqual(H.subs(t, 0), sp.Rational(3, 10))
