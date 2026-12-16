@@ -175,6 +175,15 @@ class Etapa268ArbIndependentTests(unittest.TestCase):
                 failures.append((str(left), str(right), [v.str(18) for v in bounds]))
         self.assertFalse(failures, failures)
 
+    def test_four_cell_refinement_is_fully_certified(self):
+        results = [certify_cell(a, b, AMPLITUDES) for a, b in partition(-1, 1, 4)]
+        self.assertTrue(all(ok for ok, _ in results),
+                        [[v.str(18) for v in bounds] for ok, bounds in results if not ok])
+
+    def test_two_cell_refinement_remains_inconclusive(self):
+        results = [certify_cell(a, b, AMPLITUDES) for a, b in partition(-1, 1, 2)]
+        self.assertFalse(all(ok for ok, _ in results))
+
     def test_single_unsplit_cell_is_not_claimed_certified(self):
         ok, bounds = certify_cell(-1, 1, AMPLITUDES)
         self.assertFalse(ok, [v.str(18) for v in bounds])
