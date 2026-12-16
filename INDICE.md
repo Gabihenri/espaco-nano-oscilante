@@ -412,3 +412,11 @@ Testes simbólicos e numéricos de consistência, limites, dimensões, conserva�
 5. Estabelecer o limite FLRW e confrontar a Lei de Hubble.
 6. Fazer auditoria bibliográfica.
 7. Só então estudar consequências locais e previsões quantitativas.
+
+
+## Investigação física transversal — 16/12/2026
+- [Padrões, escalas e conjecturas físicas derivadas](fundamentos/padroes-escalas-conjecturas-fisicas-2026-12-16.md)
+- [Literatura-escudo: Isaacson, backreaction, gravidade emergente, espuma de Wheeler e Casimir](literatura/literatura-escudo-espaco-nano-oscilante.md)
+- [Diário — investigação física derivada dos resultados homologados](diario_de_pesquisa/2026-12-16-investigacao-fisica-derivada.md)
+
+Esta investigação não é uma homologação da Etapa 308 e não altera as pendências das Etapas 178 e 179.
