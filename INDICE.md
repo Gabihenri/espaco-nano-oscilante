@@ -1,3 +1,8 @@
+## C1 — derivação variacional do coeficiente G da dobra — CI 49846576440 aprovada; G = −0,08270241182835; 36 raízes, ganho de 38,78× no erro absoluto máximo
+- [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-variacional-G-dobra-gamma003.md)
+- [Verificador](verificadores/C1_derivacao_variacional_G_dobra_gamma003.py)
+- [Workflow](.github/workflows/C1-derivacao-variacional-G-dobra-gamma003.yml)
+
 ## C1 — derivação simbólica do coeficiente G — CI 49845066493 aprovada; fórmula comum aos dois ramos validada simbolicamente; derivação numérica pendente
 - [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-simbolica-G-dobra-gamma003.md)
 - [Derivação](modelo/C1-derivacao-coeficiente-G-dobra-gamma003.md)
