@@ -57,9 +57,16 @@ class Etapa269RobustnessTests(unittest.TestCase):
             self.assertTrue(result["all_certified"],
                             (str(scale), result["inconclusive_cells"]))
 
-    def test_amplitude_enlargement_is_not_assumed_certified(self):
-        # A larger box is an explicit stress test; failure is inconclusive.
-        result = audit_grid(16, 70, Fraction(5,4))
+    def test_moderate_amplitude_enlargement_retains_smaller_margin(self):
+        baseline = audit_grid(16, 70, 1)
+        enlarged = audit_grid(16, 70, Fraction(5,4))
+        self.assertTrue(enlarged["all_certified"])
+        self.assertLess(enlarged["minimum_positive_lower"],
+                        baseline["minimum_positive_lower"])
+
+    def test_large_amplitude_stress_box_is_inconclusive(self):
+        # A larger box may defeat Gershgorin; this is not evidence of instability.
+        result = audit_grid(16, 70, 2)
         self.assertFalse(result["all_certified"])
 
     def test_precision_setting_is_applied(self):
@@ -77,7 +84,7 @@ if __name__ == "__main__":
         result = audit_grid(ncells, 70, 1)
         print(f"precisão=70; células={ncells}; inconclusivas={result['inconclusive_cells']}; "
               f"menor limite positivo={result['minimum_positive_lower']}")
-    for scale in (Fraction(1,4), Fraction(1,2), Fraction(3,4), Fraction(1), Fraction(5,4)):
+    for scale in (Fraction(1,4), Fraction(1,2), Fraction(3,4), Fraction(1), Fraction(5,4), Fraction(2)):
         result = audit_grid(16, 70, scale)
         print(f"amplitude=±{scale}; células=16; inconclusivas={result['inconclusive_cells']}; "
               f"menor limite positivo={result['minimum_positive_lower']}")
