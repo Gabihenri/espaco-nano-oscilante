@@ -36,6 +36,25 @@ A grade 4D é uma amostragem finita; não é uma otimização global nem uma pro
 
 A CI imprime os menores autovalores das quatro varreduras axiais e o menor autovalor encontrado na grade 4D, acompanhado do vetor \(\boldsymbol\mu\) correspondente. Os valores numéricos definitivos devem ser lidos do log da execução indicada no diário, não inferidos apenas da aprovação dos testes.
 
+## Resultados numéricos da primeira execução
+
+As quatro varreduras axiais em \(t=0\) permaneceram positivas em todos os sete valores testados. O menor autovalor nos extremos \(\mu_i=\pm32\) foi:
+
+| Canal variado | Menor autovalor em \(|\mu_i|=32\) |
+|---|---:|
+| \(Q_p\) | 0.4805697 |
+| \(Q_q\) | 0.6461374 |
+| \(Q_r\) | 0.5494737 |
+| \(h_g\) | 0.9644444 |
+
+Na grade cartesiana de 81 pontos \(\{-10,0,10\}^4\), o menor autovalor observado foi
+\[
+\lambda_{\min}=0.7195808672
+\]
+no vetor \(\boldsymbol\mu=(-10,-10,-10,-10)\). A execução inicial aprovou 17 testes. O teste da grade foi então fortalecido para exigir positividade, não apenas finitude, em cada um dos 81 pontos; a CI subsequente verifica essa condição reforçada.
+
+Esses números são evidência amostrada. A grade axial e os 81 pontos não cobrem o hipercubo contínuo nem amplitudes fora dos intervalos considerados.
+
 ## Classificação
 
 **Testes estruturais:** recuperação do caso nominal da Etapa 257; limite livre normalizado igual à identidade; finitude e simetria da matriz nas varreduras axiais; finitude dos espectros nos 81 pontos da grade.
