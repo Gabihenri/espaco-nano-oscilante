@@ -8,7 +8,7 @@ on:
       - "verificadores/etapa279_bissecao_adaptativa.py"
       - "verificadores/etapa275_ordem_bissecao.py"
       - "verificadores/etapa268_auditoria_arb.py"
-      - ".github/workflows/etapa303.yml"
+      - ".github/workflows/etapa304.yml"
   pull_request:
     branches: [main]
     paths:
@@ -17,7 +17,7 @@ on:
       - "verificadores/etapa279_bissecao_adaptativa.py"
       - "verificadores/etapa275_ordem_bissecao.py"
       - "verificadores/etapa268_auditoria_arb.py"
-      - ".github/workflows/etapa303.yml"
+      - ".github/workflows/etapa304.yml"
   workflow_dispatch:
 jobs:
   trace-scale-21:
