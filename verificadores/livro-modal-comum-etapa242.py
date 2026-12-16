@@ -53,7 +53,7 @@ class Stage242Tests(unittest.TestCase):
     def test_B_from_action_matches_stage231(self):
         # S_i^j=s_i s_j chi/a^2; T_i^j=e_i^j dot(h)/4.
         # B coefficient from (a^3/2kappa)*[-2 alpha tr(TS)].
-        e_ss=(self.e.multiply_elementwise(self.q*self.q.T)).sum()
+        e_ss=sum(self.e[i,j]*self.q[i]*self.q[j] for i in range(3) for j in range(3))
         B_action=sp.simplify(self.a**3/(2*self.kappa)*(-2*self.alpha*e_ss*self.chi/(4*self.a**2)))
         B_stage231=-self.a*e_ss*self.alpha*self.chi/(4*self.kappa)
         self.assertEqual(sp.simplify(B_action-B_stage231),0)
@@ -61,7 +61,7 @@ class Stage242Tests(unittest.TestCase):
     def test_geometric_kernels_project_tt(self):
         # Ordered Lie kernel from Etapa 204.
         Ep=sp.Matrix(3,3,lambda i,j:self.p[i]*self.p[j]*self.chi-self.a**2*self.H*self.alpha*(1 if i==j else 0))
-        Eq=sp.Matrix(3,3,lambda i,j:self.q[i]*self.q[j]*self.chi-self.a**2*self.H*self.alpha*(i==j))
+        Eq=sp.Matrix(3,3,lambda i,j:self.q[i]*self.q[j]*self.chi-self.a**2*self.H*self.alpha*(1 if i==j else 0))
         dot=self.p.dot(self.q)
         L=sp.zeros(3)
         for i in range(3):
