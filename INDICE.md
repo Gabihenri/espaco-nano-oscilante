@@ -1,3 +1,8 @@
+## C1 — expansão de ordem superior da dobra (γ = 0,03) — verificador registrado; CI pendente
+- [Diário e protocolo](diario_de_pesquisa/2026-12-16-C1-expansao-ordem-superior-dobra-gamma003.md)
+- [Verificador](verificadores/C1_expansao_ordem_superior_dobra_gamma003.py)
+- [Workflow](.github/workflows/C1-expansao-ordem-superior-dobra-gamma003.yml)
+
 ## C1 — teste direto de dobra não degenerada pela função de traço (γ = 0,03) — CI 49825253192 aprovada; ponto crítico estável em três configurações, forma normal com erro relativo máximo 1,991×10⁻⁷\n- [Diário e estado](diario_de_pesquisa/2026-12-16-C1-dobra-direta-traco-gamma003.md)\n- [Verificador](verificadores/C1_dobra_direta_traco_gamma003.py)\n- [Workflow](.github/workflows/C1-dobra-direta-traco-gamma003.yml)\n\n## C1 — sensibilidade implícita das fronteiras pela função de traço (γ = 0,03) — CI 49821729934 aprovada; dez raízes, dispersão relativa máxima 2,092×10⁻⁵
 - [Diário e estado](diario_de_pesquisa/2026-12-16-C1-sensibilidade-implicita-traco-gamma003.md)
 - [Verificador](verificadores/C1_sensibilidade_implicita_traco_gamma003.py)
