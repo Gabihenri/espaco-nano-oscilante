@@ -37,7 +37,18 @@ def ldlt_lower_bounds(matrix):
     return all(bool(v > 0) for v in lowers), lowers
 
 def gershgorin_certifies(matrix):
-    return all(bool(v > 0) for v in etapa268.gershgorin_lower_bounds(matrix))
+    """General-dimensional Gershgorin check for Arb matrices."""
+    n = len(matrix)
+    if any(len(row) != n for row in matrix):
+        raise ValueError("matriz deve ser quadrada")
+    for i in range(n):
+        radius = arb(0)
+        for j in range(n):
+            if i != j:
+                radius += matrix[i][j].abs_upper()
+        if not bool((matrix[i][i].lower() - radius).lower() > 0):
+            return False
+    return True
 
 def compare_cell(left, right, scale, precision=70):
     ctx.dps = precision
