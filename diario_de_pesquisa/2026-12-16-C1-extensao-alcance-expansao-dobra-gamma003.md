@@ -1,7 +1,7 @@
 # Extensão do alcance numérico da expansão local da dobra C1 (γ = 0,03)
 
 **Data:** 16/12/2026  
-**Estado:** protocolo registrado; CI pendente.
+**Estado:** homologado pela CI 49833948822 (job 153549147926).
 
 ## Motivação
 
@@ -20,3 +20,17 @@ O teste é diagnóstico de extensão, não pressupõe que a precisão anterior s
 ## Limites
 
 A localização por mudança de sinal e as quatro amplitudes não excluem outras raízes, tangências ou componentes intermediárias. Mesmo que o teste passe, não será certificado um raio de convergência nem validade global.
+
+## Resultados homologados
+
+A CI 49833948822 verificou 24 raízes (quatro amplitudes, dois ramos e três configurações). Resultados máximos:
+
+- Erro relativo corrigido: \\(1,678274\\times10^{-4}\\).
+- Erro absoluto corrigido: \\(9,608344\\times10^{-8}\\).
+- Erro absoluto da aproximação de um termo: \\(9,091779\\times10^{-6}\\).
+- Ganho da correção: fator 94,6238.
+- Dispersão entre configurações: \\(5,340173\\times10^{-14}\\).
+- Erro máximo de Liouville: \\(3,663736\\times10^{-15}\\).
+
+Para o critério operacional \\(E_2\\leq10^{-4}\\), o ponto \\(5\\times10^{-5}\\) passa e \\(10^{-4}\\) falha. O intervalo do cruzamento foi refinado em etapa subsequente.
+
