@@ -1,3 +1,8 @@
+## C1 — validação log-log do resíduo após I — CI 49884584378 aprovada; diagnóstico inconclusivo, regressões sensíveis à janela
+- [Diário e auditoria](diario_de_pesquisa/2026-12-16-C1-validacao-loglog-residuo-I-gamma003.md)
+- [Verificador](verificadores/C1_validacao_loglog_residuo_I_gamma003.py)
+- [Workflow](.github/workflows/C1-validacao-loglog-residuo-I-gamma003.yml)
+
 ## C1 — derivação variacional do coeficiente I da dobra — CI em execução; termo comum \(Is^6\), extração de \([s^7]\) por sensibilidades até ordem total sete
 - [Derivação formal](modelo/C1-derivacao-coeficiente-I-dobra-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-derivacao-variacional-I-dobra-gamma003.md)
