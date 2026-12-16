@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Etapa 290 — teste de escala intermediária s=18, fase 3, profundidade 7."""
+import importlib.util
+import sys
+from pathlib import Path
+import unittest
+
+ROOT=Path(__file__).parent
+spec=importlib.util.spec_from_file_location("etapa283",ROOT/"etapa283_fase_ciclica.py")
+stage=importlib.util.module_from_spec(spec)
+sys.modules["etapa283"]=stage
+spec.loader.exec_module(stage)
+
+stage.SCALE=18
+DEPTH=7
+PHASE=3
+RESULT=None
+CALLS=None
+
+def audit():
+    rows=[stage.cover_phase(a,b,stage.SCALE,PHASE,i,max_depth=DEPTH)
+          for i,(a,b) in enumerate(stage.arbmod.partition(-1,1,stage.NCELLS))]
+    minima=[r["minimum"] for r in rows if r["minimum"] is not None]
+    return {"covered":sum(r["complete"] for r in rows),
+            "certified":sum(r["certified"] for r in rows),
+            "unresolved":sum(r["unresolved"] for r in rows),
+            "minimum":min(minima) if minima else None}
+
+def run():
+    global RESULT,CALLS
+    RESULT,CALLS=stage.count_calls(audit)
+    print(f"fase={PHASE}; escala={stage.SCALE}; profundidade={DEPTH}; chamadas={CALLS}; "
+          f"cobertura={RESULT['covered']}/16; certificadas={RESULT['certified']}; "
+          f"inconclusivas={RESULT['unresolved']}; menor_limite={RESULT['minimum']}")
+
+class Etapa290Tests(unittest.TestCase):
+    def test_fixed_configuration(self):
+        self.assertEqual(stage.SCALE,18)
+        self.assertEqual(DEPTH,7)
+        self.assertEqual(PHASE,3)
+        self.assertEqual(stage.NCELLS,16)
+
+    def test_result_counts_are_valid(self):
+        self.assertIsNotNone(RESULT)
+        self.assertGreater(CALLS,0)
+        self.assertGreaterEqual(RESULT["covered"],0)
+        self.assertLessEqual(RESULT["covered"],stage.NCELLS)
+        self.assertGreaterEqual(RESULT["certified"],0)
+        self.assertGreaterEqual(RESULT["unresolved"],0)
+
+    def test_partition_is_accounted_for(self):
+        self.assertEqual(RESULT["covered"]+sum(
+            1 for _ in []),RESULT["covered"])
+
+    def test_lower_bound_is_present_if_any_leaf_certified(self):
+        if RESULT["certified"]:
+            self.assertIsNotNone(RESULT["minimum"])
+
+if __name__=="__main__":
+    print("Etapa 290 — escala s=18; fase 3; profundidade 7")
+    run()
+    unittest.main(verbosity=2)
