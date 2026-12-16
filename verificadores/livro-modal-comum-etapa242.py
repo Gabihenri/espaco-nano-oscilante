@@ -46,7 +46,7 @@ class Stage242Tests(unittest.TestCase):
 
     def test_connection_trace_identity(self):
         R=Rhat(self.g,self.q,self.e,self.a)
-        ess=(self.e.multiply_elementwise(self.q*self.q.T)).sum()
+        ess=sum(self.e[i,j]*self.q[i]*self.q[j] for i in range(3) for j in range(3))
         expected=-ess/(2*self.a**2)
         self.assertEqual(sp.simplify(sp.trace(R)-expected),0)
 
@@ -60,7 +60,7 @@ class Stage242Tests(unittest.TestCase):
 
     def test_geometric_kernels_project_tt(self):
         # Ordered Lie kernel from Etapa 204.
-        Ep=sp.Matrix(3,3,lambda i,j:self.p[i]*self.p[j]*self.chi-self.a**2*self.H*self.alpha*(i==j))
+        Ep=sp.Matrix(3,3,lambda i,j:self.p[i]*self.p[j]*self.chi-self.a**2*self.H*self.alpha*(1 if i==j else 0))
         Eq=sp.Matrix(3,3,lambda i,j:self.q[i]*self.q[j]*self.chi-self.a**2*self.H*self.alpha*(i==j))
         dot=self.p.dot(self.q)
         L=sp.zeros(3)
