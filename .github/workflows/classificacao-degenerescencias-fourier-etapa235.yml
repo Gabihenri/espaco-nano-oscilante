@@ -1,0 +1,16 @@
+name: Fourier degeneracies Etapa 235
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verificadores/classificacao-degenerescencias-fourier-etapa235.py'
+      - '.github/workflows/classificacao-degenerescencias-fourier-etapa235.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python verificadores/classificacao-degenerescencias-fourier-etapa235.py
