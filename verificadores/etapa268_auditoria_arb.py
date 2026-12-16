@@ -154,6 +154,10 @@ def partition(t0, t1, n):
 AMPLITUDES = (-1, 1, -1, 1, -1, 1, -1, 1)
 
 class Etapa268ArbIndependentTests(unittest.TestCase):
+    def test_symbolic_hessian_blocks_are_exactly_symmetric(self):
+        self.assertEqual(model.Wscalar - model.Wscalar.T, sp.zeros(3))
+        self.assertEqual(model.Whqq - model.Whqq.T, sp.zeros(4))
+
     def test_arb_reference_epoch_contains_identity(self):
         matrix = hessian_arb(Fraction(0), Fraction(0), (0,)*8)
         for i in range(4):
