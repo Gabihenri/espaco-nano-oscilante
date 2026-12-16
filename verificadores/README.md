@@ -1,3 +1,4 @@
+- `C1_refino_limiar_precisao_expansao_dobra_gamma003.py` — cinco amplitudes na faixa de transição do critério E₂ = 10⁻⁴; CI pendente.
 - `C1_extensao_alcance_expansao_dobra_gamma003.py` — estende o teste de raízes diretas até δ = 10⁻⁴, em quatro amplitudes e três configurações; CI pendente.
 - `C1_alcance_expansao_dobra_gamma003.py` — localiza diretamente as duas raízes de F em oito amplitudes e compara aproximações de um e dois termos em três configurações DOP853; CI pendente.
 - `C1_expansao_ordem_superior_dobra_gamma003.py` — calcula Fεε, FεΩ e FΩΩΩ por sensibilidades variacionais e testa o termo de assimetria D da forma normal; CI 49828358967 aprovada, drift relativo dos coeficientes 1,077×10⁻¹⁴ e erro absoluto máximo nos centros 1,869×10⁻⁶.
