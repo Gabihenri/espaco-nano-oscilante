@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 230 — Reconstrução variacional do funcional temporal B](diario_de_pesquisa/2026-12-15-etapa-230.md)
+- [Fundamento — funcional temporal B](fundamentos/funcional-temporal-B-etapa230.md)
 - [Etapa 229 — Livro de compatibilidade dos blocos A e B](diario_de_pesquisa/2026-12-15-etapa-229.md)
 - [Fundamento — compatibilidade formal dos blocos A e B](fundamentos/compatibilidade-blocos-A-B-etapa229.md)
 - [Etapa 228 — Decomposição variacional do canal EOM associado ao shift](diario_de_pesquisa/2026-12-15-etapa-228.md)
