@@ -41,9 +41,18 @@ A extração \([s^7]\) é finita e algébrica; o verificador implementa-a por co
 - Exigir estabilidade do ponto crítico, coeficientes, raízes e identidade de Liouville.
 - Não aceitar o termo \(I\) apenas por ter sido calculado: a inclusão deve reduzir o erro máximo em relação à expansão de cinco termos.
 
-## Estado
+## Validação numérica homologada
 
-Verificador e workflow adicionados à branch main. CI em execução; nenhum valor numérico de \(I\) homologado até a auditoria dos logs.
+- CI `49879205583`, job `153709928766`: `success`.
+- Commit testado: `be5897fc0259f4d25af48e8291ed5386a103ce6f`.
+- Três configurações DOP853, seis valores de δ, dois ramos e 36 raízes diretas.
+- I = 0,01911903351928; valores dos dois ramos coincidentes até as casas exibidas.
+- Deriva relativa máxima dos coeficientes: 2,746692×10⁻¹³; deriva do ponto crítico: 8,215650×10⁻¹⁵.
+- Deriva máxima das raízes: 4,796163×10⁻¹⁴; resíduo máximo de Liouville: 8,770762×10⁻¹⁵.
+- Erro absoluto máximo: quatro termos 2,187974×10⁻⁹; cinco termos 2,185319×10⁻¹¹; seis termos 2,734146×10⁻¹².
+- Ganho da expansão de seis sobre cinco termos: fator 7,992691.
+
+A inclusão de Is⁶ melhora a aproximação na malha testada; não se presume melhora universal ao adicionar termos.
 
 ## Limitações
 
