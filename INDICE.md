@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 251 — Auditoria retroativa do pullback tensor–escalar](diario_de_pesquisa/2026-12-16-etapa-251.md)
+- [Fundamento — correção funcional e impacto no resíduo](fundamentos/auditoria-retroativa-pullback-tensor-escalar-etapa251.md)
 - [Etapa 250 — Restauração do funcional tensor–escalar](diario_de_pesquisa/2026-12-16-etapa-250.md)
 - [Fundamento — variação conjunta e Hessiano modal](fundamentos/restauracao-funcional-tensor-escalar-etapa250.md)
 - [Etapa 249 — Reconstrução funcional condicional do resíduo](diario_de_pesquisa/2026-12-16-etapa-249.md)
