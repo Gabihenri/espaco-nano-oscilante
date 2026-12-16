@@ -1,0 +1,25 @@
+name: Etapa 260 exact algebraic certificate
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/etapa260_certificacao_algebrica.py"
+      - "verificadores/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.py"
+      - ".github/workflows/etapa260.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/etapa260_certificacao_algebrica.py"
+      - "verificadores/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.py"
+      - ".github/workflows/etapa260.yml"
+  workflow_dispatch:
+jobs:
+  exact-algebra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade sympy numpy
+      - run: python verificadores/etapa260_certificacao_algebrica.py
