@@ -1,0 +1,17 @@
+name: Etapa 263 scalar background consistency
+on:
+  push:
+    paths:
+      - "verificadores/etapa263_consistencia_fundo.py"
+      - ".github/workflows/etapa263.yml"
+  workflow_dispatch:
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install sympy
+      - run: python verificadores/etapa263_consistencia_fundo.py
