@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Etapa 280 — comparação de custo por chamadas ao certificador."""
 import importlib.util
+import sys
 from pathlib import Path
 from time import perf_counter
 import unittest
@@ -8,9 +9,11 @@ import unittest
 ROOT=Path(__file__).parent
 def load(name,path):
     spec=importlib.util.spec_from_file_location(name,ROOT/path)
-    mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); return mod
+    mod=importlib.util.module_from_spec(spec); sys.modules[name]=mod; spec.loader.exec_module(mod); return mod
 
 fixed=load("etapa275","etapa275_ordem_bissecao.py")
+# Compartilha explicitamente as instâncias dos módulos para instrumentação global.
+sys.modules["etapa268"]=fixed.etapa268
 adaptive=load("etapa279","etapa279_bissecao_adaptativa.py")
 arb=fixed.etapa268
 SCALE=12; NCELLS=16; DEPTH=4
