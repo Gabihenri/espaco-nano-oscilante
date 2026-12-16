@@ -1,6 +1,6 @@
 # Diário de pesquisa
 
-- [17/12/2026 — Varredura fina do onset do segundo pico (γ = 0,03)](2026-12-17-C1-varredura-fina-onset-segundo-pico-gamma003.md) — experimento preparado; aguarda CI.
+- [17/12/2026 — Varredura fina do onset do segundo pico (γ = 0,03)](2026-12-17-C1-varredura-fina-onset-segundo-pico-gamma003.md) — CI aprovada; onset operacional refinado para (0,7120757324; 0,7120759277].
 
 - [17/12/2026 — Refinamento do limiar operacional do segundo pico (γ = 0,03)](2026-12-17-C1-refino-limiar-segundo-pico-gamma003.md) — CI aprovada; quatro configurações concordantes.
 
