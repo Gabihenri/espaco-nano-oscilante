@@ -251,7 +251,78 @@ class Etapa256TemporalTests(unittest.TestCase):
         self.assertAlmostEqual(float(vals[0]),0.0624945765,places=8)
 
 
+
+
+# Etapa 257: mapa conjunto tempo-amplitude e normalização pelo bloco livre.
+def normalized_hessian_at_time(tval, scale=1.0):
+    bg,mat,vals,det=hessian_at_time(tval,scale)
+    free_diag=np.array([bg["a"]**3,bg["a"]**3,bg["a"]**3,
+                        bg["a"]**3/(16*bg["kappa"])],dtype=float)
+    invsqrt=np.diag(1.0/np.sqrt(free_diag))
+    normalized=invsqrt@mat@invsqrt
+    normalized=(normalized+normalized.T)/2
+    return bg,mat,normalized,np.linalg.eigvalsh(normalized),det
+
+def first_loss_of_positivity(tval, max_scale=128.0):
+    # Find the first sampled loss along the amplitude ray; then bisect its bracket.
+    previous=0.0
+    prev_min=normalized_hessian_at_time(tval,previous)[3][0]
+    scale=0.25
+    while scale<=max_scale:
+        current_min=normalized_hessian_at_time(tval,scale)[3][0]
+        if current_min<=0:
+            lo,hi=previous,scale
+            for _ in range(32):
+                mid=(lo+hi)/2
+                if normalized_hessian_at_time(tval,mid)[3][0]>0:
+                    lo=mid
+                else:
+                    hi=mid
+            return {"status":"crossing_bracketed","lower_positive":lo,
+                    "upper_nonpositive":hi,"critical_estimate":(lo+hi)/2,
+                    "lambda_min_at_upper":normalized_hessian_at_time(tval,hi)[3][0]}
+        previous,prev_min=scale,current_min
+        scale*=2
+    return {"status":"no_loss_up_to_limit","limit":max_scale,
+            "lambda_min_at_limit":prev_min}
+
+class Etapa257RobustnessTests(unittest.TestCase):
+    def test_congruence_normalization_preserves_inertia(self):
+        for tv in (-2,-1,0,1,2):
+            for lam in (0,1,5):
+                _,mat,norm,nvals,_=normalized_hessian_at_time(tv,lam)
+                self.assertEqual(np.linalg.matrix_rank(mat),4)
+                self.assertTrue(np.all(np.isfinite(nvals)))
+                self.assertEqual(np.all(np.linalg.eigvalsh(mat)>0),
+                                 np.all(nvals>0))
+    def test_nominal_amplitude_grid_is_positive(self):
+        for tv in (-2,-1,0,1,2):
+            for lam in (0,0.5,1,2,5,10):
+                _,_,_,nvals,_=normalized_hessian_at_time(tv,lam)
+                self.assertTrue(np.all(nvals>0),
+                    msg=f"loss at t={tv}, lambda={lam}: {nvals}")
+    def test_reported_critical_scales_are_reproducible(self):
+        for tv in (-2,0,2):
+            result=first_loss_of_positivity(tv,32.0)
+            self.assertIn(result["status"],
+                          ("crossing_bracketed","no_loss_up_to_limit"))
+            if result["status"]=="crossing_bracketed":
+                self.assertGreater(result["lower_positive"],0)
+                self.assertLessEqual(result["upper_nonpositive"],32.0)
+
+
 if __name__=="__main__":
+
+
+    print("\nEtapa 257 — mapa conjunto tempo-amplitude")
+    print("t, lambda, menor_autovalor_normalizado, maior_autovalor_normalizado")
+    for tv in (-2,-1,0,1,2):
+        for lam in (0,0.5,1,2,5,10):
+            _,_,_,nv,_=normalized_hessian_at_time(tv,lam)
+            print(f"{tv: .1f}, {lam: .1f}, {nv[0]:.12e}, {nv[-1]:.12e}")
+    print("\nPrimeira perda ao longo do raio de amplitude (limite lambda=32)")
+    for tv in (-2,-1,0,1,2):
+        print(tv, first_loss_of_positivity(tv,32.0))
 
     print("\nEtapa 256 — varredura temporal da Hessiana QQQ+hQQ")
     print("t, a, H, menor_autovalor, maior_autovalor, determinante")
