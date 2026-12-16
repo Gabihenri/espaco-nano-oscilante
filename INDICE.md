@@ -1,4 +1,4 @@
-## C1 — termo de ordem δ^(3/2) da expansão local da dobra — CI pendente
+## C1 — termo de ordem δ^(3/2) da expansão local da dobra — CI 49834462495 aprovada
 - [Diário](diario_de_pesquisa/2026-12-16-C1-termo-delta-tres-meios-dobra-gamma003.md)
 - [Verificador](verificadores/C1_termo_delta_tres_meios_dobra_gamma003.py)
 - [Workflow](.github/workflows/C1-termo-delta-tres-meios-dobra-gamma003.yml)
