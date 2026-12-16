@@ -1,0 +1,28 @@
+name: Etapa 264 interval Hessian enclosure
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verificadores/etapa264_hessiana_intervalar.py"
+      - "verificadores/etapa262_fundo_intervalar.py"
+      - "verificadores/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.py"
+      - ".github/workflows/etapa264.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "verificadores/etapa264_hessiana_intervalar.py"
+      - "verificadores/etapa262_fundo_intervalar.py"
+      - "verificadores/avaliacao-hessiana-truncada-QQQ-hQQ-etapa254.py"
+      - ".github/workflows/etapa264.yml"
+  workflow_dispatch:
+jobs:
+  interval-hessian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade mpmath sympy numpy
+      - run: python verificadores/etapa264_hessiana_intervalar.py
