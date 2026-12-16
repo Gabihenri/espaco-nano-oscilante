@@ -1,3 +1,9 @@
+## C1 — expoente de Floquet independente por Fourier–Hill — CI pendente
+- [Modelo](modelo/C1-fourier-hill-expoente-gamma003.md)
+- [Diário](diario_de_pesquisa/2026-12-16-C1-fourier-hill-expoente-gamma003.md)
+- [Verificador](verificadores/C1_fourier_hill_expoente_gamma003.py)
+- [Workflow](.github/workflows/C1-fourier-hill-expoente-gamma003.yml)
+
 ## C1 — verificação da transformação para Mathieu por monodromia — CI 49802907402 aprovada; erros matriciais máximos abaixo de 8×10⁻¹⁵
 - [Modelo](modelo/C1-mapeamento-mathieu-monodromia.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-mapeamento-mathieu-monodromia.md)
