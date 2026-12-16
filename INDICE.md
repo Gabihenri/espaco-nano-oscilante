@@ -490,3 +490,10 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador Python](verificadores/C1_mapa_estabilidade_floquet.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-mapa-estabilidade-floquet.md)
 - [Workflow CI](.github/workflows/C1-mapa-estabilidade-floquet.yml)
+
+
+## C1 — bandas secundárias de Floquet (17/12/2026)
+- [Modelo e protocolo](modelo/C1-bandas-secundarias-floquet.md)
+- [Verificador Python](verificadores/C1_bandas_secundarias_floquet.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-bandas-secundarias-floquet.md)
+- [Workflow CI](.github/workflows/C1-bandas-secundarias-floquet.yml)
