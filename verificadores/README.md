@@ -42,3 +42,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 refinamento dos limiares amortecidos](C1_refinamento_limiares_bandas_amortecidas.py): bisseção dos quatro brackets detectados, com verificações de sensibilidade espectral e temporal.
 
 - [C1 varredura adaptativa das bandas secundárias amortecidas](C1_varredura_adaptativa_bandas_secundarias.py): examina ordens 3 e 4 em cinco amortecimentos, com grade espectral e temporal refinadas; ausência de detecção permanece inconclusiva.
+
+- [C1 refinamento de bandas em janelas ampliadas](C1_refinamento_janelas_ampliadas_bandas.py): reavalia brackets das ordens 3 e 4 com janelas espectrais ampliadas e controles de resolução.
