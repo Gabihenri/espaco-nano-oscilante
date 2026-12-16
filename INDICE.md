@@ -1,3 +1,8 @@
+## C1 — validação cruzada da neutralidade antiperiódica (γ = 0,03) — CI 49820348468 aprovada; dez raízes, conjugação matricial e condições de traço verificadas com resíduos abaixo de 8,5×10⁻¹⁵
+- [Diário](diario_de_pesquisa/2026-12-16-C1-validacao-antiperiodica-conjugacao-gamma003.md)
+- [Verificador](verificadores/C1_validacao_antiperiodica_conjugacao_gamma003.py)
+- [Workflow](.github/workflows/C1-validacao-antiperiodica-conjugacao-gamma003.yml)
+
 ## C1 — refinamento das dez fronteiras neutras amortecidas (γ = 0,03) — CI 49817805748 aprovada; multiplicador neutro λ = −1 nas dez raízes; deslocamento máximo 4,023×10⁻¹³
 - [Diário](diario_de_pesquisa/2026-12-16-C1-refino-fronteiras-neutras-gamma003.md)
 - [Verificador](verificadores/C1_refino_fronteiras_neutras_gamma003.py)
