@@ -1,7 +1,12 @@
-## C1 — expansão do domínio de frequência por monodromia direta — CI 49805011829 em execução
+## C1 — expansão do domínio de frequência por monodromia direta — CI 49805011829 aprovada; cinco amplitudes, uma componente interior detectada por linha
 - [Modelo](modelo/C1-expansao-dominio-frequencia-fourier-hill-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-16-C1-expansao-dominio-frequencia-fourier-hill-gamma003.md)
 - [Verificador](verificadores/C1_expansao_dominio_frequencia_fourier_hill_gamma003.py)
+
+## C1 — refinamento local e sensibilidade das fronteiras — CI em andamento
+- [Diário](diario_de_pesquisa/2026-12-16-C1-refinamento-local-sensibilidade-gamma003.md)
+- [Verificador](verificadores/C1_refinamento_local_sensibilidade_gamma003.py)
+- [Workflow](.github/workflows/C1-refinamento-local-sensibilidade-gamma003.yml)
 
 ## C1 — mapa local 2D de estabilidade por Fourier–Hill — CI 49804302034 aprovada; uma componente positiva por linha em 9 amplitudes e 37 frequências
 - [Modelo](modelo/C1-mapa-2d-fourier-hill-gamma003.md)
