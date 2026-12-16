@@ -1,4 +1,4 @@
-## C1 — sensibilidade implícita das fronteiras pela função de traço (γ = 0,03) — protocolo registrado; CI pendente, sem resultados homologados
+## C1 — sensibilidade implícita das fronteiras pela função de traço (γ = 0,03) — CI 49821729934 aprovada; dez raízes, dispersão relativa máxima 2,092×10⁻⁵
 - [Diário e estado](diario_de_pesquisa/2026-12-16-C1-sensibilidade-implicita-traco-gamma003.md)
 - [Verificador](verificadores/C1_sensibilidade_implicita_traco_gamma003.py)
 - [Workflow](.github/workflows/C1-sensibilidade-implicita-traco-gamma003.yml)
