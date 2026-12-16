@@ -16,6 +16,7 @@ INDICES=tuple((i,j) for total in range(8) for i in range(4)
 INDEX_POS={ij:n for n,ij in enumerate(INDICES)}
 DEGREE=22
 TOL_BY_DPS={40:"1e-32",60:"1e-48"}
+ACTIVE_TOL="1e-32"
 GUESS=("0.712075729483391","0.638124856774669")
 
 def binom(n,k):
@@ -35,7 +36,7 @@ def z_derivatives(omega,order=7):
     return out
 
 def integrate_jets(eps,omega):
-    tol=mp.mpf(TOL_BY_DPS[mp.mp.dps])
+    tol=mp.mpf(ACTIVE_TOL)
     def rhs(u,y):
         co=mp.cos(u)
         # A_(a,b)=d_epsilon^a d_omega^b A; only a=0,1 are nonzero.
@@ -129,7 +130,9 @@ def coeffs_from_jets(F):
     return c,d,e,g,h,i
 
 def one_precision(dps):
+    global ACTIVE_TOL
     mp.mp.dps=dps
+    ACTIVE_TOL=TOL_BY_DPS[dps]
     guess=tuple(mp.mpf(x) for x in GUESS)
     calls=0
     def critical(eps,omega):
