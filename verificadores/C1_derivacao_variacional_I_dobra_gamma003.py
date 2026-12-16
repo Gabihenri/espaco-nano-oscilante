@@ -153,7 +153,8 @@ def direct_root(delta,branch,cfg,point,coef):
     p2=p1+d*delta
     p3=p2+branch*e*s**3
     p4=p3+g*delta**2
-    p5=p4+branch*h*s**5\n    p6=p5+i*s**6
+    p5=p4+branch*h*s**5
+    p6=p5+i*s**6
     rt,at,sub=cfg
     def fn(w): return f_trace(eps,w,cfg)[0]
     radius=max(.15*c*s,2e-9)
