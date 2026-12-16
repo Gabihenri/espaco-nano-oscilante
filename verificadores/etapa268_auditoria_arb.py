@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Etapa 268 — auditoria independente com Arb (python-flint), sem mpmath."""
+"""Etapa 268 — auditoria independente com Arb (python-flint), sem mpmath.
+
+Backend NumPy é requerido somente pelo módulo-base legado da Etapa 254.
+"""
 from fractions import Fraction
 import importlib.util
 from pathlib import Path
