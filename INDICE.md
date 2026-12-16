@@ -25,6 +25,12 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+## Etapa 307 — Auditoria dos gaps e escolhas adaptativas em s=21 (CI aprovada; 9.190 decisões; zero empates exatos)
+- [Diário Etapa 307](diario_de_pesquisa/2026-12-16-etapa-307.md)
+- [Fundamento — análise dos gaps e escolhas adaptativas](fundamentos/analise-gaps-escolhas-s21-etapa307.md)
+- [Verificador — gaps e escolhas em s=21](verificadores/etapa307_gaps_escolhas_s21.py)
+- [Workflow — CI Etapa 307](.github/workflows/etapa307.yml)
+
 ## Etapa 306 — Concordância dos mínimos e larguras adaptativas em s=21 (CI aprovada; 80/80 macrocélulas; mínimos baseline/instrumentação coincidentes)
 - [Diário Etapa 306](diario_de_pesquisa/2026-12-16-etapa-306.md)
 - [Fundamento — concordância dos mínimos e larguras adaptativas](fundamentos/concordancia-minimos-larguras-s21-etapa306.md)
