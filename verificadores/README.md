@@ -48,3 +48,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 interpolação subgrade do pico espectral](C1_pico_interpolacao_subgrade_gamma003.py): estima o vértice parabólico local em torno do máximo Floquet amostrado e audita sua estabilidade entre resoluções.
 
 - [C1 janela espectral e máximos concorrentes](C1_janela_espectral_maximos_concorrentes_gamma003.py): audita dependência do pico Floquet em relação à janela e procura máximos locais positivos concorrentes.
+
+- [C1 domínio espectral ampliado](C1_dominio_espectral_ampliado_gamma003.py): amplia a janela para localizar máximos interiores e registrar picos locais positivos concorrentes no toy model de Mathieu.
