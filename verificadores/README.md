@@ -38,3 +38,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 bandas secundárias amortecidas](C1_bandas_secundarias_amortecidas.py): testa sobrevivência das bandas Mathieu de ordens 2–4 sob amortecimento.
 
 - [C1 mapa de limiares amortecidos](C1_mapa_limiares_bandas_amortecidas.py): varredura discreta de amplitude, amortecimento e ordens 2–4.
+
+- [C1 refinamento dos limiares amortecidos](C1_refinamento_limiares_bandas_amortecidas.py): bisseção dos quatro brackets detectados, com verificações de sensibilidade espectral e temporal.
