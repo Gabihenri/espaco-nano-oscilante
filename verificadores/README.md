@@ -24,3 +24,5 @@ Registrar entradas, saídas esperadas, tolerâncias e versões das ferramentas. 
 - [C1 Floquet/ressonância paramétrica](C1_floquet_ressonancia.py): calcula a monodromia de um oscilador linear com modulação periódica e verifica a banda primária.
 
 - [C1 amplitude Floquet](C1_floquet_amplitude.py): mede largura e expoente máximo da primeira banda para quatro amplitudes de modulação.
+
+- [C1 Floquet com amortecimento](C1_floquet_amortecimento.py): mede o limiar de modulação para superar amortecimento linear.
