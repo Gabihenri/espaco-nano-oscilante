@@ -518,3 +518,11 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Verificador](verificadores/C1_mapa_limiares_bandas_amortecidas.py)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-mapa-limiares-bandas-amortecidas.md)
 - [Workflow CI](.github/workflows/C1-mapa-limiares-bandas-amortecidas.yml)
+
+
+
+## C1 — varredura adaptativa das bandas secundárias amortecidas (17/12/2026)
+- [Modelo e protocolo](modelo/C1-varredura-adaptativa-bandas-secundarias.md)
+- [Verificador](verificadores/C1_varredura_adaptativa_bandas_secundarias.py)
+- [Diário](diario_de_pesquisa/2026-12-17-C1-varredura-adaptativa-bandas-secundarias.md)
+- [Workflow CI](.github/workflows/C1-varredura-adaptativa-bandas-secundarias.yml)
