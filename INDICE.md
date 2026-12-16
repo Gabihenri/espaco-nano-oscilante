@@ -25,6 +25,8 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 247 — Decomposição EOM e auditoria de fronteira](diario_de_pesquisa/2026-12-16-etapa-247.md)
+- [Fundamento — decomposição EOM e fronteira ponderada](fundamentos/decomposicao-EOM-fronteira-etapa247.md)
 - [Etapa 246 — Resíduo geométrico–variacional completo em 90° e 45°](diario_de_pesquisa/2026-12-16-etapa-246.md)
 - [Fundamento — resíduo geométrico–variacional](fundamentos/residuo-geom-variacional-etapa246.md)
 - [Etapa 245 — Coeficientes geométricos explícitos dos canais TT](diario_de_pesquisa/2026-12-16-etapa-245.md)
