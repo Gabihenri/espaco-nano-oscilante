@@ -59,6 +59,8 @@ class Stage248Tests(unittest.TestCase):
         # For positive a^2,kappa,H^2,p^2,q^2 and u^2 this is strictly positive.
         self.assertEqual(sp.simplify(R11.subs({p2:4,q2:1})-
                          5*a**2*k**2*u**2/(16*H**2)),0)
+        self.assertEqual(sp.simplify(R11.subs({p2:4,q2:2})-
+                         3*a**2*k**2*u**2/(16*H**2)),0)
 
     def test_first_order_remainder_coefficients(self):
         self.assertEqual(sp.simplify(R_qdot-(c1*(L-4*H)+d)),0)
