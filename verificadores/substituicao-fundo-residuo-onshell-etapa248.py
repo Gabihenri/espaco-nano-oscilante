@@ -76,8 +76,8 @@ class Stage248Tests(unittest.TestCase):
         self.assertEqual(sp.simplify(M_from_background-M_raychaudhuri),0)
 
     def test_distinct_geometry_ratios(self):
-        ratio_90 = sp.simplify((1/1)/(1/4))
-        ratio_45 = sp.simplify((1/2)/(1/4))
+        ratio_90 = sp.Rational(1,1)/sp.Rational(1,4)
+        ratio_45 = sp.Rational(1,2)/sp.Rational(1,4)
         self.assertEqual(ratio_90,4)
         self.assertEqual(ratio_45,2)
 
