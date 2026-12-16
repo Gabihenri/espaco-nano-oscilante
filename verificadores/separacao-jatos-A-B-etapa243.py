@@ -50,7 +50,7 @@ class Stage243Tests(unittest.TestCase):
         # The expression is not identically zero on the unrestricted jet space.
         self.assertNotEqual(sp.simplify(d90),0)
         # It vanishes after imposing both mode equations, which is a separate operation.
-        self.assertEqual(sp.simplify(d90.subs({self.Ep:0,self.Eq:0})),0)
+        self.assertEqual(sp.simplify(d90.subs({self.DDp:-3*self.H*self.Dp-self.Om_p**2*self.Qp, self.DDq:-3*self.H*self.Dq-self.Om_q**2*self.Qq})),0)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
