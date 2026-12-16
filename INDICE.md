@@ -25,6 +25,9 @@ Experimentos numéricos reproduzíveis, com parâmetros, unidades, código e an�
 Testes simbólicos e numéricos de consistência, limites, dimensões, conservação e casos de controle.
 
 ## Etapas recentes
+- [Etapa 292 — Certificação integral em s=17, fase 3, profundidade 8 (CI aprovada; cobertura 16/16)](diario_de_pesquisa/2026-12-16-etapa-292.md)
+- [Fundamento — certificação em s=17 na profundidade 8](fundamentos/escala17-fase3-profundidade8-etapa292.md)
+- [Verificador — s=17, fase 3, profundidade 8](verificadores/etapa292_profundidade8_escala17.py)
 - [Etapa 291 — Escala s=17, fase 3, profundidade 7 (CI aprovada; cobertura 13/16)](diario_de_pesquisa/2026-12-16-etapa-291.md)
 - [Fundamento — escala s=17, fase 3, profundidade 7](fundamentos/escala17-fase3-profundidade7-etapa291.md)
 - [Verificador — escala s=17, fase 3](verificadores/etapa291_escala17_fase3.py)
