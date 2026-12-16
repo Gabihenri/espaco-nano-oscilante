@@ -105,8 +105,6 @@ class Etapa282Tests(unittest.TestCase):
     def test_each_budget_produces_a_partition_outcome(self):
         for k in (2,3,5):
             result,_=RESULTS[k]
-            self.assertEqual(result["covered"]+sum(
-                1 for _ in []),result["covered"])
             self.assertGreaterEqual(result["covered"],0)
             self.assertLessEqual(result["covered"],NCELLS)
             self.assertGreaterEqual(result["certified"],0)
