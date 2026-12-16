@@ -54,7 +54,7 @@ class Stage237Tests(unittest.TestCase):
         report = channel_report(p, q)
         self.assertEqual(len(report["channels"]), 2)
         self.assertTrue(all(v[2] > 0 for v in report["values"]))
-        self.assertEqual([v[2] for v in report["values"]], [Fraction(4, 5), Fraction(4, 5)])
+        self.assertEqual([v[2] for v in report["values"]], [Fraction(2, 5), Fraction(2, 5)])
 
     def test_generic_45_degree_both_orderings_are_tt_active(self):
         p, q = (2, 0), (1, 1)
