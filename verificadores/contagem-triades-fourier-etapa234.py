@@ -87,7 +87,8 @@ class Stage234Tests(unittest.TestCase):
         # The full ordered sum is u_rs+u_sr+conj(u_rs)+conj(u_sr).
         # It equals 2 Re(u_rs+u_sr), not Re(u_rs+u_sr).
         import sympy as sp
-        u, v = sp.symbols("u v", complex=True)
+        ur, ui, vr, vi = sp.symbols("u_r u_i v_r v_i", real=True)
+        u, v = ur + sp.I*ui, vr + sp.I*vi
         expr = u + v + sp.conjugate(u) + sp.conjugate(v)
         self.assertEqual(sp.simplify(expr-2*sp.re(u+v)), 0)
         self.assertNotEqual(sp.simplify(expr-sp.re(u+v)), 0)
