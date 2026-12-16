@@ -4,19 +4,36 @@
 As Etapas 262–267 usam mpmath.iv. Esta etapa reconstrói a avaliação intervalar da Hessiana truncada com Arb, por meio do pacote python-flint, evitando reutilizar o motor intervalar do mpmath.
 
 ## Método
-- Aritmética de bolas Arb com precisão decimal configurada em 60 dígitos.
-- Enclosures do fundo FLRW reconstruídos a partir de monotonicidade de \(\tanh\), \(\operatorname{sech}\) e do fator de escala.
+- Aritmética de bolas Arb/FLINT com precisão configurada em 70 dígitos.
+- Enclosures do fundo FLRW reconstruídos a partir da monotonicidade de \(\tanh\), \(\operatorname{sech}\) e do fator de escala.
 - As expressões simbólicas da Hessiana truncada da Etapa 254 são avaliadas com substituições Arb.
-- As cotas de Gershgorin são construídas usando \(\operatorname{abs\_upper}\), que fornece limite superior rigoroso para o módulo, e limites inferiores arredondados para fora nas diagonais.
-- O workflow fixa python-flint 0.9.0 e SymPy.
+- As cotas de Gershgorin usam \(\operatorname{abs\_upper}\), limite superior rigoroso para o módulo, e limites inferiores arredondados para fora nas diagonais.
+- O workflow fixa python-flint 0.9.0, SymPy e NumPy.
 
-## Critérios
-1. A matriz no ponto de referência deve conter a identidade.
-2. A partição temporal em 16 células deve cobrir \([-1,1]\) sem lacunas e todas as células devem receber cotas de Gershgorin estritamente positivas.
-3. A caixa temporal não subdividida deve permanecer inconclusiva.
-4. Uma caixa local pequena deve receber certificado positivo.
+## Resultado da CI
+Execução [49698400703](https://github.com/Gabihenri/espaco-nano-oscilante/actions/runs/49698400703), concluída com sucesso: **8 testes aprovados**. A suíte inclui simetria simbólica exata dos blocos, identidade no ponto de referência, caixa local positiva, refinamentos temporais e rejeição de intervalo invertido.
+
+Resultados reproduzidos nos logs Arb:
+| Células temporais em \([-1,1]\) | Células inconclusivas | Menor limite inferior entre as linhas/células |
+|---:|---:|---:|
+| 1 | 1 | inconclusivo |
+| 2 | 1 | -1.1139097225 |
+| 4 | 0 | 0.2523503689 |
+| 8 | 0 | 0.2911756818 |
+| 16 | 0 | 0.3008797865 |
+
+A partição em 16 células cobre \([-1,1]\) sem lacunas. Todas as células obtêm limites inferiores estritamente positivos para as quatro linhas. A partição em 4 e 8 células também passa; 1 e 2 células não certificam o domínio inteiro.
+
+## Confronto com a Etapa 267
+A Etapa 267, via mpmath.iv, obteve mínimo de aproximadamente \(0.3024782\) na partição em 16 células. Arb obteve \(0.3008797865\). A diferença é compatível com enclosures conservadores distintos; o ponto relevante é que os dois limites inferiores permanecem positivos e certificam a mesma caixa matemática, sob as hipóteses de inclusão de cada backend.
 
 ## Independência e limites
-Arb/FLINT é um motor de bolas com propagação rigorosa de erro, independente do mpmath.iv. Contudo, a reconstrução ainda importa as expressões simbólicas do modelo da Etapa 254: a independência é numérica/intervalar, não uma derivação física ou algébrica independente. A correção do modelo simbólico e da tradução das fórmulas continua sendo uma hipótese auditável.
+Arb/FLINT é um motor de bolas com propagação rigorosa de erro, independente do mpmath.iv. Referências: https://python-flint.readthedocs.io/en/stable/arb.html e https://flintlib.org/doc/arb/index.html.
 
-Um sucesso pode corroborar a inclusão e a positividade computada na Etapa 267 para a mesma Hessiana truncada e a mesma caixa. Não demonstra estabilidade dinâmica completa, não estende a amplitudes ou tempos fora da caixa, e não prova que a truncagem represente toda a teoria física.
+A independência é numérica/intervalar, não uma derivação física ou algébrica independente: a avaliação importa as expressões simbólicas do modelo da Etapa 254. A tradução das fórmulas para o backend Arb e os enclosures de monotonicidade também permanecem auditáveis.
+
+O resultado corrobora a positividade da mesma Hessiana truncada em
+\[
+t\in[-1,1],\qquad (x,y,z,h)\in[-1,1]^4.
+\]
+Não demonstra estabilidade dinâmica completa, não estende a amplitudes ou tempos fora da caixa e não prova que a truncagem represente toda a teoria física.
