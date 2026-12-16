@@ -1,5 +1,7 @@
 # Verificadores
 
+- [C1 refinamento do limiar do segundo pico](C1_refino_limiar_segundo_pico_gamma003.py): varre uma faixa estreita de amplitudes em duas resoluções espectrais e duas temporais; identifica limiar operacional na grade.
+
 - [C1 rastreamento dos picos em todas as amplitudes](C1_rastreamento_picos_todas_amplitudes_gamma003.py): acompanha contagem e dois máximos locais positivos em 13 amplitudes, duas janelas espectrais e duas resoluções temporais; detecção em grade não equivale a topologia contínua.
 
 Testes independentes para consistência dimensional, simetrias, limites de pequena amplitude, conservação covariante, recuperação do fundo FLRW e estabilidade numérica.
