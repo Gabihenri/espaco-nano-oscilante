@@ -20,7 +20,7 @@ def _eval(expr, values):
     symbols=tuple(sorted(expr.free_symbols,key=str))
     if not symbols:
         return iv.mpf(str(expr))
-    fn=sp.lambdify(symbols,expr,modules=[{"sqrt":iv.sqrt},"mpmath"])
+    fn=sp.lambdify(symbols,expr,modules=[{"sqrt":iv.sqrt,"mpf":iv.mpf,"mpc":iv.mpc},"mpmath"])
     return fn(*(values[s] for s in symbols))
 
 def _geometry(data,bg):
