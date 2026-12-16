@@ -1,4 +1,4 @@
-## C1 — convergência fina da banda estreita (γ = 0,03) — CI pendente
+## C1 — convergência fina da banda estreita (γ = 0,03) — CI 49801939731 aprovada; banda persistente e posição do máximo convergente
 - [Modelo](modelo/C1-convergencia-banda-estreita-gamma003.md)
 - [Diário](diario_de_pesquisa/2026-12-17-C1-convergencia-banda-estreita-gamma003.md)
 - [Verificador](verificadores/C1_convergencia_banda_estreita_gamma003.py)
