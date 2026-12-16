@@ -1,3 +1,8 @@
+## C1 — rastreamento dos dois multiplicadores de Floquet (γ = 0,03) — CI 49810383532 em andamento; malha local de 5 amplitudes × 81 frequências
+- [Diário](diario_de_pesquisa/2026-12-16-C1-rastreamento-multiplicadores-floquet-gamma003.md)
+- [Verificador](verificadores/C1_rastreamento_multiplicadores_floquet_gamma003.py)
+- [Workflow](.github/workflows/C1-rastreamento-multiplicadores-floquet-gamma003.yml)
+
 ## C1 — sensibilidades locais das fronteiras neutras (γ = 0,03) — CI 49810039105 aprovada; largura crescente e fronteiras com inclinações de sinais opostos
 - [Diário](diario_de_pesquisa/2026-12-16-C1-sensibilidade-fronteiras-gamma003.md)
 - [Verificador](verificadores/C1_sensibilidade_fronteiras_gamma003.py)
