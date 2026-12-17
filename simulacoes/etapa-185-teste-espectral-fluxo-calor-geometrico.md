@@ -171,3 +171,5 @@ CI #18 aprovada: run `50154942771`, job `154662210492`, commit de teste `8adff2f
 
 
 CI #19 aprovada: run `50155423564`, job `154663911433`, commit testado `a224760f4ae8787e0c8d8dcd3d0c05044cf9afa1`. **14 testes passaram**, incluindo `test_weighted_spectral_gap_decreases_with_amplitude`. A regressão automatizada confirma, para (N=41) e (k=1,2), a diminuição do hiato nas amplitudes avaliadas e a maior sensibilidade numérica para (k=2).
+
+CI #21 aprovada: run `50155845345`, job `154665399372`, commit testado `146317f0050d228079cc4b45cbdc0f4efc5e2ab4`. **16 testes passaram**, incluindo `test_k2_gap_has_predicted_linear_splitting` e `test_other_modes_have_no_linear_gap_shift`. A aprovação cobre a regressão de quatro modos e a checagem da inclinação de primeira ordem. A derivação contínua e os valores numéricos de inclinação estão registrados em `fundamentos/perturbacao-do-hiato-espectral-modo-degenerado-k2-etapa186-2026-12-17.md`.
