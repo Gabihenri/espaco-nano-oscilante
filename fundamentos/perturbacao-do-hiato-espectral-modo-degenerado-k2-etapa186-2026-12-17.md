@@ -366,3 +366,60 @@ Consequentemente, para k=3,4, cada ramo admite expansão par local, e o resto ap
 Para k=1, os modos +1 e −1 pertencem à mesma classe módulo 1 e podem acoplar; de fato, a matriz efetiva de segunda ordem separa os ramos. O argumento por classes não se aplica a esse caso, cuja seleção do ramo inferior deve continuar baseada na redução perturbativa já apresentada.
 
 **Escopo:** esta justificativa é para o operador periódico com perfil exatamente cos(kx), k=3,4. Não deve ser generalizada para perfis que acoplem classes de Fourier diferentes.
+
+
+## 14. Coeficientes analíticos de quarta ordem para k=3,4
+
+A estimativa numérica da seção 12 pode ser substituída por uma derivação formal exata para os ramos de Fourier que partem de (e^{ix}) (e, por simetria, de (e^{-ix})) quando (k=3,4).
+
+Escreva os modos de uma classe como (n_j=1+jk), (j\in\mathbb Z), e expanda
+[
+e^{a\varepsilon\cos(kx)}
+=\sum_{q\in\mathbb Z}c_q(a,\varepsilon)e^{iqkx},
+\qquad
+c_q(a,\varepsilon)=
+\sum_{r\geq0}
+\frac{(a\varepsilon/2)^{2r+|q|}}{r!(r+|q|)!}.
+]
+Na base de Fourier, o problema generalizado tem matrizes
+[
+N_{j\ell}=n_jn_\ell c_{j-\ell}(1,\varepsilon),
+\qquad
+M_{j\ell}=c_{j-\ell}(3,\varepsilon),
+\qquad
+N(\varepsilon)v=\lambda(\varepsilon)M(\varepsilon)v.
+]
+Fixamos a normalização (v_0=1) e escrevemos
+[
+v_j(\varepsilon)=\sum_{p=1}^4v_{j,p}\varepsilon^p
+\quad(j\ne0),\qquad
+\lambda(\varepsilon)=1+\sum_{p=1}^4\lambda_p\varepsilon^p.
+]
+Igualando a zero, ordem a ordem, os coeficientes de \((N-\lambda M)v\) para (p=1,2,3,4), obtém-se:
+[
+\begin{aligned}
+k=3:\quad
+&\lambda_1=0,\quad \lambda_2=-\frac{41}{10},
+\quad\lambda_3=0,\quad\lambda_4=\frac{67711}{4000};\\
+k=4:\quad
+&\lambda_1=0,\quad \lambda_2=-\frac{19}{6},
+\quad\lambda_3=0,\quad\lambda_4=\frac{35651}{4320}.
+\end{aligned}
+]
+O cálculo pode ser truncado em (j=-4,\ldots,4) sem alterar os coeficientes até quarta ordem: cada acoplamento entre índices separados por (q) começa em ordem \(|q|\) em \(\varepsilon\), de modo que um caminho que sai do modo central e retorna após visitar um índice com \(|j|>4\) só contribui a partir de ordem superior a quatro. A álgebra foi repetida com janelas \(j=-J,\ldots,J\), para (J=4,5,6), e os quatro coeficientes permaneceram idênticos.
+
+Como estabelecido na seção 13, para (k=3,4) cada ramo dentro de sua classe de Fourier é isolado e par em \(\varepsilon\). Portanto, o resultado local é
+[
+\boxed{
+\begin{aligned}
+\lambda_1(\varepsilon,3)
+&=1-\frac{41}{10}\varepsilon^2
++\frac{67711}{4000}\varepsilon^4+O(\varepsilon^6),\\
+\lambda_1(\varepsilon,4)
+&=1-\frac{19}{6}\varepsilon^2
++\frac{35651}{4320}\varepsilon^4+O(\varepsilon^6).
+\end{aligned}}
+]
+A reflexão (x\mapsto-x) relaciona os ramos das classes (+1) e (-1), que têm os mesmos coeficientes. Assim, a expressão também descreve o menor dos dois ramos próximos de 1.
+
+**Classificação:** coeficientes de quarta ordem derivados analiticamente por recorrência formal de Fourier e conferidos por truncamentos independentes; não são mais apenas ajustes numéricos. O resultado é local em \(\varepsilon\), para o operador periódico com perfil exatamente \(\cos(kx)\), (k=3,4). Não é uma conclusão cosmológica nem uma taxa física dimensional.
