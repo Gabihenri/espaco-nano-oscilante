@@ -94,3 +94,8 @@ Para (k=3), os valores são (0.999590, 0.996324, 0.989854, 0.960612) nas quatro 
 **Padrão numérico observado:** nesta faixa e nesta discretização, o hiato diminui com a amplitude para cada (k) avaliado. A redução é muito mais intensa para (k=2) do que para (k=1). Isso é um resultado numérico do operador adotado, não uma lei universal para todos os perfis (phi), nem uma instabilidade física demonstrada.
 
 Foi acrescentado o teste `test_weighted_spectral_gap_decreases_with_amplitude`, que verifica monotonicidade nas cinco amplitudes para (k=1,2) e exige maior variação total em (k=2). A CI correspondente ainda precisa ser confirmada.
+
+
+### Ampliação da regressão por modos
+
+Após a aprovação da CI #19, o teste foi ampliado para (k=1,2,3,4), mantendo (N=41) e as cinco amplitudes. Agora ele exige monotonicidade amostral em cada um dos quatro modos e verifica que a queda total em (k=2) supera as quedas em (k=1,3,4). O commit desta ampliação é `8a28726b62a5652f8e89861dec2b15f524702e05); **esta versão ampliada ainda não tem execução de CI confirmada**. A aprovação 14/14 anterior cobre a versão precedente do teste, que comparava (k=1,2).
