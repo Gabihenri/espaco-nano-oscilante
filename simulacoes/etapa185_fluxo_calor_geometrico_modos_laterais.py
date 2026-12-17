@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Spectral benchmark for geometric heat flow in a 3D conformal metric.
+
+The conformal factor depends only on x, while the scalar is homogeneous in y,z.
+Thus D_gamma^2 u = exp(-2 phi) (u_xx + phi_x u_x), with weighted measure
+exp(3 phi) dx (per unit transverse coordinate area).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+
+import numpy as np
+from scipy.sparse.linalg import expm_multiply
+
+
+def fourier_derivative_matrix(n: int, length: float) -> np.ndarray:
+    modes = np.fft.fftfreq(n, d=1.0 / n)
+    transformed = np.fft.fft(np.eye(n), axis=0)
+    derivative = np.fft.ifft(
+        (1j * 2 * np.pi / length * modes)[:, None] * transformed, axis=0
+    )
+    return derivative.real
+
+
+def run_case(n: int, eps: float, q: int, k: int, s: float) -> dict:
+    length = 2 * np.pi
+    x = np.arange(n) * length / n
+    dx = length / n
+    derivative = fourier_derivative_matrix(n, length)
+    phi = eps * np.cos(k * x)
+    weight = np.exp(3 * phi)
+
+    # Conservative weak form: W A = -D^T K D, with
+    # W=diag(exp(3 phi)), K=diag(exp(phi)).
+    # It discretizes exp(-3 phi) d_x(exp(phi) d_x u).
+    operator = (
+        np.diag(np.exp(-3 * phi))
+        @ (-derivative.T @ np.diag(np.exp(phi)) @ derivative)
+    )
+    initial = np.exp(1j * q * x)
+    numerical = expm_multiply(s * operator, initial)
+
+    # First-order Duhamel prediction for phi=eps*cos(kx).
+    perturbative = np.exp(-s * q * q) * initial
+    for sign in (+1, -1):
+        p = q + sign * k
+        coefficient = q * q - sign * q * k / 2
+        denominator = p * p - q * q
+        quotient = (
+            (np.exp(-s * q * q) - np.exp(-s * p * p)) / denominator
+            if denominator != 0
+            else s * np.exp(-s * q * q)
+        )
+        perturbative += (
+            eps * coefficient * quotient * np.exp(1j * p * x)
+        )
+
+    norm = lambda z: np.sqrt(dx * np.sum(np.abs(z) ** 2))
+    relative_error = float(norm(numerical - perturbative) / norm(numerical))
+    weighted_mass_drift = float(
+        abs(dx * np.sum(weight * (numerical - initial)))
+    )
+    weighted_matrix = np.diag(weight)
+    self_adjoint_defect = float(
+        np.linalg.norm(weighted_matrix @ operator - operator.T @ weighted_matrix)
+        / np.linalg.norm(weighted_matrix @ operator)
+    )
+    coefficients = np.fft.fft(numerical) / n
+    sidebands = {
+        str(p): [
+            float(coefficients[p % n].real),
+            float(coefficients[p % n].imag),
+        ]
+        for p in (q - k, q, q + k)
+    }
+    return {
+        "N": n,
+        "epsilon": eps,
+        "q": q,
+        "k": k,
+        "s": s,
+        "relative_first_order_error": relative_error,
+        "weighted_mass_drift": weighted_mass_drift,
+        "weighted_self_adjoint_defect": self_adjoint_defect,
+        "fourier_coefficients_q_minus_k_q_q_plus_k": sidebands,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--n", type=int, default=128)
+    parser.add_argument("--q", type=int, default=3)
+    parser.add_argument("--k", type=int, default=2)
+    parser.add_argument("--s", type=float, default=0.03)
+    parser.add_argument(
+        "--epsilons", type=float, nargs="+", default=[0.04, 0.02, 0.01]
+    )
+    args = parser.parse_args()
+    results = [
+        run_case(args.n, eps, args.q, args.k, args.s)
+        for eps in args.epsilons
+    ]
+    ratios = [
+        results[i]["relative_first_order_error"]
+        / results[i + 1]["relative_first_order_error"]
+        for i in range(len(results) - 1)
+    ]
+    print(
+        json.dumps(
+            {
+                "model": (
+                    "3D conformal metric with x-dependent conformal factor; "
+                    "scalar homogeneous in transverse directions"
+                ),
+                "results": results,
+                "successive_error_ratios_when_epsilon_halved": ratios,
+            },
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
