@@ -246,3 +246,61 @@ Foi adicionado `test_k2_one_sided_quadratic_coefficient_approaches_one` à suít
 ### CI do teste quadrático unilateral para k=2
 
 A CI Etapa 185 foi concluída com sucesso: run `50162565301` (#25), job `tests`, commit testado `55392f8aad77a18e78cf8cd675ccb68c39cbe306`. O passo `Run Etapa 185 regression tests` terminou com `success`; a suíte completa foi executada sem falhas. Isso homologa o teste numérico de aproximação de c₂(ε) a 1, não a conjectura analítica do coeficiente quadrático.
+
+
+## 11. Derivação analítica do coeficiente quadrático para k=2
+
+A conjectura numérica da seção 10 pode ser resolvida por perturbação do problema generalizado, desde que se mantenha a dependência do parâmetro espectral λ na segunda ordem.
+
+Na base de Fourier (e_n(x)=e^{inx}), o lápis generalizado é (L(\varepsilon,\lambda)=A_\varepsilon-\lambda B_\varepsilon), com
+[
+(A_\varepsilon)_{mn}=mn\,\widehat{e^{\varepsilon f}}(m-n),\qquad
+(B_\varepsilon)_{mn}=\widehat{e^{3\varepsilon f}}(m-n),\qquad f=\cos(2x).
+]
+Escreva
+[
+\lambda=1+\varepsilon\lambda^{(1)}+\varepsilon^2\lambda^{(2)}+o(\varepsilon^2).
+]
+O autoespaço fundamental é (P=\operatorname{span}\{e_1,e_{-1}\}), e (Q=I-P). No primeiro nível,
+[
+P(A_1-B_1)P=
+\begin{pmatrix}0&-2\\-2&0\end{pmatrix}.
+]
+Para o ramo inferior, (\lambda^{(1)}=-2), com vetor próprio (v_+=(1,1)/\sqrt2).
+
+Na segunda ordem, a matriz efetiva sobre P é
+[
+K_{\lambda^{(1)}}=
+P(A_2-B_2-\lambda^{(1)}B_1)P
+-
+P(A_1-B_1)Q\,[Q(A_0-B_0)Q]^{-1}Q(A_1-B_1)P.
+]
+O termo com (\lambda^{(1)}B_1) é indispensável: ele surge da expansão de (\lambda B_\varepsilon) e não pode ser omitido em uma perturbação generalizada.
+
+Para (f=\cos(2x)), temos (\widehat f(\pm2)=1/2), (\widehat{f^2}(0)=1/2), e (\widehat{f^2}(\pm2)=0). Logo,
+[
+P(A_2-B_2)P=-2I,\qquad
+PB_1P=\begin{pmatrix}0&3/2\\3/2&0\end{pmatrix}.
+]
+Além disso, o único modo Q diretamente acoplado a (e_1) é (e_3), mas
+[
+(A_1-B_1)_{3,1}=(3\cdot1-3)\widehat f(2)=0;
+]
+analogamente, o acoplamento de (e_{-1}) a (e_{-3}) é nulo. Portanto, o termo de Schur com Q desaparece nesta ordem. Como (\lambda^{(1)}=-2),
+[
+K_{-2}=-2I+2PB_1P
+=\begin{pmatrix}-2&3\\3&-2\end{pmatrix}.
+]
+O vetor (v_+) tem autovalor (+1), enquanto o vetor ortogonal ((1,-1)/\sqrt2) tem autovalor (-5). O ramo inferior de primeira ordem seleciona (v_+), portanto
+[
+\boxed{\lambda_1(\varepsilon,2)
+=1-2\varepsilon+\varepsilon^2+o(\varepsilon^2),
+\quad \varepsilon\downarrow0.}
+]
+A equivalência unitária por translação de meia-período dá (\lambda_1(\varepsilon,2)=\lambda_1(-\varepsilon,2)). Assim, para o hiato mínimo bilateral,
+[
+\boxed{\lambda_1(\varepsilon,2)
+=1-2|\varepsilon|+\varepsilon^2+o(\varepsilon^2).}
+]
+
+**Status atualizado:** o coeficiente quadrático (+1) está agora derivado analiticamente para o problema contínuo periódico especificado, não apenas conjecturado numericamente. A CI #25 valida a rotina numérica e seu teste de aproximação; ela não é a prova da expansão, que é a derivação de formas acima. A conclusão não se estende automaticamente a perfis (f) diferentes de (\cos(2x)), nem constitui previsão cosmológica ou taxa física dimensional.
