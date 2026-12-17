@@ -216,6 +216,21 @@ class TestGeometricHeatFlow(unittest.TestCase):
                 ]
                 self.assertLess(max(estimates) - min(estimates), 1e-7)
 
+    def test_k2_one_sided_quadratic_coefficient_approaches_one(self):
+        epsilons = (0.01, 0.005, 0.0025, 0.00125)
+        coefficients = [
+            (
+                weighted_spectral_gap(81, eps, 2)["weighted_spectral_gap"]
+                - 1.0 + 2.0 * eps
+            ) / (eps * eps)
+            for eps in epsilons
+        ]
+        self.assertLess(abs(coefficients[-1] - 1.0), 0.002)
+        self.assertLess(
+            abs(coefficients[-1] - 1.0),
+            abs(coefficients[0] - 1.0),
+        )
+
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
