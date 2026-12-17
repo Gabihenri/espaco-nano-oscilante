@@ -15,7 +15,7 @@ Elas não são intercambiáveis.
 
 ## 2. Relação dimensional auditada
 
-Na convenção (c=\hbar=1), o código usa números adimensionais (̄ k_c=k_c/m_{ref}). Restaurando SI e adotando (a_0=1),
+Na convenção (c=\hbar=1), o código usa números adimensionais (\\bar{k}_c=k_c/m_{ref}). Restaurando SI e adotando (a_0=1),
 
 \[
 k_{c,SI}=\bar k_c\frac{m_{ref}c}{\hbar},
@@ -54,7 +54,7 @@ Com (a_0=1),
 m_{ref}c^2=\frac{197.326980459}{\bar k_c}\,\mathrm{eV}.
 \]
 
-Para (̄ k_c=1), isso corresponderia a (m_{ref}c^2\approx197.327\,\mathrm{eV}). O comprimento de onda convencional seria (2\pi\,\mathrm{nm}), não 1 nm.
+Para (\\bar{k}_c=1), isso corresponderia a (m_{ref}c^2\approx197.327\,\mathrm{eV}). O comprimento de onda convencional seria (2\pi\,\mathrm{nm}), não 1 nm.
 
 ### Convenção B — (2\pi/k_c=1\,\mathrm{nm}) hoje
 
@@ -64,7 +64,7 @@ Com (a_0=1),
 m_{ref}c^2=\frac{1239.841984}{\bar k_c}\,\mathrm{eV}.
 \]
 
-Para (̄ k_c=1), isso corresponderia a (m_{ref}c^2\approx1.23984\,\mathrm{keV}).
+Para (\\bar{k}_c=1), isso corresponderia a (m_{ref}c^2\approx1.23984\,\mathrm{keV}).
 
 Os valores acima são apenas consequências dimensionais das duas convenções. **Não selecionam uma massa física**, não identificam uma partícula e não calibram o modelo.
 
@@ -78,7 +78,7 @@ Além disso, os cálculos Hadamard auditados pertencem a um escalar livre de tes
 
 ## 5. Decisão metodológica
 
-- Manter (̄ k_c) como parâmetro adimensional nos resultados atuais.
+- Manter (\\bar{k}_c) como parâmetro adimensional nos resultados atuais.
 - Não reportar comprimento em SI até que (m_{ref}), a normalização de (a) e a origem dinâmica do filtro sejam fixados independentemente.
 - Se uma escala de 1 nm for postulada em etapa futura, declarar explicitamente se ela significa (1/k_c), (2\pi/k_c) ou outra escala física.
 - Comparar a massa necessária com restrições e observáveis somente depois de derivar o mecanismo físico, sem escolher a massa para obter o resultado desejado.
@@ -87,7 +87,7 @@ Além disso, os cálculos Hadamard auditados pertencem a um escalar livre de tes
 
 **Demonstrado:** as relações dimensionais acima e a diferença de fator (2\pi) entre comprimento inverso e comprimento de onda.
 
-**Condicional:** os valores de energia de referência (197,327 eV ou 1,23984 keV para (̄ k_c=1)) dependem da definição escolhida para “1 nm”.
+**Condicional:** os valores de energia de referência (197,327 eV ou 1,23984 keV para (\\bar{k}_c=1)) dependem da definição escolhida para “1 nm”.
 
 **Em aberto:** massa física de referência, mecanismo gerador do corte, amplitude e acoplamento geométrico.
 
