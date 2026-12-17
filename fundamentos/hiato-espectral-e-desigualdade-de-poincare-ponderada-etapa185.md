@@ -61,3 +61,17 @@ CI #16, run `50154543406`, commit `2843ed2d3bc35e867ad1fa6078122c0255680355`: pe
 ## 5. Limite de interpretação
 
 A estimativa é válida para o operador discreto e para o subespaço de média ponderada nula. O valor de (lambda_1) depende de (N,arepsilon,k). Não é uma taxa física em segundos, nem prova estabilidade de perturbações cosmológicas ou da métrica dinâmica. A auditoria dimensional de (s) continua válida.
+
+
+## 6. Correção da hipótese discreta: malha de Fourier ímpar
+
+A formulação anterior omitia uma condição essencial. Na matriz de derivação de Fourier real em número **par** de pontos, o modo de Nyquist tem derivada discreta nula. Assim, além das constantes, aparece um segundo vetor no núcleo de (D). Nesse caso, a desigualdade de Poincaré no espaço definido apenas por média ponderada nula não é válida em geral.
+
+A hipótese correta para a implementação atual é usar (N) ímpar. Para (N) ímpar, a derivada espectral periódica tem núcleo exatamente igual às constantes; portanto, o argumento do núcleo unidimensional, o princípio min-max e o limite exponencial ficam válidos.
+
+A rotina agora:
+- rejeita (N) par;
+- conta numericamente os modos nulos e exige exatamente um;
+- exige vetor de dimensão (N) no quociente de Rayleigh.
+
+Os testes usam (N=33), rejeitam explicitamente (N=32) e comparam o hiato em (N=25,33,41). Esta correção restringe a afirmação anterior: **a prova do hiato e Poincaré é válida na discretização ímpar atualmente implementada; os resultados de dissipação para grades pares continuam válidos, mas não implicam a desigualdade de Poincaré apenas com a condição de média nula.**
