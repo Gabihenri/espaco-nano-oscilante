@@ -136,3 +136,21 @@ A_h=W^{-1}(-D_h^T K_hD_h).
 **CI #13 aprovada:** run `50154097703`, job `154659233828`, commit testado `a1389374d460814d4a230efbcce1004fc0a7706f`. A etapa `Run Etapa 185 regression tests` terminou com sucesso: **10 testes executados, 10 aprovados**. O log confirma nominalmente `test_weighted_l2_energy_is_nonincreasing` e `test_weighted_mass_is_conserved_during_evolution`. A aprovação confirma que a bateria atual importa e executa, incluindo os dois novos testes.
 
 **Interpretação:** há agora uma propriedade de estabilidade comprovada para o fluxo de calor discreto, além das verificações perturbativas. Isso não demonstra estabilidade de uma métrica cosmológica ou de perturbações físicas; essa extensão continua fora do alcance do modelo numérico atual.
+
+
+## 12. Hiato espectral ponderado e decaimento exponencial — CI #16
+
+Foi acrescentado o cálculo do primeiro autovalor positivo de
+[
+H=W^{-1/2}D^TKDW^{-1/2},
+]
+que é simétrica e semidefinida positiva. No subespaço de média ponderada nula, seu menor autovalor positivo (lambda_1) fornece a desigualdade discreta de Poincaré e o limite
+[
+|u(s)|_Wle e^{-lambda_1s}|u(0)|_W.
+]
+
+**CI #16 aprovada:** run `50154543406`, job `154660811549`, commit testado `2843ed2d3bc35e867ad1fa6078122c0255680355`. Foram executados **11 testes, todos aprovados**. O log confirma nominalmente `test_weighted_spectral_gap_and_poincare_bound`, além dos testes de dissipação e conservação.
+
+A aprovação cobre o código e a regressão numérica do hiato em (N=32), (arepsilon=0.03), (k=2), incluindo quocientes de Rayleigh de vetores aleatórios com média ponderada removida. A prova analítica do limite exponencial está no documento de fundamentos citado no índice.
+
+**Limite:** a taxa (lambda_1) é adimensional e dependente da discretização e dos parâmetros. Não representa uma taxa física até que a escala espacial e a difusividade sejam identificadas.
