@@ -67,33 +67,37 @@ def integrate_jets(eps,omega,indices=INDICES):
                     terms.append((a,b,bb,binom(i,a)*binom(j,b)))
             deps[(i,j)]=terms
 
-        def rhs(u,y):
-            co=mp.cos(u)
-            a0=[(mp.mpf(0),base[j],-(1+epsv*co)*base[j],damp[j])
-                for j in range(8)]
-            a1=[(mp.mpf(0),mp.mpf(0),-co*base[j],mp.mpf(0))
-                for j in range(8)]
-            cache={}
-            out=[mp.mpf(0)]*(4*len(group))
-            for ij in group:
-                acc0=acc1=acc2=acc3=mp.mpf(0)
-                for a,b,bb,factor in deps[ij]:
-                    if bb in local_pos:
-                        off=4*local_pos[bb]
-                        m0,m1,m2,m3=y[off],y[off+1],y[off+2],y[off+3]
-                    else:
-                        if bb not in cache:
-                            cache[bb]=solutions[bb](u)
-                        lower=cache[bb]
-                        m0,m1,m2,m3=lower
-                    A=(a1 if a else a0)[b]
-                    acc0+=factor*(A[0]*m0+A[1]*m2)
-                    acc1+=factor*(A[0]*m1+A[1]*m3)
-                    acc2+=factor*(A[2]*m0+A[3]*m2)
-                    acc3+=factor*(A[2]*m1+A[3]*m3)
-                k=4*local_pos[ij]
-                out[k],out[k+1],out[k+2],out[k+3]=acc0,acc1,acc2,acc3
-            return tuple(out)
+        def make_rhs(group,local_pos,deps):
+            def rhs(u,y):
+                co=mp.cos(u)
+                a0=[(mp.mpf(0),base[j],-(1+epsv*co)*base[j],damp[j])
+                    for j in range(8)]
+                a1=[(mp.mpf(0),mp.mpf(0),-co*base[j],mp.mpf(0))
+                    for j in range(8)]
+                cache={}
+                out=[mp.mpf(0)]*(4*len(group))
+                for ij in group:
+                    acc0=acc1=acc2=acc3=mp.mpf(0)
+                    for a,b,bb,factor in deps[ij]:
+                        if bb in local_pos:
+                            off=4*local_pos[bb]
+                            m0,m1,m2,m3=y[off],y[off+1],y[off+2],y[off+3]
+                        else:
+                            if bb not in cache:
+                                cache[bb]=solutions[bb](u)
+                            lower=cache[bb]
+                            m0,m1,m2,m3=lower
+                        A=(a1 if a else a0)[b]
+                        acc0+=factor*(A[0]*m0+A[1]*m2)
+                        acc1+=factor*(A[0]*m1+A[1]*m3)
+                        acc2+=factor*(A[2]*m0+A[3]*m2)
+                        acc3+=factor*(A[2]*m1+A[3]*m3)
+                    k=4*local_pos[ij]
+                    out[k],out[k+1],out[k+2],out[k+3]=acc0,acc1,acc2,acc3
+                return tuple(out)
+            return rhs
+
+        rhs=make_rhs(group,local_pos,deps)
 
         y0=[]
         for ij in group:
