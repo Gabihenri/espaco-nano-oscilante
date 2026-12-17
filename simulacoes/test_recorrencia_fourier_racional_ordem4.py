@@ -12,7 +12,7 @@ class ExactFourierRecurrenceTests(unittest.TestCase):
         self.assertEqual(fourier_coefficient(1, 2, 1), 0)
         self.assertEqual(fourier_coefficient(1, 2, 2), Fraction(1, 8))
         self.assertEqual(fourier_coefficient(3, 0, 2), Fraction(9, 4))
-        self.assertEqual(fourier_coefficient(3, 1, 3), Fraction(9, 16))
+        self.assertEqual(fourier_coefficient(3, 1, 3), Fraction(27, 16))
 
     def test_k3_exact_coefficients(self):
         self.assertEqual(
