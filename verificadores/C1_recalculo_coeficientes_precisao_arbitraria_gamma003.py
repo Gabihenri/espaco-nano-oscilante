@@ -47,12 +47,12 @@ def integrate_jets(eps,omega,indices=INDICES):
                 fac=(-1)**j*mp.factorial(j)
                 derivs[(0,j)]=(
                     mp.mpf(0), fac*omega**(-(j+1)),
-                    -(1+eps*co)*(-1)**j*mp.factorial(j+1)*omega**(-(j+2)),
+                    -(1+eps*co)*(-1)**j*mp.factorial(j)*omega**(-(j+1)),
                     -2*GAMMA*fac*omega**(-(j+1)))
             if j+1<=7:
                 derivs[(1,j)]=(
                     mp.mpf(0),mp.mpf(0),
-                    -co*(-1)**j*mp.factorial(j+1)*omega**(-(j+2)),
+                    -co*(-1)**j*mp.factorial(j)*omega**(-(j+1)),
                     mp.mpf(0))
         mats={}
         for ij,n in index_pos.items():
