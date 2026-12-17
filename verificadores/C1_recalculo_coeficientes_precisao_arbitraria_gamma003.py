@@ -36,66 +36,91 @@ def z_derivatives(omega,order=7):
     return out
 
 def integrate_jets(eps,omega,indices=INDICES):
-    # Monta uma vez a topologia triangular das dependências do jet.
-    # A antiga implementação reconstruía dicionários e matrizes em cada
-    # avaliação do RHS; aqui os offsets e fatores binomiais são pré-computados.
+    # Integração triangular por peso 2*i+j. Cada bloco contém apenas as
+    # sensibilidades de um mesmo peso; todas as dependências não diagonais
+    # pertencem a blocos já integrados. Evita um único sistema de 320 ODEs.
     tol=mp.mpf(ACTIVE_TOL)
     index_pos={ij:n for n,ij in enumerate(indices)}
-    deps=[]
-    for i,j in indices:
-        terms=[]
-        for a in range(min(i,1)+1):
-            for b in range(j+1):
-                aa=(a,b); bb=(i-a,j-b)
-                if aa not in index_pos or bb not in index_pos:
-                    continue
-                terms.append((a,b,4*index_pos[bb],binom(i,a)*binom(j,b)))
-        deps.append(terms)
+    groups={}
+    for ij in indices:
+        groups.setdefault(2*ij[0]+ij[1],[]).append(ij)
 
-    # Derivadas em Omega da matriz A: fatores independentes de u são
-    # pré-computados; somente cos(u) varia durante a integração.
+    # Derivadas em Omega da matriz A: fatores independentes de u.
     base=[((-1)**j)*mp.factorial(j)*omega**(-(j+1)) for j in range(8)]
     damp=[-2*GAMMA*x for x in base]
     epsv=eps
-    def rhs(u,y):
-        co=mp.cos(u)
-        a0=[(mp.mpf(0),base[j],-(1+epsv*co)*base[j],damp[j])
-            for j in range(8)]
-        a1=[(mp.mpf(0),mp.mpf(0),-co*base[j],mp.mpf(0))
-            for j in range(8)]
-        out=[mp.mpf(0)]*(4*len(indices))
-        for n,terms in enumerate(deps):
-            acc0=acc1=acc2=acc3=mp.mpf(0)
-            for a,b,off,factor in terms:
-                A=(a1 if a else a0)[b]
-                m0,m1,m2,m3=y[off],y[off+1],y[off+2],y[off+3]
-                acc0+=factor*(A[0]*m0+A[1]*m2)
-                acc1+=factor*(A[0]*m1+A[1]*m3)
-                acc2+=factor*(A[2]*m0+A[3]*m2)
-                acc3+=factor*(A[2]*m1+A[3]*m3)
-            k=4*n
-            out[k],out[k+1],out[k+2],out[k+3]=acc0,acc1,acc2,acc3
-        return tuple(out)
+    solutions={}
+    endpoints={}
 
-    y0=[]
-    for ij in indices:
-        y0.extend((mp.mpf(1),mp.mpf(0),mp.mpf(0),mp.mpf(1))
-                  if ij==(0,0) else (mp.mpf(0),)*4)
-    print("JET_START components={} degree={} tol={}".format(len(y0),DEGREE,mp.nstr(tol,6)), flush=True)
-    sol=mp.odefun(rhs,mp.mpf(0),tuple(y0),tol=tol,degree=DEGREE)
-    y=sol(TWO_PI)
-    print("JET_DONE components={} omega={}".format(len(y0),mp.nstr(omega,10)), flush=True)
+    for weight,group in sorted(groups.items()):
+        local_pos={ij:n for n,ij in enumerate(group)}
+        deps={}
+        for i,j in group:
+            terms=[]
+            for a in range(min(i,1)+1):
+                for b in range(j+1):
+                    aa=(a,b); bb=(i-a,j-b)
+                    if bb not in index_pos:
+                        continue
+                    if aa not in ((0,b),(1,b)):
+                        continue
+                    terms.append((a,b,bb,binom(i,a)*binom(j,b)))
+            deps[(i,j)]=terms
+
+        def rhs(u,y):
+            co=mp.cos(u)
+            a0=[(mp.mpf(0),base[j],-(1+epsv*co)*base[j],damp[j])
+                for j in range(8)]
+            a1=[(mp.mpf(0),mp.mpf(0),-co*base[j],mp.mpf(0))
+                for j in range(8)]
+            cache={}
+            out=[mp.mpf(0)]*(4*len(group))
+            for ij in group:
+                acc0=acc1=acc2=acc3=mp.mpf(0)
+                for a,b,bb,factor in deps[ij]:
+                    if bb in local_pos:
+                        off=4*local_pos[bb]
+                        m0,m1,m2,m3=y[off],y[off+1],y[off+2],y[off+3]
+                    else:
+                        if bb not in cache:
+                            cache[bb]=solutions[bb](u)
+                        lower=cache[bb]
+                        m0,m1,m2,m3=lower
+                    A=(a1 if a else a0)[b]
+                    acc0+=factor*(A[0]*m0+A[1]*m2)
+                    acc1+=factor*(A[0]*m1+A[1]*m3)
+                    acc2+=factor*(A[2]*m0+A[3]*m2)
+                    acc3+=factor*(A[2]*m1+A[3]*m3)
+                k=4*local_pos[ij]
+                out[k],out[k+1],out[k+2],out[k+3]=acc0,acc1,acc2,acc3
+            return tuple(out)
+
+        y0=[]
+        for ij in group:
+            y0.extend((mp.mpf(1),mp.mpf(0),mp.mpf(0),mp.mpf(1))
+                      if ij==(0,0) else (mp.mpf(0),)*4)
+        print("JET_BLOCK_START weight={} matrices={} components={}".format(
+            weight,len(group),len(y0)),flush=True)
+        sol=mp.odefun(rhs,mp.mpf(0),tuple(y0),tol=tol,degree=DEGREE)
+        endpoint=sol(TWO_PI)
+        for ij,n in local_pos.items():
+            solutions[ij]=lambda u, sol=sol, n=n: sol(u)[4*n:4*n+4]
+            endpoints[ij]=endpoint[4*n:4*n+4]
+        print("JET_BLOCK_DONE weight={} matrices={}".format(
+            weight,len(group)),flush=True)
+
     z=z_derivatives(omega,7)
     F={}
     for ij,n in index_pos.items():
-        k=4*n
-        val=y[k]+y[k+3]
+        y=endpoints[ij]
+        val=y[0]+y[3]
         if ij==(0,0):
             val+=1+z[0]
         elif ij[0]==0:
             val+=z[ij[1]]
         F[ij]=val
-    det0=y[0]*y[3]-y[2]*y[1]
+    y00=endpoints[(0,0)]
+    det0=y00[0]*y00[3]-y00[2]*y00[1]
     return F,abs(det0-z[0])
 
 def coeffs_from_jets(F):
