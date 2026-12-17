@@ -71,3 +71,14 @@ A Etapa 184 foi esclarecida para indicar que o operador \(A_1=-2f\partial_x^2+f'
 ## 7. Próxima etapa
 
 Executar uma auditoria de convergência espectral: \(N=64,96,128,192\), múltiplos pares \((q,k)\), vários \(s\), e amplitudes progressivamente menores. Separar erro de discretização, erro de Krylov e resto perturbativo. Só então ampliar a interpretação física.
+
+## 8. Extensão de convergência espectral
+
+Foi feita uma varredura adicional com \(N=64,96,128,192\), mantendo \(\varepsilon=0.02\), para três combinações:
+- \((q,k,s)=(3,2,0.03)\): erro relativo \(1.25624645\times10^{-4}\) em todas as quatro resoluções, com variação relativa inferior a \(2\times10^{-10}\);
+- \((q,k,s)=(4,1,0.02)\): erro relativo \(1.15738461\times10^{-4}\), estável nas quatro resoluções;
+- \((q,k,s)=(5,3,0.01)\): erro relativo \(1.14026647\times10^{-4}\), estável nas quatro resoluções.
+
+Em todos os casos, a deriva da massa ponderada permaneceu abaixo de \(8.3\times10^{-15}\), e o defeito de autoadjunção abaixo de \(1.5\times10^{-16}\). Para esses perfis suaves e modos baixos, a discretização espectral já está essencialmente convergida em \(N=64\).
+
+Essa comparação isola o erro espacial de discretização para os casos testados; não substitui uma análise do erro de Krylov em parâmetros extremos nem garante convergência para frequências próximas do corte de Nyquist.
