@@ -796,3 +796,6 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Calibração condicional de (k_c) para uma escala nominal de 1 nm](fundamentos/calibracao-condicional-kc-escala-nanometrica.md)
 - [Diário de pesquisa](diario_de_pesquisa/2026-12-17-calibracao-condicional-kc-nanometro.md)
 - Distingue (1/k_c) de (2\pi/k_c); para ̄k_c=1, as massas de referência condicionais são 197,327 eV e 1,23984 keV, respectivamente. Não escolhe massa física nem identifica (k_c) com uma escala métrica real.
+
+
+- [Etapa 183 — filtro gaussiano como fluxo de calor espacial](fundamentos/filtro-gaussiano-fluxo-calor-espacial.md) — identidade exata com o semigrupo de calor; raio e-fold e RMS do núcleo; auditoria confirmou que o filtro multiplica a amplitude Bogoliubov e que observáveis quadráticos usam seu quadrado. Não deriva a origem dinâmica de k_c.
