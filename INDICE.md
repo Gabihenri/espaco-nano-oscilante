@@ -1,3 +1,4 @@
+- **Extensão do teste de amplitude da Etapa 185:** `simulacoes/auditoria-reproducao-independente-etapa185-2026-12-17.md`; cinco testes no arquivo de regressão, incluindo resto quadrático até ε=0,005. Reproduzido localmente; CI remota ainda não confirmada.
 - **Auditoria independente da Etapa 185 (17/12/2026):** `simulacoes/auditoria-reproducao-independente-etapa185-2026-12-17.md`. Reimplementação e reprodução dos quatro critérios: 4/4 aprovados; varredura N=64,96,128,192 confirmada em três combinações (q,k,s). CI remota continua não confirmada.
 ## Etapa 185 — teste espectral do fluxo de calor geométrico
 - [Relatório](simulacoes/etapa-185-teste-espectral-fluxo-calor-geometrico.md) — bandas laterais q±k observadas; erro de primeira ordem com escala quadrática em ε; convergência em N=64,96,128,192 para três pares (q,k,s); 4 testes locais aprovados, sem CI remota homologada.
