@@ -188,3 +188,13 @@ A discretização espectral em grade ímpar N=81 foi avaliada em três amplitude
 A aproximação converge para os coeficientes previstos quando ε diminui. Foi acrescentado teste de regressão que exige erro inferior a 0,002 na menor amplitude e melhoria em relação à maior amplitude. Trata-se de validação numérica finita da implementação, não de substituto para a derivação perturbativa.
 
 **Escopo:** os coeficientes pertencem ao problema contínuo periódico unidimensional de autovalor generalizado definido neste documento e à sua discretização espectral. Não são, sem identificação de escala e equações dinâmicas adicionais, taxas físicas ou previsões cosmológicas.
+
+
+### Homologação do teste de segunda ordem
+
+A CI da Etapa 185 acionada pelo commit do novo teste foi concluída:
+- run `50159119982`;
+- job `tests`, conclusão `success`;
+- etapa `Run Etapa 185 regression tests`, conclusão `success`.
+
+A suíte passou com o teste adicional dos coeficientes (c_1=-5/6), (c_3=-41/10), (c_4=-19/6). A CI confirma a execução dos testes numéricos da implementação; a derivação dos coeficientes permanece uma demonstração analítica separada.
