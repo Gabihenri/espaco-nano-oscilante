@@ -83,3 +83,30 @@ Foi feita uma varredura adicional com \(N=64,96,128,192\), mantendo \(\varepsilo
 Em todos os casos, a deriva da massa ponderada permaneceu abaixo de \(8.3\times10^{-15}\), e o defeito de autoadjunção abaixo de \(1.5\times10^{-16}\). Para esses perfis suaves e modos baixos, a discretização espectral já está essencialmente convergida em \(N=64\).
 
 Essa comparação isola o erro espacial de discretização para os casos testados; não substitui uma análise do erro de Krylov em parâmetros extremos nem garante convergência para frequências próximas do corte de Nyquist.
+
+
+## 9. Auditoria direta do resto do operador até segunda ordem
+
+Foi acrescentado o diagnóstico `operator_expansion_remainder`, que mede diretamente
+\[
+\frac{\|A_h(\varepsilon)-A_{0,h}-\varepsilon A_{1,h}-\varepsilon^2A_{2,h}\|_F}
+{\|A_h(\varepsilon)\|_F}.
+\]
+Essa medição é anterior à evolução temporal: separa o truncamento de Taylor do operador dos erros introduzidos ao aplicar o semigrupo numérico.
+
+Para (N=64), os valores locais foram:
+
+| (k) | (arepsilon) | Resto relativo de Frobenius |
+|---:|---:|---:|
+| 1 | 0,04 | (6,11660\times10^{-5}) |
+| 1 | 0,02 | (7,66198\times10^{-6}) |
+| 1 | 0,01 | (9,58256\times10^{-7}) |
+| 3 | 0,04 | (1,21321\times10^{-4}) |
+| 3 | 0,02 | (1,52060\times10^{-5}) |
+| 3 | 0,01 | (1,90203\times10^{-6}) |
+
+As razões ao reduzir (arepsilon) pela metade foram, para (k=1), aproximadamente 7,9831 e 7,9958; para (k=3), 7,9785 e 7,9946. Isso é compatível com resto (O(\varepsilon^3)) do operador discreto nos parâmetros medidos.
+
+Foi adicionado teste automatizado para (k=1,3), com faixa de aceitação [7,4; 8,6]. A verificação numérica independente local confirmou as razões acima. **Aguardando execução remota do workflow:** não classificar esta nova bateria como CI homologada até consultar uma execução GitHub associada ao commit.
+
+**Limite:** a norma de Frobenius relativa é um diagnóstico finito-dimensional, não uma estimativa uniforme em (N), nem uma prova de convergência para o operador contínuo. A próxima análise deve estudar dependência em (N), (k) e normas induzidas/ponderadas, além do condicionamento do gerador em blocos.
