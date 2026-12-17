@@ -107,7 +107,7 @@ A passagem para uma interpretação física exige identificar parâmetros dimens
 - Relação entre o operador espectral e um mecanismo físico bem definido.
 - Identificação dimensional de escalas e parâmetros.
 - Compatibilidade com limites energéticos e observacionais.
-- Análise de retroação semic clássica, somente após a estrutura física estar suficientemente estabelecida.
+- Análise de retroação semiclassica, somente após a estrutura física estar suficientemente estabelecida.
 
 ## 10. Próximas perguntas que orientam a pesquisa
 
