@@ -165,3 +165,6 @@ A rotina do hiato agora aceita somente (N) ímpar e verifica que a nulidade num�
 A afirmação de hiato/Poincaré fica, portanto, restrita à implementação com grade ímpar. Os testes de dissipação e conservação em grades pares permanecem válidos, mas não provam decaimento exponencial no espaço de média nula.
 
 CI #17 foi disparada pelos commits `f89578895d53fefbabe9dee487e316c82c89b89d` e `8adff2fe4f1c18962119803045d80bad0f314fe3`; estado a confirmar.
+
+
+CI #18 aprovada: run `50154942771`, job `154662210492`, commit de teste `8adff2fe4f1c18962119803045d80bad0f314fe3`. **13 testes passaram**, incluindo rejeição explícita de grade par e convergência do hiato nas grades ímpares (N=25,33,41). O teste confirma numericamente a estabilidade do valor do hiato entre as duas maiores resoluções dentro da tolerância definida.
