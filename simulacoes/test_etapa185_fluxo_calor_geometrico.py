@@ -3,7 +3,7 @@ import unittest
 from etapa185_fluxo_calor_geometrico_modos_laterais import (
     run_case,
     run_second_order_case,
-    operator_expansion_remainder,
+    operator_expansion_remainder,\n    run_energy_decay_case,
 )
 
 
@@ -89,7 +89,24 @@ class TestGeometricHeatFlow(unittest.TestCase):
                         self.assertGreater(ratio, 7.4)
                         self.assertLess(ratio, 8.6)
 
-    def test_sidebands_are_present(self):
+
+    def test_weighted_l2_energy_is_nonincreasing(self):
+        result = run_energy_decay_case(
+            64, 0.03, 3, 2, (0.0, 0.005, 0.01, 0.02, 0.04)
+        )
+        norms = result["weighted_l2_norms"]
+        for earlier, later in zip(norms, norms[1:]):
+            self.assertLessEqual(later, earlier + 1e-11)
+
+    def test_weighted_mass_is_conserved_during_evolution(self):
+        result = run_energy_decay_case(
+            64, 0.03, 3, 2, (0.0, 0.01, 0.03, 0.06)
+        )
+        masses = [complex(*parts) for parts in result["weighted_masses"]]
+        reference = masses[0]
+        for mass in masses[1:]:
+            self.assertLess(abs(mass - reference), 1e-10)
+\n    def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
         self.assertGreater(abs(complex(*coeffs["1"])), 1e-4)
