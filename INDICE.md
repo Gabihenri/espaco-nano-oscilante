@@ -1,3 +1,4 @@
+- **CI Etapa 185 homologada:** GitHub Actions #2 (run ID 50152227746), disparada pelo commit `0aa665a69cd5ff21adb468b911dd3dd47481ae37`; job `tests` e etapa de regressão concluídos com `success`, incluindo a extensão de amplitude até ε=0,005.
 - **Extensão do teste de amplitude da Etapa 185:** `simulacoes/auditoria-reproducao-independente-etapa185-2026-12-17.md`; cinco testes no arquivo de regressão, incluindo resto quadrático até ε=0,005. Reproduzido localmente; CI remota ainda não confirmada.
 - **Auditoria independente da Etapa 185 (17/12/2026):** `simulacoes/auditoria-reproducao-independente-etapa185-2026-12-17.md`. Reimplementação e reprodução dos quatro critérios: 4/4 aprovados; varredura N=64,96,128,192 confirmada em três combinações (q,k,s). CI remota continua não confirmada.
 ## Etapa 185 — teste espectral do fluxo de calor geométrico
