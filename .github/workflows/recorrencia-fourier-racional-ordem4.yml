@@ -1,0 +1,26 @@
+name: Exact rational Fourier perturbation recurrence
+
+on:
+  push:
+    paths:
+      - "simulacoes/recorrencia_fourier_racional_ordem4.py"
+      - "simulacoes/test_recorrencia_fourier_racional_ordem4.py"
+      - ".github/workflows/recorrencia-fourier-racional-ordem4.yml"
+  pull_request:
+    paths:
+      - "simulacoes/recorrencia_fourier_racional_ordem4.py"
+      - "simulacoes/test_recorrencia_fourier_racional_ordem4.py"
+      - ".github/workflows/recorrencia-fourier-racional-ordem4.yml"
+
+jobs:
+  exact-rational-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact rational recurrence tests
+        run: python -m unittest discover -s simulacoes -p "test_recorrencia_fourier_racional_ordem4.py" -v
+      - name: Print exact coefficients
+        run: python simulacoes/recorrencia_fourier_racional_ordem4.py
