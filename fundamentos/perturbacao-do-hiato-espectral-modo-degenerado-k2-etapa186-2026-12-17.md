@@ -336,7 +336,7 @@ Os números são compatíveis com
 +8,25246\,\varepsilon^4+O(\varepsilon^6).
 \]
 
-**Classificação:** coeficientes de quarta ordem estimados numericamente, não derivados analiticamente. A estabilidade entre três grades mostra que o erro de discretização espacial é pequeno nos casos testados; não demonstra por si só a existência do desenvolvimento assintótico nem fixa os coeficientes exatos.
+**Classificação histórica da seção 12:** nesta etapa inicial, os coeficientes de quarta ordem eram apenas estimativas numéricas. A derivação analítica posterior para k=3,4 está registrada na seção 14 e substitui essa classificação nesses dois casos. Para k=1, o coeficiente continua apenas estimado numericamente.
 
 Foi acrescentado o teste test_fourth_order_gap_coefficients_are_grid_stable à suíte Etapa 185. O teste refaz o ajuste em três grades e verifica estabilidade inter-grade e proximidade dos valores de referência. O commit do teste é 198c514854e4ec6165d4c81e04b8841932c01d4a.
 
