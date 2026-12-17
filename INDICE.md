@@ -1,3 +1,8 @@
+## Etapa 185 — teste espectral do fluxo de calor geométrico
+- [Relatório](simulacoes/etapa-185-teste-espectral-fluxo-calor-geometrico.md) — bandas laterais q±k observadas; erro de primeira ordem com escala quadrática em ε na faixa testada; 3 testes locais aprovados, sem CI remota homologada.
+- [Implementação](simulacoes/etapa185_fluxo_calor_geometrico_modos_laterais.py)
+- [Testes](simulacoes/test_etapa185_fluxo_calor_geometrico.py)
+
 ## Etapa 184 — Laplaciano geométrico e filtro gaussiano
 - [Derivação](fundamentos/etapa-184-laplaciano-geometrico-filtro-gaussiano.md) — demonstra que o Laplace–Beltrami da métrica conforme não é o Laplaciano plano; primeira ordem acopla modos laterais (q\pm k). Próximo: teste espectral numérico. Não identifica o filtro com dinâmica da métrica.
 
