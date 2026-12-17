@@ -114,8 +114,9 @@ class TestGeometricHeatFlow(unittest.TestCase):
 
 
     def test_weighted_spectral_gap_and_poincare_bound(self):
-        n, eps, k = 32, 0.03, 2
+        n, eps, k = 33, 0.03, 2
         spectrum = weighted_spectral_gap(n, eps, k)
+        self.assertEqual(spectrum["nullity"], 1)
         self.assertLess(abs(spectrum["zero_eigenvalue_estimate"]), 1e-10)
         gap = spectrum["weighted_spectral_gap"]
         self.assertGreater(gap, 0.0)
@@ -124,6 +125,21 @@ class TestGeometricHeatFlow(unittest.TestCase):
             vector = rng.normal(size=n)
             quotient = weighted_poincare_quotient(vector, n, eps, k)
             self.assertGreaterEqual(quotient + 1e-10, gap)
+
+
+    def test_even_grid_is_rejected_for_weighted_spectral_gap(self):
+        with self.assertRaises(ValueError):
+            weighted_spectral_gap(32, 0.03, 2)
+        with self.assertRaises(ValueError):
+            weighted_poincare_quotient(np.ones(32), 32, 0.03, 2)
+
+    def test_weighted_spectral_gap_converges_on_odd_grids(self):
+        gaps = [
+            weighted_spectral_gap(n, 0.03, 2)["weighted_spectral_gap"]
+            for n in (25, 33, 41)
+        ]
+        self.assertLess(abs(gaps[1] - gaps[2]), 1e-9)
+        self.assertLess(abs(gaps[0] - gaps[2]), 1e-7)
 
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
