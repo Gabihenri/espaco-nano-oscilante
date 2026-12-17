@@ -163,6 +163,25 @@ class TestGeometricHeatFlow(unittest.TestCase):
         self.assertGreater(total_drop[2], total_drop[3])
         self.assertGreater(total_drop[2], total_drop[4])
 
+    def test_k2_gap_has_predicted_linear_splitting(self):
+        epsilons = (0.01, 0.005, 0.0025)
+        slopes = [
+            (1.0 - weighted_spectral_gap(41, eps, 2)["weighted_spectral_gap"])
+            / eps
+            for eps in epsilons
+        ]
+        self.assertLess(abs(slopes[-1] - 2.0), 0.08)
+        self.assertLess(abs(slopes[-1] - 2.0), abs(slopes[0] - 2.0))
+
+    def test_other_modes_have_no_linear_gap_shift(self):
+        eps = 0.0025
+        for k in (1, 3, 4):
+            with self.subTest(k=k):
+                slope = (
+                    1.0 - weighted_spectral_gap(41, eps, k)["weighted_spectral_gap"]
+                ) / eps
+                self.assertLess(abs(slope), 0.08)
+
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
