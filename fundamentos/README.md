@@ -49,3 +49,5 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Padrões, escalas e conjecturas físicas derivadas dos resultados homologados — 16/12/2026](padroes-escalas-conjecturas-fisicas-2026-12-16.md)
 
 - [Calibração condicional de (k_c) para 1 nm — Etapa 182](calibracao-condicional-kc-escala-nanometrica.md) — conversão dimensional condicional; não fixa massa de referência nem identifica fisicamente o corte.
+
+- [Filtro gaussiano como fluxo de calor espacial — Etapa 183](filtro-gaussiano-fluxo-calor-espacial.md) — interpreta o perfil espectral como suavização heat-kernel e distingue largura de amplitude e potência.
