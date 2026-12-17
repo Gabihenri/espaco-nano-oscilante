@@ -75,18 +75,19 @@ class TestGeometricHeatFlow(unittest.TestCase):
 
 
     def test_discrete_operator_expansion_remainder_is_cubic(self):
-        for k in (1, 3):
-            with self.subTest(k=k):
-                errors = [
-                    operator_expansion_remainder(64, eps, k)[
-                        "relative_operator_remainder_frobenius"
+        for n in (32, 64, 128):
+            for k in (1, 3):
+                with self.subTest(n=n, k=k):
+                    errors = [
+                        operator_expansion_remainder(n, eps, k)[
+                            "relative_operator_remainder_frobenius"
+                        ]
+                        for eps in (0.04, 0.02, 0.01)
                     ]
-                    for eps in (0.04, 0.02, 0.01)
-                ]
-                ratios = [errors[i] / errors[i + 1] for i in range(2)]
-                for ratio in ratios:
-                    self.assertGreater(ratio, 7.4)
-                    self.assertLess(ratio, 8.6)
+                    ratios = [errors[i] / errors[i + 1] for i in range(2)]
+                    for ratio in ratios:
+                        self.assertGreater(ratio, 7.4)
+                        self.assertLess(ratio, 8.6)
 
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
