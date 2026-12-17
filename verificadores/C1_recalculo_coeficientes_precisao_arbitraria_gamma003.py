@@ -152,8 +152,8 @@ def one_precision(dps, initial_guess=None):
         calls+=1
         r0,r1=Fc[(0,0)],Fc[(0,1)]
         residual=max(abs(r0),abs(r1))
-        print("CRITICAL_ITER dps={} iteration={} residual={}".format(
-            dps,iteration,mp.nstr(residual,8)),flush=True)
+        print("CRITICAL_ITER dps={} iteration={} residual={} eps={} omega={}".format(
+            dps,iteration,mp.nstr(residual,8),mp.nstr(epsc,dps-5),mp.nstr(omegac,dps-5)),flush=True)
         if residual<=tol:
             break
         jac=mp.matrix([[Fc[(1,0)],Fc[(0,1)]],
