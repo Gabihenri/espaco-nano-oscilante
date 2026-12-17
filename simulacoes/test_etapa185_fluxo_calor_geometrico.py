@@ -19,6 +19,15 @@ class TestGeometricHeatFlow(unittest.TestCase):
         self.assertGreater(ratio, 3.8)
         self.assertLess(ratio, 4.2)
 
+    def test_spectral_resolution_convergence(self):
+        coarse = run_case(64, 0.02, 3, 2, 0.03)
+        fine = run_case(128, 0.02, 3, 2, 0.03)
+        relative_difference = abs(
+            coarse["relative_first_order_error"]
+            - fine["relative_first_order_error"]
+        ) / fine["relative_first_order_error"]
+        self.assertLess(relative_difference, 1e-8)
+
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
