@@ -38,3 +38,8 @@ A conversão evidencia uma ambiguidade dimensional que precisa ser decidida ante
 ## Próximo passo
 
 Auditar a cadeia que define o filtro (f_k) e determinar se existe alguma equação de movimento ou princípio variacional capaz de produzir (k_c) sem ajuste ad hoc. Manter separado esse problema do recálculo numérico dos coeficientes da dobra C1.
+
+
+## Nota operacional — recálculo C1 em precisão arbitrária
+
+A execução `49996143008` do workflow `C1 — recálculo de coeficientes da dobra em precisão arbitrária` terminou com conclusão `failure` no job `154111154775`. O endpoint de logs retornou indisponibilidade do arquivo e não há artefato listado; portanto, não foi possível identificar a exceção ou distinguir falha numérica de interrupção/cancelamento. **Não** se declara erro matemático nem resultado homologado. A rotina e a execução precisam ser diagnosticadas com log persistente antes de usar os coeficientes C–I como resultado de alta precisão. Esta pendência é independente da derivação dimensional da Etapa 182.
