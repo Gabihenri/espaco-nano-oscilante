@@ -1,6 +1,6 @@
 # Etapa 185 — teste espectral do fluxo de calor geométrico
 
-**Estado:** experimento numérico reproduzido localmente; três testes locais aprovados. Não há CI GitHub homologada nesta etapa.
+**Estado:** experimento numérico reproduzido localmente; quatro testes locais aprovados. Não há CI GitHub homologada nesta etapa.
 
 ## 1. Objetivo
 
@@ -50,12 +50,13 @@ A deriva da massa ponderada \(\int e^{3\phi}u\,dx\) ficou entre \(2.7\times10^{-
 
 ## 4. Testes automatizados locais
 
-Foram executados três testes locais sobre a implementação equivalente:
+Foram executados quatro testes locais sobre a implementação equivalente:
 1. autoadjunção ponderada e conservação da massa ponderada;
 2. razão de erro entre amplitudes \(\varepsilon\) e \(\varepsilon/2\), exigindo intervalo [3,8; 4,2];
-3. presença de ambos os modos laterais.
+3. presença de ambos os modos laterais;
+4. estabilidade do erro entre N=64 e N=128.
 
-**Resultado:** 3/3 aprovados. A execução foi local; não deve ser descrita como CI GitHub. O script e os testes foram adicionados ao repositório, mas a execução automatizada do workflow remoto ainda precisa ser consultada.
+**Resultado:** 4/4 aprovados. A execução foi local; não deve ser descrita como CI GitHub. O script e os testes foram adicionados ao repositório, mas a execução automatizada do workflow remoto ainda precisa ser consultada.
 
 ## 5. Interpretação e limites
 
