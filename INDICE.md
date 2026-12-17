@@ -1,5 +1,5 @@
 ## Etapa 185 — teste espectral do fluxo de calor geométrico
-- [Relatório](simulacoes/etapa-185-teste-espectral-fluxo-calor-geometrico.md) — bandas laterais q±k observadas; erro de primeira ordem com escala quadrática em ε na faixa testada; 3 testes locais aprovados, sem CI remota homologada.
+- [Relatório](simulacoes/etapa-185-teste-espectral-fluxo-calor-geometrico.md) — bandas laterais q±k observadas; erro de primeira ordem com escala quadrática em ε; convergência em N=64,96,128,192 para três pares (q,k,s); 4 testes locais aprovados, sem CI remota homologada.
 - [Implementação](simulacoes/etapa185_fluxo_calor_geometrico_modos_laterais.py)
 - [Testes](simulacoes/test_etapa185_fluxo_calor_geometrico.py)
 
