@@ -63,7 +63,7 @@ O teste automatizado foi ampliado para verificar também \\(\\varepsilon=0.02,0.
 | 0,01 | \\(3.14044193\\times10^{-5}\\) |
 | 0,005 | \\(7.85099589\\times10^{-6}\\) |
 
-As razões sucessivas são aproximadamente 4,00089 e 4,00022. Portanto, a escala quadrática permanece observável até \\(\\varepsilon=0.005\\) neste caso. O arquivo de testes agora contém cinco testes. A execução GitHub Actions #2 (run ID 50152227746), disparada pelo commit de extensão dos testes `0aa665a69cd5ff21adb468b911dd3dd47481ae37`, terminou com conclusão `success`; o job `tests` e a etapa `Run Etapa 185 regression tests` também concluíram com sucesso.
+As razões sucessivas são aproximadamente 4,00089 e 4,00022. Portanto, a escala quadrática permanece observável até \\(\\varepsilon=0.005\\) neste caso. O arquivo de testes passou a conter cinco testes nesta revisão intermediária e seis após a inclusão da expansão de segunda ordem. A execução GitHub Actions #2 (run ID 50152227746), disparada pelo commit de extensão dos testes `0aa665a69cd5ff21adb468b911dd3dd47481ae37`, terminou com conclusão `success`; o job `tests` e a etapa `Run Etapa 185 regression tests` também concluíram com sucesso.
 
 ## 7. Expansão de Duhamel até segunda ordem
 
