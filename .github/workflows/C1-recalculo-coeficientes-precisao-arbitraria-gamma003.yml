@@ -6,6 +6,9 @@ on:
       - 'verificadores/C1_recalculo_coeficientes_precisao_arbitraria_gamma003.py'
       - '.github/workflows/C1-recalculo-coeficientes-precisao-arbitraria-gamma003.yml'
   workflow_dispatch:
+concurrency:
+  group: c1-arbitrary-precision-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   arbitrary-precision-jets:
     runs-on: ubuntu-latest
