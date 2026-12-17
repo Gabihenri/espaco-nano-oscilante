@@ -98,21 +98,24 @@ A identidade de fluxo de calor da Etapa 183 permanece correta para o Laplaciano 
 
 ## 9. Fórmula explícita de acoplamento de primeira ordem
 
-Em uma dimensão periódica, tome (f(x)=\cos(kx)) e (u_q(x)=e^{iqx}). Escreva
-[
+A fórmula abaixo considera a métrica **tridimensional** \(\gamma_{ij}=e^{2\phi(x)}\delta_{ij}\), com fator conforme dependente apenas de \(x\), e um escalar homogêneo nas direções \(y,z\). Não se trata do Laplaciano de uma variedade espacial genuinamente unidimensional. Essa distinção é necessária porque o coeficiente do termo \(\phi' u'\) depende da dimensão espacial.
+
+Tome \(f(x)=\cos(kx)\), \(u_q(x)=e^{iqx}\) e \(\phi=\varepsilon f\). Então
+\[
 D_\gamma^2=A_0+\varepsilon A_1+O(\varepsilon^2),
-\qquad A_0=\partial_x^2,
-\qquad A_1=-2f\partial_x^2+f'\partial_x.
-]
-Então
-[
+\quad A_0=\partial_x^2,
+\quad A_1=-2f\partial_x^2+f'\partial_x.
+\]
+Logo
+\[
 A_1u_q=c_+(q)u_{q+k}+c_-(q)u_{q-k},
-\qquad
-c_+(q)=q^2-\frac{qk}{2},\quad
+\quad
+c_+(q)=q^2-\frac{qk}{2},
+\quad
 c_-(q)=q^2+\frac{qk}{2}.
-]
-A fórmula de Duhamel para o semigrupo fornece, para (p=q\pm k),
-[
+\]
+A fórmula de Duhamel fornece
+\[
 e^{sD_\gamma^2}u_q
 =e^{-sq^2}u_q
 +\varepsilon\sum_{\sigma=\pm1}
@@ -121,7 +124,10 @@ c_\sigma(q)
 {(q+\sigma k)^2-q^2}
 u_{q+\sigma k}
 +O(\varepsilon^2),
-]
-quando o denominador é não nulo. Se ( (q+\sigma k)^2=q^2), o quociente deve ser substituído pelo limite (s e^{-sq^2}). A fórmula prevê quantitativamente as primeiras bandas laterais e fornece um alvo direto para o teste espectral numérico.
+\]
+quando o denominador é não nulo. Se \((q+\sigma k)^2=q^2\), o quociente é substituído pelo limite \(s e^{-sq^2}\).
 
-**Cuidado de domínio:** a expressão é uma expansão formal para (\varepsilon) pequeno em domínio periódico com modos compatíveis com a caixa. O teste numérico deverá verificar convergência com truncagem espectral e não tratar o termo de primeira ordem como solução exata.
+A expressão é uma expansão perturbativa para \(\varepsilon\) pequeno, em domínio periódico com modos compatíveis com a caixa. Ela prevê as primeiras bandas laterais e é o alvo do teste espectral numérico.
+
+**Cuidado dimensional:** para uma métrica espacial genuinamente unidimensional \(ds^2=e^{2\phi(x)}dx^2\), o Laplace–Beltrami seria \(e^{-2\phi}(u''-\phi'u')\), diferente do operador acima. O benchmark desta etapa usa a métrica espacial tridimensional, reduzida a dependência em \(x\) por simetria transversal.
+
