@@ -1,3 +1,6 @@
+## Etapa 184 — Laplaciano geométrico e filtro gaussiano
+- [Derivação](fundamentos/etapa-184-laplaciano-geometrico-filtro-gaussiano.md) — demonstra que o Laplace–Beltrami da métrica conforme não é o Laplaciano plano; primeira ordem acopla modos laterais (q\pm k). Próximo: teste espectral numérico. Não identifica o filtro com dinâmica da métrica.
+
 ## C1 — validação em precisão estendida do resíduo após I — CI 49901771561 aprovada; 12 raízes, inclinações log-log próximas de 3,5 e 3, lei assintótica ainda não provada
 - [Diário e auditoria](diario_de_pesquisa/2026-12-16-C1-validacao-precisao-estendida-residuo-I-gamma003.md)
 - [Verificador](verificadores/C1_validacao_precisao_estendida_residuo_I_gamma003.py)
