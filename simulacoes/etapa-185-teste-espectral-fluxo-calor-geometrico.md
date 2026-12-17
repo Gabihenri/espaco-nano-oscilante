@@ -133,6 +133,6 @@ A identidade algébrica subjacente está demonstrada em `fundamentos/identidade-
 A_h=W^{-1}(-D_h^T K_hD_h).
 ]
 
-**CI #13 aprovada:** run `50154097703`, job `154659233828`, commit testado `a1389374d460814d4a230efbcce1004fc0a7706f`. A etapa `Run Etapa 185 regression tests` terminou com sucesso. A aprovação confirma que a bateria atual importa e executa, incluindo os dois novos testes.
+**CI #13 aprovada:** run `50154097703`, job `154659233828`, commit testado `a1389374d460814d4a230efbcce1004fc0a7706f`. A etapa `Run Etapa 185 regression tests` terminou com sucesso: **10 testes executados, 10 aprovados**. O log confirma nominalmente `test_weighted_l2_energy_is_nonincreasing` e `test_weighted_mass_is_conserved_during_evolution`. A aprovação confirma que a bateria atual importa e executa, incluindo os dois novos testes.
 
 **Interpretação:** há agora uma propriedade de estabilidade comprovada para o fluxo de calor discreto, além das verificações perturbativas. Isso não demonstra estabilidade de uma métrica cosmológica ou de perturbações físicas; essa extensão continua fora do alcance do modelo numérico atual.
