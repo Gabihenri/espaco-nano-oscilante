@@ -1,0 +1,26 @@
+name: Etapa 185 — fluxo de calor geométrico
+
+on:
+  push:
+    paths:
+      - "simulacoes/etapa185_fluxo_calor_geometrico_modos_laterais.py"
+      - "simulacoes/test_etapa185_fluxo_calor_geometrico.py"
+      - ".github/workflows/etapa185-fluxo-calor-geometrico.yml"
+  pull_request:
+    paths:
+      - "simulacoes/etapa185_fluxo_calor_geometrico_modos_laterais.py"
+      - "simulacoes/test_etapa185_fluxo_calor_geometrico.py"
+      - ".github/workflows/etapa185-fluxo-calor-geometrico.yml"
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: python -m pip install --upgrade numpy scipy
+      - name: Run Etapa 185 regression tests
+        run: python -m unittest discover -s simulacoes -p "test_etapa185_fluxo_calor_geometrico.py" -v
