@@ -1,6 +1,9 @@
 import unittest
 
-from etapa185_fluxo_calor_geometrico_modos_laterais import run_case
+from etapa185_fluxo_calor_geometrico_modos_laterais import (
+    run_case,
+    run_second_order_case,
+)
 
 
 class TestGeometricHeatFlow(unittest.TestCase):
@@ -38,6 +41,19 @@ class TestGeometricHeatFlow(unittest.TestCase):
         for ratio in ratios:
             self.assertGreater(ratio, 3.8)
             self.assertLess(ratio, 4.2)
+
+
+    def test_second_order_duhamel_remainder_is_cubic(self):
+        errors = [
+            run_second_order_case(64, eps, 3, 2, 0.03)[
+                "relative_second_order_error"
+            ]
+            for eps in (0.04, 0.02, 0.01)
+        ]
+        ratios = [errors[i] / errors[i + 1] for i in range(2)]
+        for ratio in ratios:
+            self.assertGreater(ratio, 7.5)
+            self.assertLess(ratio, 8.5)
 
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
