@@ -47,3 +47,5 @@ Toda convenção de assinatura, unidades e índices deverá ser explicitada ante
 - [Auditoria dimensional do setor Hadamard em FLRW — Etapa 181](auditoria-dimensional-hadamard-flrw.md)
 
 - [Padrões, escalas e conjecturas físicas derivadas dos resultados homologados — 16/12/2026](padroes-escalas-conjecturas-fisicas-2026-12-16.md)
+
+- [Calibração condicional de (k_c) para 1 nm — Etapa 182](calibracao-condicional-kc-escala-nanometrica.md) — conversão dimensional condicional; não fixa massa de referência nem identifica fisicamente o corte.
