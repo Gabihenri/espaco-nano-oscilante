@@ -102,3 +102,28 @@ Uma reprodução independente local da matriz simétrica fornece, em ε=0,0025, 
 | 4 | 0,0079165 |
 
 Os valores são compatíveis com a previsão de inclinação unilateral 2 para k=2 e zero em primeira ordem para k=1,3,4. São números de uma discretização N=41 e um único ε pequeno, não uma extrapolação rigorosa ε→0 nem substituto da CI.
+
+
+## 7. Simetria exata em ε e estrutura da cúspide
+
+A igualdade entre amplitudes opostas não é apenas uma coincidência dos valores testados. No problema contínuo periódico, a translação
+[
+(Tu)(x)=u\left(x+\frac{\pi}{k}\right)
+]
+leva
+[
+\cos\left(k\left(x+\frac{\pi}{k}\right)\right)=-\cos(kx).
+]
+Como a translação é unitária em (L^2(S^1)), preserva as condições periódicas e transporta simultaneamente as formas ponderadas de numerador e denominador, os operadores generalizados para (+ε) e (-ε) são unitariamente equivalentes. Portanto,
+[
+\boxed{\lambda_1(\varepsilon,k)=\lambda_1(-\varepsilon,k)}
+]
+para o problema contínuo definido neste documento.
+
+Combinando a paridade exata com a matriz de primeira ordem do caso (k=2), a menor ramificação tem uma cúspide:
+[
+\lambda_1(\varepsilon,2)=1-2|\varepsilon|+O(\varepsilon^2).
+]
+Para (k=1,3,4), a paridade e o anulamento da matriz de primeira ordem são compatíveis com uma expansão iniciando em ordem ε²; os coeficientes quadráticos ainda não foram calculados.
+
+A CI #22 verifica a simetria numericamente na discretização (N=41) para (k=1,2,3,4). A prova por translação acima é contínua; a CI é um teste de regressão da implementação discreta, não a prova dessa equivalência analítica.
