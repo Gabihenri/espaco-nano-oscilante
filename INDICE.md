@@ -833,3 +833,5 @@ Esta investigação não é uma homologação da Etapa 308 e não altera as pend
 - [Etapa 183 — filtro gaussiano como fluxo de calor espacial](fundamentos/filtro-gaussiano-fluxo-calor-espacial.md) — identidade exata com o semigrupo de calor; raio e-fold e RMS do núcleo; auditoria confirmou que o filtro multiplica a amplitude Bogoliubov e que observáveis quadráticos usam seu quadrado. Não deriva a origem dinâmica de k_c.
 
 - **Auditoria de quarta ordem (k=3,4):** os coeficientes racionais propostos na seção 14 foram reclassificados como provisórios/não verificados, pois falta script reprodutível de recorrência racional e certificados dos truncamentos. Os ajustes numéricos são apenas consistência, não prova.
+
+- **Recorrência racional de Fourier (k=3,4):** coeficientes de quarta ordem reproduzidos exatamente com `Fraction`; script `simulacoes/recorrencia_fourier_racional_ordem4.py`, 6 testes aprovados na CI `50167513598`, incluindo cortes J=4,5,6. Resultados: k=3 `67711/4000`; k=4 `35651/4320`. O algoritmo não cobre k=1,2 (degenerescência).
