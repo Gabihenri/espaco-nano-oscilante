@@ -144,6 +144,41 @@ def run_second_order_case(n: int, eps: float, q: int, k: int, s: float) -> dict:
         ),
     }
 
+
+def operator_expansion_remainder(n: int, eps: float, k: int) -> dict:
+    """Measure the cubic remainder in the discrete operator expansion.
+
+    Returns the Frobenius-relative norm of
+    A(eps)-A0-eps*A1-eps**2*A2. This isolates the operator Taylor
+    truncation from the subsequent semigroup/Krylov evolution.
+    """
+    length = 2 * np.pi
+    x = np.arange(n) * length / n
+    derivative = fourier_derivative_matrix(n, length)
+    f = np.cos(k * x)
+    F = np.diag(f)
+    F2 = np.diag(f * f)
+    A0 = -(derivative.T @ derivative)
+    B1 = -(derivative.T @ F @ derivative)
+    B2 = -0.5 * (derivative.T @ F2 @ derivative)
+    A1 = B1 - 3.0 * F @ A0
+    A2 = B2 - 3.0 * F @ B1 + 4.5 * F2 @ A0
+    phi = eps * f
+    exact = np.diag(np.exp(-3.0 * phi)) @ (
+        -derivative.T @ np.diag(np.exp(phi)) @ derivative
+    )
+    remainder = exact - A0 - eps * A1 - eps**2 * A2
+    return {
+        "N": n,
+        "epsilon": eps,
+        "k": k,
+        "relative_operator_remainder_frobenius": float(
+            np.linalg.norm(remainder, ord="fro")
+            / np.linalg.norm(exact, ord="fro")
+        ),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=128)
