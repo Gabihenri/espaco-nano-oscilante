@@ -141,6 +141,24 @@ class TestGeometricHeatFlow(unittest.TestCase):
         self.assertLess(abs(gaps[1] - gaps[2]), 1e-9)
         self.assertLess(abs(gaps[0] - gaps[2]), 1e-7)
 
+
+    def test_weighted_spectral_gap_decreases_with_amplitude(self):
+        amplitudes = (0.0, 0.01, 0.03, 0.05, 0.10)
+        gap_k1 = [
+            weighted_spectral_gap(41, eps, 1)["weighted_spectral_gap"]
+            for eps in amplitudes
+        ]
+        gap_k2 = [
+            weighted_spectral_gap(41, eps, 2)["weighted_spectral_gap"]
+            for eps in amplitudes
+        ]
+        for values in (gap_k1, gap_k2):
+            for earlier, later in zip(values, values[1:]):
+                self.assertGreater(earlier, later)
+        self.assertGreater(gap_k1[0] - gap_k1[-1], 0.0)
+        self.assertGreater(gap_k2[0] - gap_k2[-1],
+                           gap_k1[0] - gap_k1[-1])
+
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
