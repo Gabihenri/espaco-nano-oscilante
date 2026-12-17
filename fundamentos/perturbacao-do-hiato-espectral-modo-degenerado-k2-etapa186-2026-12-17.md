@@ -210,3 +210,34 @@ O teste foi incorporado a `simulacoes/test_etapa185_fluxo_calor_geometrico.py` n
 ### CI do controle de convergência em grades ímpares
 
 A CI Etapa 185 foi concluída com sucesso: run `50161828862` (#24), job `tests`, commit testado `c7f99bae4ba2fb756b1ba21e085ee67373af3ab2`. O log confirma **19 testes executados, 19 aprovados**, incluindo `test_second_order_gap_coefficients_converge_on_odd_grids`. A nova checagem compara N=41,61,81 para k=1,3,4 e ε=0,0025. Isso valida a estabilidade da estimativa discreta entre essas resoluções; não demonstra uniformidade para N arbitrário nem substitui a expansão analítica contínua.
+
+
+## 10. Exploração numérica do termo quadrático no ramo inferior para k=2
+
+Para k=2, a perturbação de primeira ordem atua no autoespaço fundamental degenerado e separa os ramos. Para ε>0, a previsão já estabelecida é λ₁(ε,2)=1−2ε+O(ε²); pela simetria de amplitude, a forma bilateral é 1−2|ε|+O(ε²). A questão seguinte é o coeficiente do termo quadrático no ramo inferior.
+
+Defini a estimativa unilateral
+
+\[
+ c_2(\varepsilon)=\frac{\lambda_1(\varepsilon,2)-1+2\varepsilon}{\varepsilon^2},\qquad \varepsilon>0.
+\]
+
+Uma varredura independente em grades ímpares N=41,61,81,101 produziu, para cada resolução, praticamente os mesmos valores:
+
+| ε | c₂(ε) aproximado |
+|---:|---:|
+| 0,02000 | 1,0240931 |
+| 0,01000 | 1,0122720 |
+| 0,00500 | 1,0061929 |
+| 0,00250 | 1,0031107 |
+| 0,00125 | 1,0015589 |
+
+Os dados são compatíveis com c₂(ε)→1, sugerindo a expansão unilateral
+
+\[
+\lambda_1(\varepsilon,2)=1-2\varepsilon+\varepsilon^2+o(\varepsilon^2),\quad \varepsilon\downarrow0,
+\]
+
+e, usando a simetria exata ε↦−ε, com 1−2|ε|+ε²+o(ε²) bilateralmente. **Status: conjectura apoiada por evidência numérica, ainda sem derivação analítica.** A tabela não prova o limite; a quase independência de N é evidência de resolução espectral suficiente nos valores testados.
+
+Foi adicionado `test_k2_one_sided_quadratic_coefficient_approaches_one` à suíte `simulacoes/test_etapa185_fluxo_calor_geometrico.py`. O teste verifica que a estimativa em ε=0,00125 fica a menos de 0,002 de 1 e melhora em relação a ε=0,01. Commit do teste: `55392f8aad77a18e78cf8cd675ccb68c39cbe306`. A CI desse commit ainda não foi localizada no momento deste registro.
