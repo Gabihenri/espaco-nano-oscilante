@@ -85,3 +85,7 @@ A CI #19 homologou a regressão anterior (k=1,2). A ampliação para quatro modo
 5. Não converter o hiato adimensional do operador de difusão em taxa física sem introduzir escala dimensional e justificar o modelo físico.
 
 **Conclusão delimitada:** a queda excepcional em (k=2) tem uma explicação analítica de primeira ordem: o perfil (\cos(2x)) acopla diretamente os dois modos fundamentais degenerados (e^{\pm ix}). Para (k=1,3,4), esse acoplamento direto inexiste e a primeira correção é de ordem pelo menos (\varepsilon^2).
+
+## 6. Situação da validação automatizada
+
+Os testes de inclinação foram adicionados em `simulacoes/test_etapa185_fluxo_calor_geometrico.py` no commit `146317f0050d228079cc4b45cbdc0f4efc5e2ab4`. A CI correspondente ainda não foi localizada/confirmada; portanto, a previsão analítica está derivada, mas o novo teste automatizado não deve ser marcado como homologado.
