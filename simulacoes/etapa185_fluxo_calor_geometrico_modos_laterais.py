@@ -87,6 +87,63 @@ def run_case(n: int, eps: float, q: int, k: int, s: float) -> dict:
     }
 
 
+
+def run_second_order_case(n: int, eps: float, q: int, k: int, s: float) -> dict:
+    """Compare exact evolution with the second-order Duhamel expansion.
+
+    For phi=eps*f, f=cos(kx), expand A(eps)=A0+eps*A1+eps**2*A2+O(eps**3).
+    The block-triangular generator evolves u0, u1 and u2 simultaneously:
+      u0' = A0 u0
+      u1' = A0 u1 + A1 u0
+      u2' = A0 u2 + A1 u1 + A2 u0
+    so u(eps) ~= u0 + eps*u1 + eps**2*u2.
+    """
+    length = 2 * np.pi
+    x = np.arange(n) * length / n
+    derivative = fourier_derivative_matrix(n, length)
+    f = np.cos(k * x)
+    F = np.diag(f)
+    F2 = np.diag(f * f)
+
+    A0 = -(derivative.T @ derivative)
+    B1 = -(derivative.T @ F @ derivative)
+    B2 = -0.5 * (derivative.T @ F2 @ derivative)
+    A1 = B1 - 3.0 * F @ A0
+    A2 = B2 - 3.0 * F @ B1 + 4.5 * F2 @ A0
+
+    zero = np.zeros_like(A0)
+    generator = np.block([
+        [A0, zero, zero],
+        [A1, A0, zero],
+        [A2, A1, A0],
+    ])
+    initial = np.exp(1j * q * x)
+    stacked_initial = np.concatenate(
+        [initial, np.zeros(n, dtype=complex), np.zeros(n, dtype=complex)]
+    )
+    stacked = expm_multiply(s * generator, stacked_initial)
+    u0, u1, u2 = np.split(stacked, 3)
+    second_order = u0 + eps * u1 + eps**2 * u2
+
+    phi = eps * f
+    exact_operator = (
+        np.diag(np.exp(-3.0 * phi))
+        @ (-derivative.T @ np.diag(np.exp(phi)) @ derivative)
+    )
+    exact = expm_multiply(s * exact_operator, initial)
+    norm = lambda z: float(np.linalg.norm(z))
+    return {
+        "N": n,
+        "epsilon": eps,
+        "q": q,
+        "k": k,
+        "s": s,
+        "relative_second_order_error": norm(exact - second_order) / norm(exact),
+        "relative_first_order_error_from_same_expansion": (
+            norm(exact - (u0 + eps * u1)) / norm(exact)
+        ),
+    }
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=128)
