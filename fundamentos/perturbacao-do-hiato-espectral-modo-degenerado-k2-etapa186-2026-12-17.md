@@ -89,3 +89,16 @@ A CI #19 homologou a regressão anterior (k=1,2). A ampliação para quatro modo
 ## 6. Situação da validação automatizada
 
 Os testes de inclinação foram adicionados em `simulacoes/test_etapa185_fluxo_calor_geometrico.py` no commit `146317f0050d228079cc4b45cbdc0f4efc5e2ab4`. A CI correspondente ainda não foi localizada/confirmada; portanto, a previsão analítica está derivada, mas o novo teste automatizado não deve ser marcado como homologado.
+
+### Inclinações numéricas preliminares em N=41
+
+Uma reprodução independente local da matriz simétrica fornece, em ε=0,0025, os quocientes (1−λ₁,N)/ε:
+
+| k | (1−λ₁,N)/ε |
+|---:|---:|
+| 1 | 0,0020833 |
+| 2 | 1,9974922 |
+| 3 | 0,0102497 |
+| 4 | 0,0079165 |
+
+Os valores são compatíveis com a previsão de inclinação unilateral 2 para k=2 e zero em primeira ordem para k=1,3,4. São números de uma discretização N=41 e um único ε pequeno, não uma extrapolação rigorosa ε→0 nem substituto da CI.
