@@ -144,20 +144,24 @@ class TestGeometricHeatFlow(unittest.TestCase):
 
     def test_weighted_spectral_gap_decreases_with_amplitude(self):
         amplitudes = (0.0, 0.01, 0.03, 0.05, 0.10)
-        gap_k1 = [
-            weighted_spectral_gap(41, eps, 1)["weighted_spectral_gap"]
-            for eps in amplitudes
-        ]
-        gap_k2 = [
-            weighted_spectral_gap(41, eps, 2)["weighted_spectral_gap"]
-            for eps in amplitudes
-        ]
-        for values in (gap_k1, gap_k2):
-            for earlier, later in zip(values, values[1:]):
-                self.assertGreater(earlier, later)
-        self.assertGreater(gap_k1[0] - gap_k1[-1], 0.0)
-        self.assertGreater(gap_k2[0] - gap_k2[-1],
-                           gap_k1[0] - gap_k1[-1])
+        gaps_by_mode = {
+            k: [
+                weighted_spectral_gap(41, eps, k)["weighted_spectral_gap"]
+                for eps in amplitudes
+            ]
+            for k in (1, 2, 3, 4)
+        }
+        for k, values in gaps_by_mode.items():
+            with self.subTest(k=k):
+                for earlier, later in zip(values, values[1:]):
+                    self.assertGreater(earlier, later)
+        total_drop = {
+            k: values[0] - values[-1]
+            for k, values in gaps_by_mode.items()
+        }
+        self.assertGreater(total_drop[2], total_drop[1])
+        self.assertGreater(total_drop[2], total_drop[3])
+        self.assertGreater(total_drop[2], total_drop[4])
 
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
