@@ -1,12 +1,12 @@
-- **Etapa 185 — expansão de Duhamel até segunda ordem:** o novo verificador compara a evolução exata com u0 + εu1 + ε²u2; o erro cai por fator ≈8 ao reduzir ε pela metade, compatível com resto O(ε³) nos parâmetros testados. CI GitHub Actions #4 (run 50152424273): 6/6 testes aprovados.
+- **Etapa 185 — expansão de Duhamel até segunda ordem e resto direto do operador:** o erro da evolução de segunda ordem e o resto de Taylor do operador discreto escalam como O(ε³) nos parâmetros testados. CI GitHub Actions #8 (run `50152843372`, commit `0d9e7c19cf672aa5b805dff71c06c8533afd3e67`): 8/8 testes aprovados; log confirma `Ran 8 tests` e `OK`.
 - **CI Etapa 185 homologada:** GitHub Actions #2 (run ID 50152227746), disparada pelo commit `0aa665a69cd5ff21adb468b911dd3dd47481ae37`; job `tests` e etapa de regressão concluídos com `success`, incluindo a extensão de amplitude até ε=0,005.
 - **Extensão do teste de amplitude da Etapa 185:** `simulacoes/auditoria-reproducao-independente-etapa185-2026-12-17.md`; cinco testes no arquivo de regressão, incluindo resto quadrático até ε=0,005. Reproduzido localmente; CI remota ainda não confirmada.
 - **Auditoria independente da Etapa 185 (17/12/2026):** `simulacoes/auditoria-reproducao-independente-etapa185-2026-12-17.md`. Reimplementação e reprodução dos quatro critérios: 4/4 aprovados; varredura N=64,96,128,192 confirmada em três combinações (q,k,s). CI remota continua não confirmada.
 ## Etapa 185 — teste espectral do fluxo de calor geométrico
-- [Relatório](simulacoes/etapa-185-teste-espectral-fluxo-calor-geometrico.md) — bandas laterais q±k observadas; erro de primeira ordem com escala quadrática em ε; convergência em N=64,96,128,192 para três pares (q,k,s); 4 testes locais aprovados, sem CI remota homologada.
+- [Relatório](simulacoes/etapa-185-teste-espectral-fluxo-calor-geometrico.md) — bandas laterais q±k observadas; erro de primeira ordem O(ε²); erro de segunda ordem e resto direto do operador O(ε³) nos casos testados; convergência em N=64,96,128,192 para três pares (q,k,s); CI #8 aprovada com 8/8 testes.
 - [Implementação](simulacoes/etapa185_fluxo_calor_geometrico_modos_laterais.py)
 - [Testes](simulacoes/test_etapa185_fluxo_calor_geometrico.py)
-- [Workflow de CI](.github/workflows/etapa185-fluxo-calor-geometrico.yml) — criado; execução remota ainda não apareceu na consulta.
+- [Workflow de CI](.github/workflows/etapa185-fluxo-calor-geometrico.yml) — CI #8 aprovada (run `50152843372`), 8/8 testes.
 
 ## Etapa 184 — Laplaciano geométrico e filtro gaussiano
 - [Derivação](fundamentos/etapa-184-laplaciano-geometrico-filtro-gaussiano.md) — demonstra que o Laplace–Beltrami da métrica conforme não é o Laplaciano plano; primeira ordem acopla modos laterais (q\pm k). Próximo: teste espectral numérico. Não identifica o filtro com dinâmica da métrica.
