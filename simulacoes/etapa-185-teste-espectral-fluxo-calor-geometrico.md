@@ -120,3 +120,19 @@ Foi acrescentada a auditoria `fundamentos/auditoria-dimensional-parametro-semigr
 s=kappa t(2pi/L)^2,qquad t=sL^2/(4pi^2kappa).
 ]
 Ainda não foram identificados (L) ou (kappa) físicos, nem demonstrado que o fluxo de calor matemático descreva a dinâmica da métrica. Portanto, não há conversão física legítima dos valores de (s) para segundos nesta etapa.
+
+
+## 11. Dissipação da energia ponderada e conservação da massa — CI #13
+
+Foi acrescentado o diagnóstico `run_energy_decay_case` ao código da Etapa 185, acompanhado de dois testes:
+- a norma (L^2) ponderada é não crescente ao longo do semigrupo;
+- a massa ponderada é conservada.
+
+A identidade algébrica subjacente está demonstrada em `fundamentos/identidade-dissipacao-energia-ponderada-etapa185.md`. A implementação usa exatamente o operador
+[
+A_h=W^{-1}(-D_h^T K_hD_h).
+]
+
+**CI #13 aprovada:** run `50154097703`, job `154659233828`, commit testado `a1389374d460814d4a230efbcce1004fc0a7706f`. A etapa `Run Etapa 185 regression tests` terminou com sucesso. A aprovação confirma que a bateria atual importa e executa, incluindo os dois novos testes.
+
+**Interpretação:** há agora uma propriedade de estabilidade comprovada para o fluxo de calor discreto, além das verificações perturbativas. Isso não demonstra estabilidade de uma métrica cosmológica ou de perturbações físicas; essa extensão continua fora do alcance do modelo numérico atual.
