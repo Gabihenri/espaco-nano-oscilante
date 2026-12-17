@@ -22,7 +22,7 @@ Os quatro critérios do arquivo de testes foram executados novamente:
 3. estabilidade entre \(N=64\) e \(N=128\);
 4. presença dos modos laterais.
 
-**Resultado nesta reprodução:** 4/4 critérios aprovados.
+**Resultado nesta reprodução inicial:** 4/4 critérios aprovados. Em seguida, o teste de resto quadrático foi estendido a amplitudes menores; a execução remota dessa nova revisão aguarda confirmação.
 
 Valores de controle para \((N,\varepsilon,q,k,s)=(64,0.02,3,2,0.03)\):
 - razão entre erros para \(\varepsilon=0.04\) e \(0.02\): \(4.0008860079\);
@@ -52,3 +52,15 @@ O resultado é matemático-numérico. Não estabelece origem física do parâmet
 ## 5. CI remota
 
 O workflow específico da Etapa 185 foi adicionado ao repositório. A consulta aos status e às execuções de workflow não retornou registros para o commit consultado. Portanto, a CI remota permanece **não confirmada**; os quatro critérios acima foram reproduzidos localmente.
+
+## 6. Extensão do teste de amplitude
+
+O teste automatizado foi ampliado para verificar também \\(\\varepsilon=0.02,0.01,0.005\\), com \\(N=96,q=3,k=2,s=0.03\\). A reprodução local independente obteve:
+
+| \\(\\varepsilon\\) | Erro relativo |
+|---:|---:|
+| 0,02 | \\(1.25624645\\times10^{-4}\\) |
+| 0,01 | \\(3.14044193\\times10^{-5}\\) |
+| 0,005 | \\(7.85099589\\times10^{-6}\\) |
+
+As razões sucessivas são aproximadamente 4,00089 e 4,00022. Portanto, a escala quadrática permanece observável até \\(\\varepsilon=0.005\\) neste caso. O arquivo de testes agora contém cinco testes; a nova execução GitHub Actions ainda não apareceu na consulta após o commit de extensão.
