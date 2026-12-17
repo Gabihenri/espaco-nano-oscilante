@@ -231,6 +231,23 @@ class TestGeometricHeatFlow(unittest.TestCase):
             abs(coefficients[0] - 1.0),
         )
 
+    def test_fourth_order_gap_coefficients_are_grid_stable(self):
+        second_order = {1: -5.0 / 6.0, 3: -41.0 / 10.0, 4: -19.0 / 6.0}
+        expected_fourth = {1: 0.5961, 3: 16.9271, 4: 8.2525}
+        epsilons = np.array((0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05))
+        for k in (1, 3, 4):
+            estimates_by_grid = []
+            for n in (81, 121, 161):
+                gaps = np.array([
+                    weighted_spectral_gap(n, float(eps), k)["weighted_spectral_gap"]
+                    for eps in epsilons
+                ])
+                scaled = (gaps - 1.0 - second_order[k] * epsilons**2) / epsilons**4
+                fit = np.polynomial.polynomial.polyfit(epsilons**2, scaled, 1)
+                estimates_by_grid.append(float(fit[0]))
+            self.assertLess(max(estimates_by_grid) - min(estimates_by_grid), 2e-4)
+            self.assertLess(abs(estimates_by_grid[-1] - expected_fourth[k]), 0.01)
+
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
