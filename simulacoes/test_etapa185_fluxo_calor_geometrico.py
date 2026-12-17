@@ -3,7 +3,8 @@ import unittest
 from etapa185_fluxo_calor_geometrico_modos_laterais import (
     run_case,
     run_second_order_case,
-    operator_expansion_remainder,\n    run_energy_decay_case,
+    operator_expansion_remainder,
+    run_energy_decay_case,
 )
 
 
