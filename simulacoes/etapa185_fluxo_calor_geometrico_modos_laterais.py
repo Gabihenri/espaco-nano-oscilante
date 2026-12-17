@@ -215,11 +215,13 @@ def run_energy_decay_case(
 
 
 def weighted_spectral_gap(n: int, eps: float, k: int) -> dict:
-    """Return the first positive eigenvalue of the W-self-adjoint operator.
+    """Return the first positive eigenvalue for an odd-point Fourier grid.
 
-    The similar symmetric positive-semidefinite matrix is
-    H = W^{-1/2} D^T K D W^{-1/2}; its null vector is W^{1/2} 1.
+    Even-point real Fourier differentiation sets the Nyquist derivative to
+    zero, adding a spurious null mode. Odd n avoids that extra kernel.
     """
+    if n < 3 or n % 2 == 0:
+        raise ValueError("weighted spectral gap requires an odd grid size n >= 3")
     length = 2 * np.pi
     x = np.arange(n) * length / n
     derivative = fourier_derivative_matrix(n, length)
@@ -233,9 +235,16 @@ def weighted_spectral_gap(n: int, eps: float, k: int) -> dict:
     )
     symmetric_form = 0.5 * (symmetric_form + symmetric_form.T)
     eigenvalues = np.linalg.eigvalsh(symmetric_form)
-    positive = eigenvalues[eigenvalues > max(1e-11, eigenvalues[-1] * 1e-12)]
+    zero_tolerance = max(1e-11, eigenvalues[-1] * 1e-12)
+    zero_modes = int(np.count_nonzero(np.abs(eigenvalues) <= zero_tolerance))
+    positive = eigenvalues[eigenvalues > zero_tolerance]
+    if zero_modes != 1 or positive.size == 0:
+        raise RuntimeError(
+            f"expected exactly one constant null mode, found {zero_modes}"
+        )
     return {
         "N": n,
+        "nullity": zero_modes,
         "epsilon": eps,
         "k": k,
         "zero_eigenvalue_estimate": float(eigenvalues[0]),
@@ -247,7 +256,11 @@ def weighted_spectral_gap(n: int, eps: float, k: int) -> dict:
 def weighted_poincare_quotient(
     vector: np.ndarray, n: int, eps: float, k: int
 ) -> float:
-    """Compute the Rayleigh quotient on the weighted-mean-zero subspace."""
+    """Compute the quotient on a valid odd-point Fourier grid."""
+    if n < 3 or n % 2 == 0:
+        raise ValueError("weighted Poincare quotient requires odd n >= 3")
+    if vector.shape != (n,):
+        raise ValueError("vector must have shape (n,)")
     length = 2 * np.pi
     x = np.arange(n) * length / n
     dx = length / n
