@@ -205,6 +205,17 @@ class TestGeometricHeatFlow(unittest.TestCase):
                 negative = weighted_spectral_gap(41, -0.03, k)["weighted_spectral_gap"]
                 self.assertAlmostEqual(positive, negative, places=10)
 
+    def test_second_order_gap_coefficients_converge_on_odd_grids(self):
+        eps = 0.0025
+        for k in (1, 3, 4):
+            with self.subTest(k=k):
+                estimates = [
+                    (weighted_spectral_gap(n, eps, k)["weighted_spectral_gap"] - 1.0)
+                    / (eps * eps)
+                    for n in (41, 61, 81)
+                ]
+                self.assertLess(max(estimates) - min(estimates), 1e-7)
+
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
