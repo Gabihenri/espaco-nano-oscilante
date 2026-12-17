@@ -154,3 +154,14 @@ que é simétrica e semidefinida positiva. No subespaço de média ponderada nul
 A aprovação cobre o código e a regressão numérica do hiato em (N=32), (arepsilon=0.03), (k=2), incluindo quocientes de Rayleigh de vetores aleatórios com média ponderada removida. A prova analítica do limite exponencial está no documento de fundamentos citado no índice.
 
 **Limite:** a taxa (lambda_1) é adimensional e dependente da discretização e dos parâmetros. Não representa uma taxa física até que a escala espacial e a difusividade sejam identificadas.
+
+
+## 13. Correção de Nyquist e restrição a grades ímpares
+
+A revisão do operador revelou que a derivada de Fourier real em (N) par anula também o modo de Nyquist. Isso cria um segundo modo nulo e impede aplicar a desigualdade de Poincaré apenas no subespaço de média ponderada zero.
+
+A rotina do hiato agora aceita somente (N) ímpar e verifica que a nulidade numérica seja exatamente um. Os testes usam (N=33), rejeitam (N=32), e verificam convergência do hiato para (N=25,33,41).
+
+A afirmação de hiato/Poincaré fica, portanto, restrita à implementação com grade ímpar. Os testes de dissipação e conservação em grades pares permanecem válidos, mas não provam decaimento exponencial no espaço de média nula.
+
+CI #17 foi disparada pelos commits `f89578895d53fefbabe9dee487e316c82c89b89d` e `8adff2fe4f1c18962119803045d80bad0f314fe3`; estado a confirmar.
