@@ -5,6 +5,8 @@ from etapa185_fluxo_calor_geometrico_modos_laterais import (
     run_second_order_case,
     operator_expansion_remainder,
     run_energy_decay_case,
+    weighted_spectral_gap,
+    weighted_poincare_quotient,
 )
 
 
@@ -107,6 +109,19 @@ class TestGeometricHeatFlow(unittest.TestCase):
         reference = masses[0]
         for mass in masses[1:]:
             self.assertLess(abs(mass - reference), 1e-10)
+
+
+    def test_weighted_spectral_gap_and_poincare_bound(self):
+        n, eps, k = 32, 0.03, 2
+        spectrum = weighted_spectral_gap(n, eps, k)
+        self.assertLess(abs(spectrum["zero_eigenvalue_estimate"]), 1e-10)
+        gap = spectrum["weighted_spectral_gap"]
+        self.assertGreater(gap, 0.0)
+        rng = np.random.default_rng(20261217)
+        for _ in range(5):
+            vector = rng.normal(size=n)
+            quotient = weighted_poincare_quotient(vector, n, eps, k)
+            self.assertGreaterEqual(quotient + 1e-10, gap)
 
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
