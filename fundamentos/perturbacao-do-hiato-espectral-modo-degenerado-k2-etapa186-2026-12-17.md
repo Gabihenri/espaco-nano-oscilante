@@ -348,3 +348,21 @@ Os modos fundamentais +1 e −1 permanecem relacionados pela simetria de reflex�
 ### CI do teste de estabilidade de quarta ordem
 
 O teste foi executado com sucesso na CI Etapa 185: run `50163513106` (#26), job `tests`, commit `198c514854e4ec6165d4c81e04b8841932c01d4a`. O passo `Run Etapa 185 regression tests` terminou com `success`. A CI confirma a execução do teste de estabilidade inter-grade, não transforma os coeficientes estimados em valores analíticos exatos.
+
+
+
+## 13. Justificativa branchwise da ordem O(ε⁴) para k=3,4
+
+**Correção de precisão lógica:** a igualdade escalar λ₁(ε)=λ₁(−ε), isoladamente, não exclui um termo −c|ε|³ no menor autovalor. Portanto, ela não basta, por si só, para concluir O(ε⁴) após o termo quadrático em um problema ainda degenerado.
+
+Para k=3 ou k=4, há uma estrutura adicional. Como f(x)=cos(kx), o operador generalizado preserva os subespaços de Fourier
+[
+mathcal H_r=overline{operatorname{span}}{e^{i(r+jk)x}:jinmathbb Z},
+]
+isto é, as classes de índices módulo k. Os modos e^{ix} e e^{-ix} pertencem a classes distintas para k≥3. Em cada uma dessas classes, o autovalor que parte de 1 é simples e permanece isolado para ε suficientemente pequeno. A translação T:u(x)↦u(x+π/k) preserva cada classe e leva o problema de ε a −ε. Logo, cada ramo isolado individualmente é par em ε; não apenas o mínimo dos dois ramos.
+
+Consequentemente, para k=3,4, cada ramo admite expansão par local, e o resto após o termo quadrático é O(ε⁴), desde que se mantenha a hipótese de isolamento local do autovalor dentro de sua classe de Fourier. A degenerescência entre as duas classes não gera mistura, pois os blocos são invariantes e desacoplados.
+
+Para k=1, os modos +1 e −1 pertencem à mesma classe módulo 1 e podem acoplar; de fato, a matriz efetiva de segunda ordem separa os ramos. O argumento por classes não se aplica a esse caso, cuja seleção do ramo inferior deve continuar baseada na redução perturbativa já apresentada.
+
+**Escopo:** esta justificativa é para o operador periódico com perfil exatamente cos(kx), k=3,4. Não deve ser generalizada para perfis que acoplem classes de Fourier diferentes.
