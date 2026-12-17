@@ -95,3 +95,33 @@ Usar modos iniciais \(u_q=e^{iqx}\) e medir a amplitude dos modos laterais \(q\p
 ## 8. Decisão
 
 A identidade de fluxo de calor da Etapa 183 permanece correta para o Laplaciano plano do benchmark. A interpretação como filtro da própria geometria é uma hipótese diferente e não pode ser assumida. A próxima etapa será implementar o teste de modo lateral no Laplace–Beltrami conforme, com comparação independente entre solução numérica e expansão em amplitude.
+
+## 9. Fórmula explícita de acoplamento de primeira ordem
+
+Em uma dimensão periódica, tome (f(x)=\cos(kx)) e (u_q(x)=e^{iqx}). Escreva
+[
+D_\gamma^2=A_0+\varepsilon A_1+O(\varepsilon^2),
+\qquad A_0=\partial_x^2,
+\qquad A_1=-2f\partial_x^2+f'\partial_x.
+]
+Então
+[
+A_1u_q=c_+(q)u_{q+k}+c_-(q)u_{q-k},
+\qquad
+c_+(q)=q^2-\frac{qk}{2},\quad
+c_-(q)=q^2+\frac{qk}{2}.
+]
+A fórmula de Duhamel para o semigrupo fornece, para (p=q\pm k),
+[
+e^{sD_\gamma^2}u_q
+=e^{-sq^2}u_q
++\varepsilon\sum_{\sigma=\pm1}
+c_\sigma(q)
+\frac{e^{-sq^2}-e^{-s(q+\sigma k)^2}}
+{(q+\sigma k)^2-q^2}
+u_{q+\sigma k}
++O(\varepsilon^2),
+]
+quando o denominador é não nulo. Se ( (q+\sigma k)^2=q^2), o quociente deve ser substituído pelo limite (s e^{-sq^2}). A fórmula prevê quantitativamente as primeiras bandas laterais e fornece um alvo direto para o teste espectral numérico.
+
+**Cuidado de domínio:** a expressão é uma expansão formal para (\varepsilon) pequeno em domínio periódico com modos compatíveis com a caixa. O teste numérico deverá verificar convergência com truncagem espectral e não tratar o termo de primeira ordem como solução exata.
