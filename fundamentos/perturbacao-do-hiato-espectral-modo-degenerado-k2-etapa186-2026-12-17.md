@@ -343,3 +343,8 @@ Foi acrescentado o teste test_fourth_order_gap_coefficients_are_grid_stable à s
 ### Observação sobre degenerescência
 
 Os modos fundamentais +1 e −1 permanecem relacionados pela simetria de reflexão do perfil par cos(kx). A presente análise acompanha o menor autovalor positivo; não afirma uma separação de ramos em quarta ordem. Uma eventual decomposição dos autoespaços deve ser tratada com as simetrias do operador, e não inferida apenas de um ajuste escalar do hiato.
+
+
+### CI do teste de estabilidade de quarta ordem
+
+O teste foi executado com sucesso na CI Etapa 185: run `50163513106` (#26), job `tests`, commit `198c514854e4ec6165d4c81e04b8841932c01d4a`. O passo `Run Etapa 185 regression tests` terminou com `success`. A CI confirma a execução do teste de estabilidade inter-grade, não transforma os coeficientes estimados em valores analíticos exatos.
