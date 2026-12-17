@@ -127,3 +127,64 @@ Combinando a paridade exata com a matriz de primeira ordem do caso (k=2), a meno
 Para (k=1,3,4), a paridade e o anulamento da matriz de primeira ordem são compatíveis com uma expansão iniciando em ordem ε²; os coeficientes quadráticos ainda não foram calculados.
 
 A CI #22 verifica a simetria numericamente na discretização (N=41) para (k=1,2,3,4). A prova por translação acima é contínua; a CI é um teste de regressão da implementação discreta, não a prova dessa equivalência analítica.
+
+
+## 8. Coeficientes de segunda ordem para k=1,3,4
+
+É possível avançar além do termo (O(\varepsilon^2)) por perturbação de formas generalizadas. Escreva
+[
+N_\varepsilon=N_0+\varepsilon N_1+\varepsilon^2N_2+O(\varepsilon^3),qquad
+M_\varepsilon=M_0+\varepsilon M_1+\varepsilon^2M_2+O(\varepsilon^3),
+]
+com (N_\varepsilon(u,v)=\int e^{\varepsilon f}u'\bar v'\) e
+(M_\varepsilon(u,v)=\int e^{3\varepsilon f}u\bar v\). Na base de Fourier,
+[
+(N_1-M_1)_{mn}=(mn-3)\widehat f(m-n),
+quad
+(N_2-M_2)_{mn}=\frac{mn-9}{2}\widehat{f^2}(m-n).
+]
+Para (f=\cos(kx)), (widehat f(\pm k)=1/2), (widehat{f^2}(0)=1/2) e (widehat{f^2}(\pm2k)=1/4).
+
+Como a matriz de primeira ordem no subespaço (P=\operatorname{span}\{e^{ix},e^{-ix}\}) é nula para k=1,3,4, a matriz efetiva de segunda ordem é
+[
+K=P(N_2-M_2)P-
+P(N_1-M_1)Q\,[Q(N_0-M_0)Q]^{-1}Q(N_1-M_1)P,
+]
+onde (Q=I-P) e o inverso é tomado no complemento do autoespaço degenerado. O segundo termo inclui o acoplamento virtual aos modos de Fourier fora de (n=\pm1); omiti-lo daria coeficientes incorretos.
+
+A avaliação dos poucos modos acoplados fornece:
+[
+K_{k=1}=\begin{pmatrix}1/6&1\\1&1/6\end{pmatrix},
+qquad
+K_{k=3}= -\frac{41}{10}I,
+qquad
+K_{k=4}= -\frac{19}{6}I.
+]
+Assim, o menor ramo (hiato) tem:
+[
+\boxed{
+\lambda_1(\varepsilon,1)=1-\frac56\varepsilon^2+O(\varepsilon^4),
+}
+]
+[
+\boxed{
+\lambda_1(\varepsilon,3)=1-\frac{41}{10}\varepsilon^2+O(\varepsilon^4),
+\qquad
+\lambda_1(\varepsilon,4)=1-\frac{19}{6}\varepsilon^2+O(\varepsilon^4).
+}
+]
+A escrita (O(\varepsilon^4)), em vez de (O(\varepsilon^3)), usa a simetria exata (lambda_1(\varepsilon,k)=lambda_1(-\varepsilon,k)) já demonstrada por translação de meia-período. Para k=1, a matriz efetiva já separa os dois ramos em segunda ordem; escolhe-se o autovalor inferior (-5/6). Para k=3,4, a matriz de segunda ordem permanece escalar no subespaço fundamental; uma eventual separação entre os dois ramos pode ocorrer em ordens superiores.
+
+### Checagem numérica independente
+
+A discretização espectral em grade ímpar N=81 foi avaliada em três amplitudes. A tabela mostra ((\lambda_{1,N}(\varepsilon,k)-1)/\varepsilon^2):
+
+| k | ε=0,01 | ε=0,005 | ε=0,0025 | previsão |
+|---:|---:|---:|---:|---:|
+| 1 | −0,833274 | −0,833318 | −0,833330 | −5/6 |
+| 3 | −4,098308 | −4,099577 | −4,099894 | −41/10 |
+| 4 | −3,165842 | −3,166460 | −3,166615 | −19/6 |
+
+A aproximação converge para os coeficientes previstos quando ε diminui. Foi acrescentado teste de regressão que exige erro inferior a 0,002 na menor amplitude e melhoria em relação à maior amplitude. Trata-se de validação numérica finita da implementação, não de substituto para a derivação perturbativa.
+
+**Escopo:** os coeficientes pertencem ao problema contínuo periódico unidimensional de autovalor generalizado definido neste documento e à sua discretização espectral. Não são, sem identificação de escala e equações dinâmicas adicionais, taxas físicas ou previsões cosmológicas.
