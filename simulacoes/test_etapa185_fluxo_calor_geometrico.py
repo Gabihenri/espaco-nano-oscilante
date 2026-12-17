@@ -55,6 +55,23 @@ class TestGeometricHeatFlow(unittest.TestCase):
             self.assertGreater(ratio, 7.5)
             self.assertLess(ratio, 8.5)
 
+
+    def test_second_order_cubic_remainder_across_modes(self):
+        for q, k, s in ((4, 1, 0.02), (5, 3, 0.01)):
+            with self.subTest(q=q, k=k, s=s):
+                errors = [
+                    run_second_order_case(64, eps, q, k, s)[
+                        "relative_second_order_error"
+                    ]
+                    for eps in (0.02, 0.01, 0.005)
+                ]
+                ratios = [
+                    errors[i] / errors[i + 1] for i in range(2)
+                ]
+                for ratio in ratios:
+                    self.assertGreater(ratio, 7.3)
+                    self.assertLess(ratio, 8.7)
+
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
