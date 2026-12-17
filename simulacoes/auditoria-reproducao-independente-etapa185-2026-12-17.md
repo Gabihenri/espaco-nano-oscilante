@@ -39,7 +39,7 @@ Para \(\varepsilon=0.02\), a reprodução em \(N=64,96,128,192\) confirmou:
 |---|---:|
 | (3,2,0.03) | \(1.25624645\times10^{-4}\) |
 | (4,1,0.02) | \(1.15738461\times10^{-4}\) |
-| (5,3,0.01) | \(1.14026661\times10^{-4}\) |
+| (5,3,0.01) | \(1.14026647\times10^{-4}\) |
 
 As variações entre as resoluções foram inferiores a \(1.4\times10^{-10}\) em termos relativos para esses três casos. A deriva da massa ponderada permaneceu abaixo de \(8.3\times10^{-15}\); o defeito de autoadjunção permaneceu abaixo de \(1.5\times10^{-16}\).
 
