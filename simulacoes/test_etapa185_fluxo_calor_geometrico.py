@@ -107,7 +107,8 @@ class TestGeometricHeatFlow(unittest.TestCase):
         reference = masses[0]
         for mass in masses[1:]:
             self.assertLess(abs(mass - reference), 1e-10)
-\n    def test_sidebands_are_present(self):
+
+    def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
         self.assertGreater(abs(complex(*coeffs["1"])), 1e-4)
