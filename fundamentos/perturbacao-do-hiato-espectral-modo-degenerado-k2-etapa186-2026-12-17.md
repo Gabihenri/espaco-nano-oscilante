@@ -241,3 +241,8 @@ Os dados são compatíveis com c₂(ε)→1, sugerindo a expansão unilateral
 e, usando a simetria exata ε↦−ε, com 1−2|ε|+ε²+o(ε²) bilateralmente. **Status: conjectura apoiada por evidência numérica, ainda sem derivação analítica.** A tabela não prova o limite; a quase independência de N é evidência de resolução espectral suficiente nos valores testados.
 
 Foi adicionado `test_k2_one_sided_quadratic_coefficient_approaches_one` à suíte `simulacoes/test_etapa185_fluxo_calor_geometrico.py`. O teste verifica que a estimativa em ε=0,00125 fica a menos de 0,002 de 1 e melhora em relação a ε=0,01. Commit do teste: `55392f8aad77a18e78cf8cd675ccb68c39cbe306`. A CI desse commit ainda não foi localizada no momento deste registro.
+
+
+### CI do teste quadrático unilateral para k=2
+
+A CI Etapa 185 foi concluída com sucesso: run `50162565301` (#25), job `tests`, commit testado `55392f8aad77a18e78cf8cd675ccb68c39cbe306`. O passo `Run Etapa 185 regression tests` terminou com `success`; a suíte completa foi executada sem falhas. Isso homologa o teste numérico de aproximação de c₂(ε) a 1, não a conjectura analítica do coeficiente quadrático.
