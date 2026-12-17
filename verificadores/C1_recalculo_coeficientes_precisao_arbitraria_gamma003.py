@@ -7,6 +7,7 @@ completa ocorre uma única vez por precisão. Constantes são recriadas após
 configurar mp.dps, evitando truncamento prematuro.
 """
 import math
+import time
 import mpmath as mp
 
 GAMMA=mp.mpf("0.03")
@@ -44,6 +45,10 @@ def integrate_jets(eps,omega,indices=INDICES):
     groups={}
     for ij in indices:
         groups.setdefault(2*ij[0]+ij[1],[]).append(ij)
+    # Funde os pesos 0 e 1: as sensibilidades de primeira ordem deixam de
+    # consultar repetidamente a interpolação da solução fundamental.
+    if 0 in groups and 1 in groups:
+        groups[1] = groups.pop(0) + groups[1]
 
     # Derivadas em Omega da matriz A: fatores independentes de u.
     base=[((-1)**j)*mp.factorial(j)*omega**(-(j+1)) for j in range(8)]
@@ -67,8 +72,10 @@ def integrate_jets(eps,omega,indices=INDICES):
                     terms.append((a,b,bb,binom(i,a)*binom(j,b)))
             deps[(i,j)]=terms
 
-        def make_rhs(group,local_pos,deps):
+        def make_rhs(group,local_pos,deps,weight):
+            stats={"calls":0,"lower_queries":0,"started":time.monotonic()}
             def rhs(u,y):
+                stats["calls"]+=1
                 co=mp.cos(u)
                 a0=[(mp.mpf(0),base[j],-(1+epsv*co)*base[j],damp[j])
                     for j in range(8)]
@@ -85,6 +92,7 @@ def integrate_jets(eps,omega,indices=INDICES):
                         else:
                             if bb not in cache:
                                 cache[bb]=solutions[bb](u)
+                                stats["lower_queries"]+=1
                             lower=cache[bb]
                             m0,m1,m2,m3=lower
                         A=(a1 if a else a0)[b]
@@ -94,10 +102,14 @@ def integrate_jets(eps,omega,indices=INDICES):
                         acc3+=factor*(A[2]*m1+A[3]*m3)
                     k=4*local_pos[ij]
                     out[k],out[k+1],out[k+2],out[k+3]=acc0,acc1,acc2,acc3
+                if stats["calls"] % 1000 == 0:
+                    elapsed=time.monotonic()-stats["started"]
+                    print("JET_PROGRESS weight={} rhs_calls={} lower_queries={} elapsed_s={:.1f}".format(
+                        weight,stats["calls"],stats["lower_queries"],elapsed),flush=True)
                 return tuple(out)
-            return rhs
+            return rhs,stats
 
-        rhs=make_rhs(group,local_pos,deps)
+        rhs,stats=make_rhs(group,local_pos,deps,weight)
 
         y0=[]
         for ij in group:
@@ -107,6 +119,9 @@ def integrate_jets(eps,omega,indices=INDICES):
             weight,len(group),len(y0)),flush=True)
         sol=mp.odefun(rhs,mp.mpf(0),tuple(y0),tol=tol,degree=DEGREE)
         endpoint=sol(TWO_PI)
+        elapsed=time.monotonic()-stats["started"]
+        print("JET_BLOCK_METRICS weight={} rhs_calls={} lower_queries={} elapsed_s={:.1f}".format(
+            weight,stats["calls"],stats["lower_queries"],elapsed),flush=True)
         for ij,n in local_pos.items():
             solutions[ij]=lambda u, sol=sol, n=n: sol(u)[4*n:4*n+4]
             endpoints[ij]=endpoint[4*n:4*n+4]
