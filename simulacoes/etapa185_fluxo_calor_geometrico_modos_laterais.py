@@ -179,6 +179,40 @@ def operator_expansion_remainder(n: int, eps: float, k: int) -> dict:
     }
 
 
+
+def run_energy_decay_case(
+    n: int, eps: float, q: int, k: int, times: tuple[float, ...]
+) -> dict:
+    """Evaluate weighted L2 norm and weighted mass along the heat semigroup."""
+    length = 2 * np.pi
+    x = np.arange(n) * length / n
+    dx = length / n
+    derivative = fourier_derivative_matrix(n, length)
+    phi = eps * np.cos(k * x)
+    weight = np.exp(3.0 * phi)
+    stiffness = np.diag(np.exp(phi))
+    operator = np.diag(1.0 / weight) @ (
+        -derivative.T @ stiffness @ derivative
+    )
+    initial = np.exp(1j * q * x)
+    norms = []
+    masses = []
+    for s in times:
+        evolved = expm_multiply(s * operator, initial)
+        norms.append(float(np.sqrt(dx * np.sum(weight * np.abs(evolved) ** 2))))
+        mass = dx * np.sum(weight * evolved)
+        masses.append([float(mass.real), float(mass.imag)])
+    return {
+        "N": n,
+        "epsilon": eps,
+        "q": q,
+        "k": k,
+        "times": list(times),
+        "weighted_l2_norms": norms,
+        "weighted_masses": masses,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=128)
