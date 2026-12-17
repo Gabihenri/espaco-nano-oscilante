@@ -110,3 +110,17 @@ Há uma cautela adicional: usar \(D^2\) seleciona as hipersuperfícies espaciais
 ## 7. Próxima verificação
 
 Auditar o ponto exato do código em que \(f_k\) entra no cálculo para decidir se ele multiplica amplitude modal, integrando espectral ou potência. Em seguida, comparar o operador de suavização com a definição da variável física usada no ansatz geométrico. Não identificar os dois setores sem derivação.
+
+
+## 8. Auditoria do ponto de aplicação no código
+
+A inspeção dos scripts confirma a distinção entre amplitude e potência:
+
+- Em `verificadores/estados_hadamard_excitados_flrw.py`, a transformação de Bogoliubov usa
+  `beta = amplitude * exp(-(ks/KC)**2) * exp(1j*phase)`. Portanto, o fator gaussiano multiplica a **amplitude modal** \(\beta_k\).
+- Em `verificadores/media_fase_estados_hadamard.py` e `verificadores/escala_media_fase_hadamard.py`, o peso quadrático é explicitamente \(f_k^2=\exp[-2(k/k_c)^2]\), como esperado para observáveis quadráticos após a média de fase.
+- Em `verificadores/assintotica_uv_media_fase_hadamard.py`, o código usa diretamente `f2=np.exp(-2*(ks/kc)**2)` no peso de tensão.
+
+Assim, a leitura correta do benchmark é: o fluxo de calor com \(s=1/k_c^2\) descreve a forma espectral da amplitude \(\beta_k\); os observáveis quadráticos carregam o multiplicador \(e^{-2sk^2}\), equivalente ao semigrupo com parâmetro \(2s\). Não se deve interpretar a largura de potência como se fosse a largura da amplitude.
+
+Esta auditoria é específica dos scripts citados. Ela não transforma o filtro em dinâmica nem prova que o parâmetro \(k_c\) seja um comprimento físico do setor geométrico.
