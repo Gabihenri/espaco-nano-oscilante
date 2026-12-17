@@ -28,6 +28,17 @@ class TestGeometricHeatFlow(unittest.TestCase):
         ) / fine["relative_first_order_error"]
         self.assertLess(relative_difference, 1e-8)
 
+
+    def test_quadratic_remainder_persists_at_smaller_amplitudes(self):
+        errors = [
+            run_case(96, eps, 3, 2, 0.03)["relative_first_order_error"]
+            for eps in (0.02, 0.01, 0.005)
+        ]
+        ratios = [errors[i] / errors[i + 1] for i in range(2)]
+        for ratio in ratios:
+            self.assertGreater(ratio, 3.8)
+            self.assertLess(ratio, 4.2)
+
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
