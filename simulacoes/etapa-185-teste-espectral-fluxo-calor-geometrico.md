@@ -87,26 +87,26 @@ Essa comparação isola o erro espacial de discretização para os casos testado
 
 ## 9. Auditoria direta do resto do operador até segunda ordem
 
-Foi acrescentado o diagnóstico `operator_expansion_remainder`, que mede diretamente
+Foi acrescentado o diagnóstico \`operator_expansion_remainder\`, que mede diretamente
 \[
 \frac{\|A_h(\varepsilon)-A_{0,h}-\varepsilon A_{1,h}-\varepsilon^2A_{2,h}\|_F}
 {\|A_h(\varepsilon)\|_F}.
 \]
 Essa medição é anterior à evolução temporal: separa o truncamento de Taylor do operador dos erros introduzidos ao aplicar o semigrupo numérico.
 
-Para (N=64), os valores locais foram:
+Para \(N=64\), os valores locais foram:
 
-| (k) | (arepsilon) | Resto relativo de Frobenius |
+| \(k\) | \(\varepsilon\) | Resto relativo de Frobenius |
 |---:|---:|---:|
-| 1 | 0,04 | (6,11660\times10^{-5}) |
-| 1 | 0,02 | (7,66198\times10^{-6}) |
-| 1 | 0,01 | (9,58256\times10^{-7}) |
-| 3 | 0,04 | (1,21321\times10^{-4}) |
-| 3 | 0,02 | (1,52060\times10^{-5}) |
-| 3 | 0,01 | (1,90203\times10^{-6}) |
+| 1 | 0,04 | \(6,11660\times10^{-5}\) |
+| 1 | 0,02 | \(7,66198\times10^{-6}\) |
+| 1 | 0,01 | \(9,58256\times10^{-7}\) |
+| 3 | 0,04 | \(1,21321\times10^{-4}\) |
+| 3 | 0,02 | \(1,52060\times10^{-5}\) |
+| 3 | 0,01 | \(1,90203\times10^{-6}\) |
 
-As razões ao reduzir (arepsilon) pela metade foram, para (k=1), aproximadamente 7,9831 e 7,9958; para (k=3), 7,9785 e 7,9946. Isso é compatível com resto (O(\varepsilon^3)) do operador discreto nos parâmetros medidos.
+As razões ao reduzir \(\varepsilon\) pela metade foram, para \(k=1\), aproximadamente 7,9831 e 7,9958; para \(k=3\), 7,9785 e 7,9946. Isso é compatível com resto \(O(\varepsilon^3)\) do operador discreto nos parâmetros medidos.
 
-O teste correspondente está incluído na CI #8. O log registra **8 testes executados, 8 aprovados**. Os oito incluem o resto cúbico do operador para (k=1,3), a escala cúbica da evolução de segunda ordem em três combinações de modos, e os testes estruturais já existentes.
+O teste correspondente está incluído na CI #8. O log registra **8 testes executados, 8 aprovados**. Os oito incluem o resto cúbico do operador para \(k=1,3\), a escala cúbica da evolução de segunda ordem em três combinações de modos, e os testes estruturais já existentes.
 
-**Limite:** a norma de Frobenius relativa é um diagnóstico finito-dimensional, não uma estimativa uniforme em (N), nem uma prova de convergência para o operador contínuo. A próxima análise deve estudar dependência em (N), (k) e normas induzidas/ponderadas, além do condicionamento do gerador em blocos.
+**Limite:** a norma de Frobenius relativa é um diagnóstico finito-dimensional, não uma estimativa uniforme em \(N\), nem uma prova de convergência para o operador contínuo. A próxima análise deve estudar dependência em \(N\), \(k\) e normas induzidas/ponderadas, além do condicionamento do gerador em blocos.
