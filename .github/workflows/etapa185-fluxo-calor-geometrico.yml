@@ -1,3 +1,4 @@
+# Includes first- and second-order Duhamel regression checks across Fourier modes.
 name: Etapa 185 — fluxo de calor geométrico
 
 on:
