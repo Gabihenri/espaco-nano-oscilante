@@ -1,3 +1,4 @@
+- [Etapa 184 — Laplaciano geométrico e filtro gaussiano](etapa-184-laplaciano-geometrico-filtro-gaussiano.md) — forma exata de (D_\gamma^2) na métrica conforme, acoplamento (q\to q\pm k) e fórmula perturbativa de primeira ordem; origem física do filtro permanece em aberto.
 # Fundamentos
 
 Reunir a base matemática e física necessária: variedades lorentzianas, métricas, conexão de Levi-Civita, tensores de curvatura, relatividade geral, perturbações e escalas características.
