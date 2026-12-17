@@ -3,6 +3,7 @@ import unittest
 from etapa185_fluxo_calor_geometrico_modos_laterais import (
     run_case,
     run_second_order_case,
+    operator_expansion_remainder,
 )
 
 
@@ -71,6 +72,21 @@ class TestGeometricHeatFlow(unittest.TestCase):
                 for ratio in ratios:
                     self.assertGreater(ratio, 7.3)
                     self.assertLess(ratio, 8.7)
+
+
+    def test_discrete_operator_expansion_remainder_is_cubic(self):
+        for k in (1, 3):
+            with self.subTest(k=k):
+                errors = [
+                    operator_expansion_remainder(64, eps, k)[
+                        "relative_operator_remainder_frobenius"
+                    ]
+                    for eps in (0.04, 0.02, 0.01)
+                ]
+                ratios = [errors[i] / errors[i + 1] for i in range(2)]
+                for ratio in ratios:
+                    self.assertGreater(ratio, 7.4)
+                    self.assertLess(ratio, 8.6)
 
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
