@@ -75,3 +75,22 @@ A rotina agora:
 - exige vetor de dimensão (N) no quociente de Rayleigh.
 
 Os testes usam (N=33), rejeitam explicitamente (N=32) e comparam o hiato em (N=25,33,41). Esta correção restringe a afirmação anterior: **a prova do hiato e Poincaré é válida na discretização ímpar atualmente implementada; os resultados de dissipação para grades pares continuam válidos, mas não implicam a desigualdade de Poincaré apenas com a condição de média nula.**
+
+
+## 7. Varredura paramétrica exploratória do hiato
+
+Foi calculado o hiato para (N=41), (k=1,2,3,4) e amplitudes (arepsilon=0,0.01,0.03,0.05,0.10). Para os dois modos comparados no teste de regressão:
+
+| (arepsilon) | (lambda_1), (k=1) | (lambda_1), (k=2) |
+|---:|---:|---:|
+| 0.00 | 1.000000 | 1.000000 |
+| 0.01 | 0.999917 | 0.980101 |
+| 0.03 | 0.999250 | 0.940932 |
+| 0.05 | 0.997920 | 0.902642 |
+| 0.10 | 0.991726 | 0.811034 |
+
+Para (k=3), os valores são (0.999590, 0.996324, 0.989854, 0.960612) nas quatro amplitudes positivas; para (k=4), (0.999683, 0.997157, 0.992134, 0.969137).
+
+**Padrão numérico observado:** nesta faixa e nesta discretização, o hiato diminui com a amplitude para cada (k) avaliado. A redução é muito mais intensa para (k=2) do que para (k=1). Isso é um resultado numérico do operador adotado, não uma lei universal para todos os perfis (phi), nem uma instabilidade física demonstrada.
+
+Foi acrescentado o teste `test_weighted_spectral_gap_decreases_with_amplitude`, que verifica monotonicidade nas cinco amplitudes para (k=1,2) e exige maior variação total em (k=2). A CI correspondente ainda precisa ser confirmada.
