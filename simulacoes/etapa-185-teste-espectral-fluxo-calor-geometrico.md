@@ -110,3 +110,13 @@ As razões ao reduzir \(\varepsilon\) pela metade foram, para \(k=1\), aproximad
 O teste correspondente está incluído na CI #8. O log registra **8 testes executados, 8 aprovados**. Os oito incluem o resto cúbico do operador para \(k=1,3\), a escala cúbica da evolução de segunda ordem em três combinações de modos, e os testes estruturais já existentes.
 
 **Limite:** a norma de Frobenius relativa é um diagnóstico finito-dimensional, não uma estimativa uniforme em \(N\), nem uma prova de convergência para o operador contínuo. A próxima análise deve estudar dependência em \(N\), \(k\) e normas induzidas/ponderadas, além do condicionamento do gerador em blocos.
+
+## 10. Homologação ampliada e auditoria dimensional de s
+
+A CI GitHub Actions **#9**, run `50153025343`, disparada pelo commit `8045394315dd41348ec4c21e025a3fe497ae3031`, foi concluída com sucesso. O job `tests` terminou com `success`, incluindo a etapa `Run Etapa 185 regression tests`. A bateria de oito testes cobre os controles estruturais, o resto cúbico do operador e a escala cúbica da evolução perturbativa em modos adicionais e múltiplas resoluções.
+
+Foi acrescentada a auditoria `fundamentos/auditoria-dimensional-parametro-semigrupo-etapa185.md`. No experimento atual, a coordenada é adimensional e (s) é o parâmetro adimensional do semigrupo (e^{sA_h}). Se, condicionalmente, o operador representar difusão física num domínio de período (L), com difusividade (kappa), então
+[
+s=kappa t(2pi/L)^2,qquad t=sL^2/(4pi^2kappa).
+]
+Ainda não foram identificados (L) ou (kappa) físicos, nem demonstrado que o fluxo de calor matemático descreva a dinâmica da métrica. Portanto, não há conversão física legítima dos valores de (s) para segundos nesta etapa.
