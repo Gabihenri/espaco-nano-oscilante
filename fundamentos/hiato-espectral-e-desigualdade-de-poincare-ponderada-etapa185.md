@@ -1,0 +1,63 @@
+# Hiato espectral e desigualdade de Poincaré ponderada — Etapa 185
+
+**Estado:** demonstração finito-dimensional exata para o operador discreto; cálculo numérico do hiato e regressão automatizada adicionados, CI #16 pendente.
+
+## 1. Forma simétrica
+
+O operador é
+[
+A_h=W^{-1}(-D^TKD),qquad W=operatorname{diag}(e^{3phi_j}),quad K=operatorname{diag}(e^{phi_j}).
+]
+Defina
+[
+H=W^{-1/2}D^TKDW^{-1/2}.
+]
+Como (K) é definida positiva,
+[
+v^THv=(DW^{-1/2}v)^TK(DW^{-1/2}v)geq0.
+]
+Logo (H) é simétrica e semidefinida positiva. Ela é similar a (-A_h), portanto possui o mesmo espectro de (-A_h).
+
+Como a derivada espectral periódica anula constantes e seu núcleo é exatamente o espaço das constantes, o núcleo de (H) é gerado por (W^{1/2}mathbf 1). Denote por (lambda_1>0) o menor autovalor positivo de (H), o hiato espectral discreto.
+
+## 2. Poincaré ponderada
+
+Se (u) tem média ponderada nula, (mathbf 1^TWu=0), então (v=W^{1/2}u) é ortogonal a (W^{1/2}mathbf 1). Pelo princípio min-max,
+[
+rac{u^*D^TKDu}{u^*Wu}
+=rac{v^*Hv}{v^*v}geqlambda_1.
+]
+Assim,
+[
+oxed{|Du|_K^2geqlambda_1|u|_W^2,quad mathbf1^TWu=0.}
+]
+
+## 3. Decaimento exponencial
+
+A média ponderada é conservada pelo semigrupo. Para dado inicial de média ponderada nula, a solução permanece nesse subespaço. Usando a identidade de energia,
+[
+rac{d}{ds}|u(s)|_W^2=-2|Du(s)|_K^2
+leq-2lambda_1|u(s)|_W^2.
+]
+Portanto,
+[
+oxed{|u(s)|_Wleq e^{-lambda_1s}|u(0)|_W.}
+]
+Este é um limite de estabilidade quantitativo para o semigrupo discreto, não apenas monotonicidade.
+
+## 4. Verificação computacional
+
+O código calcula (lambda_1) por diagonalização simétrica de (H), e avalia quocientes de Rayleigh de vetores projetados no subespaço de média ponderada zero. O teste verifica:
+- autovalor nulo numérico próximo de zero;
+- hiato estritamente positivo;
+- quocientes de Rayleigh não inferiores ao hiato calculado.
+
+Arquivos:
+- `simulacoes/etapa185_fluxo_calor_geometrico_modos_laterais.py`
+- `simulacoes/test_etapa185_fluxo_calor_geometrico.py`
+
+CI #16, run `50154543406`, commit `2843ed2d3bc35e867ad1fa6078122c0255680355`: pendente no momento deste registro.
+
+## 5. Limite de interpretação
+
+A estimativa é válida para o operador discreto e para o subespaço de média ponderada nula. O valor de (lambda_1) depende de (N,arepsilon,k). Não é uma taxa física em segundos, nem prova estabilidade de perturbações cosmológicas ou da métrica dinâmica. A auditoria dimensional de (s) continua válida.
