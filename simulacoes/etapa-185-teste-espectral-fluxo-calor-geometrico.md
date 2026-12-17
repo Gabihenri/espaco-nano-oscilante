@@ -1,6 +1,6 @@
 # Etapa 185 — teste espectral do fluxo de calor geométrico
 
-**Estado:** experimento numérico reproduzido localmente; quatro testes locais aprovados. Não há CI GitHub homologada nesta etapa.
+**Estado:** oito testes aprovados na CI GitHub Actions #8 (run `50152843372`, commit `0d9e7c19cf672aa5b805dff71c06c8533afd3e67`). A bateria inclui primeira e segunda ordem de Duhamel, resto cúbico direto do operador, múltiplos modos, conservação e convergência espectral.
 
 ## 1. Objetivo
 
@@ -50,13 +50,13 @@ A deriva da massa ponderada \(\int e^{3\phi}u\,dx\) ficou entre \(2.7\times10^{-
 
 ## 4. Testes automatizados locais
 
-Foram executados quatro testes locais sobre a implementação equivalente:
+A bateria inicial continha quatro testes; ela foi ampliada progressivamente. A execução remota mais recente executou oito testes:
 1. autoadjunção ponderada e conservação da massa ponderada;
 2. razão de erro entre amplitudes \(\varepsilon\) e \(\varepsilon/2\), exigindo intervalo [3,8; 4,2];
 3. presença de ambos os modos laterais;
 4. estabilidade do erro entre N=64 e N=128.
 
-**Resultado:** 4/4 aprovados. A execução foi local; não deve ser descrita como CI GitHub. O script e os testes foram adicionados ao repositório, mas a execução automatizada do workflow remoto ainda precisa ser consultada.
+**Resultado atual:** 8/8 aprovados na CI GitHub Actions #8. A execução anterior 4/4 é apenas o histórico inicial, não o estado atual.
 
 ## 5. Interpretação e limites
 
@@ -107,6 +107,6 @@ Para (N=64), os valores locais foram:
 
 As razões ao reduzir (arepsilon) pela metade foram, para (k=1), aproximadamente 7,9831 e 7,9958; para (k=3), 7,9785 e 7,9946. Isso é compatível com resto (O(\varepsilon^3)) do operador discreto nos parâmetros medidos.
 
-Foi adicionado teste automatizado para (k=1,3), com faixa de aceitação [7,4; 8,6]. A verificação numérica independente local confirmou as razões acima. **Aguardando execução remota do workflow:** não classificar esta nova bateria como CI homologada até consultar uma execução GitHub associada ao commit.
+O teste correspondente está incluído na CI #8. O log registra **8 testes executados, 8 aprovados**. Os oito incluem o resto cúbico do operador para (k=1,3), a escala cúbica da evolução de segunda ordem em três combinações de modos, e os testes estruturais já existentes.
 
 **Limite:** a norma de Frobenius relativa é um diagnóstico finito-dimensional, não uma estimativa uniforme em (N), nem uma prova de convergência para o operador contínuo. A próxima análise deve estudar dependência em (N), (k) e normas induzidas/ponderadas, além do condicionamento do gerador em blocos.
