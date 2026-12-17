@@ -1,5 +1,7 @@
 import unittest
 
+import numpy as np
+
 from etapa185_fluxo_calor_geometrico_modos_laterais import (
     run_case,
     run_second_order_case,
