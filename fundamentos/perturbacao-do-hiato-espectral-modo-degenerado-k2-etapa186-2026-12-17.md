@@ -304,3 +304,42 @@ A equivalência unitária por translação de meia-período dá (\lambda_1(\vare
 ]
 
 **Status atualizado:** o coeficiente quadrático (+1) está agora derivado analiticamente para o problema contínuo periódico especificado, não apenas conjecturado numericamente. A CI #25 valida a rotina numérica e seu teste de aproximação; ela não é a prova da expansão, que é a derivação de formas acima. A conclusão não se estende automaticamente a perfis (f) diferentes de (\cos(2x)), nem constitui previsão cosmológica ou taxa física dimensional.
+
+
+## 12. Exploração de quarta ordem para k=1,3,4 — evidência numérica
+
+Após estabelecer analiticamente os coeficientes de segunda ordem, investiguei o resíduo
+\[
+R_k(\varepsilon)=\frac{\lambda_1(\varepsilon,k)-1-c_{2,k}\varepsilon^2}{\varepsilon^4},
+\]
+com c₂,₁=−5/6, c₂,₃=−41/10 e c₂,₄=−19/6. A simetria exata em ε elimina potências ímpares da expansão do hiato mínimo. Para cada modo, ajustei R_k linearmente em ε²; o intercepto estima o coeficiente de quarta ordem.
+
+Varredura: ε=0,015,…,0,05, grades ímpares N=81,121,161.
+
+| modo k | intercepto N=81 | N=121 | N=161 |
+|---:|---:|---:|---:|
+| 1 | 0,596064 | 0,596065 | 0,596064 |
+| 3 | 16,927147 | 16,927146 | 16,927145 |
+| 4 | 8,252466 | 8,252463 | 8,252466 |
+
+Os números são compatíveis com
+\[
+\lambda_1(\varepsilon,1)=1-\frac56\varepsilon^2
++0,59606\,\varepsilon^4+O(\varepsilon^6),
+\]
+\[
+\lambda_1(\varepsilon,3)=1-\frac{41}{10}\varepsilon^2
++16,92715\,\varepsilon^4+O(\varepsilon^6),
+\]
+\[
+\lambda_1(\varepsilon,4)=1-\frac{19}{6}\varepsilon^2
++8,25246\,\varepsilon^4+O(\varepsilon^6).
+\]
+
+**Classificação:** coeficientes de quarta ordem estimados numericamente, não derivados analiticamente. A estabilidade entre três grades mostra que o erro de discretização espacial é pequeno nos casos testados; não demonstra por si só a existência do desenvolvimento assintótico nem fixa os coeficientes exatos.
+
+Foi acrescentado o teste test_fourth_order_gap_coefficients_are_grid_stable à suíte Etapa 185. O teste refaz o ajuste em três grades e verifica estabilidade inter-grade e proximidade dos valores de referência. O commit do teste é 198c514854e4ec6165d4c81e04b8841932c01d4a.
+
+### Observação sobre degenerescência
+
+Os modos fundamentais +1 e −1 permanecem relacionados pela simetria de reflexão do perfil par cos(kx). A presente análise acompanha o menor autovalor positivo; não afirma uma separação de ramos em quarta ordem. Uma eventual decomposição dos autoespaços deve ser tratada com as simetrias do operador, e não inferida apenas de um ajuste escalar do hiato.
