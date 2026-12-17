@@ -205,3 +205,8 @@ A suíte passou com o teste adicional dos coeficientes (c_1=-5/6), (c_3=-41/10),
 A checagem anterior comparava os coeficientes em uma única resolução N=81. Foi acrescentado um teste que calcula, para k=1,3,4 e ε=0,0025, a estimativa discreta (λ₁,N−1)/ε² em N=41,61,81 e exige dispersão máxima inferior a 10⁻⁷ entre as três grades. O teste verifica que a estimativa do coeficiente não depende de modo relevante da resolução espectral nessa faixa; não substitui o limite ε→0 nem a derivação analítica.
 
 O teste foi incorporado a `simulacoes/test_etapa185_fluxo_calor_geometrico.py` no commit `c7f99bae4ba2fb756b1ba21e085ee67373af3ab2`. A suíte passa a conter 19 testes. A CI correspondente ainda não foi localizada para esse commit; portanto, o novo controle está publicado, mas não homologado.
+
+
+### CI do controle de convergência em grades ímpares
+
+A CI Etapa 185 foi concluída com sucesso: run `50161828862` (#24), job `tests`, commit testado `c7f99bae4ba2fb756b1ba21e085ee67373af3ab2`. O log confirma **19 testes executados, 19 aprovados**, incluindo `test_second_order_gap_coefficients_converge_on_odd_grids`. A nova checagem compara N=41,61,81 para k=1,3,4 e ε=0,0025. Isso valida a estabilidade da estimativa discreta entre essas resoluções; não demonstra uniformidade para N arbitrário nem substitui a expansão analítica contínua.
