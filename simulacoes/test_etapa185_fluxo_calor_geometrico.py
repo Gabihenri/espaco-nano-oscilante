@@ -182,6 +182,13 @@ class TestGeometricHeatFlow(unittest.TestCase):
                 ) / eps
                 self.assertLess(abs(slope), 0.08)
 
+    def test_spectral_gap_is_even_under_amplitude_sign_flip(self):
+        for k in (1, 2, 3, 4):
+            with self.subTest(k=k):
+                positive = weighted_spectral_gap(41, 0.03, k)["weighted_spectral_gap"]
+                negative = weighted_spectral_gap(41, -0.03, k)["weighted_spectral_gap"]
+                self.assertAlmostEqual(positive, negative, places=10)
+
     def test_sidebands_are_present(self):
         result = run_case(64, 0.02, 3, 2, 0.03)
         coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
