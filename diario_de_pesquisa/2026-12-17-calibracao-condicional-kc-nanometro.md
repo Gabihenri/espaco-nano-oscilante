@@ -22,7 +22,7 @@ Com (\hbar c=197.326980459\,\mathrm{eV\,nm}), para (a_0=1):
 - impor (1/k_c=1\,\mathrm{nm}) requer (m_{ref}c^2=197.326980459/\bar k_c\,\mathrm{eV});
 - impor (2\pi/k_c=1\,\mathrm{nm}) requer (m_{ref}c^2=1239.841984/\bar k_c\,\mathrm{eV}).
 
-Para (̄ k_c=1), as escalas são aproximadamente 197,327 eV e 1,23984 keV, respectivamente. A diferença é exatamente o fator (2\pi) da convenção de comprimento.
+Para (\\bar{k}_c=1), as escalas são aproximadamente 197,327 eV e 1,23984 keV, respectivamente. A diferença é exatamente o fator (2\pi) da convenção de comprimento.
 
 ## Interpretação e limites
 
