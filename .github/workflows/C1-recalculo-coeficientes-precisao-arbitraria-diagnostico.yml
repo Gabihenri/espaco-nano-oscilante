@@ -1,0 +1,77 @@
+name: C1 — diagnóstico isolado com preservação de logs
+
+on:
+  workflow_dispatch:
+
+# Não concorre com o workflow original e não cancela execuções em andamento.
+concurrency:
+  group: c1-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  arbitrary-precision-jets-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependency
+        run: python -m pip install mpmath
+
+      - name: Run calculation and capture exit code
+        id: calculation
+        shell: bash
+        continue-on-error: true
+        run: |
+          set +e
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 165m \
+            python -u verificadores/C1_recalculo_coeficientes_precisao_arbitraria_gamma003.py \
+            2>&1 | tee c1-arbitrary-precision.log
+          status=${PIPESTATUS[0]}
+          printf 'SCRIPT_EXIT_CODE=%s\n' "${status}" | tee -a c1-arbitrary-precision.log
+          printf 'exit_code=%s\n' "${status}" >> "${GITHUB_OUTPUT}"
+          exit "${status}"
+
+      - name: Record runner and step diagnostics
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "UTC_END_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "RUNNER_OS=${RUNNER_OS:-unknown}"
+            echo "RUNNER_ARCH=${RUNNER_ARCH:-unknown}"
+            echo "CALCULATION_OUTCOME=${{ steps.calculation.outcome }}"
+            echo "CALCULATION_CONCLUSION=${{ steps.calculation.conclusion }}"
+            echo "CALCULATION_EXIT_CODE=${{ steps.calculation.outputs.exit_code }}"
+            echo "GITHUB_RUN_ID=${GITHUB_RUN_ID}"
+            echo "GITHUB_RUN_ATTEMPT=${GITHUB_RUN_ATTEMPT}"
+          } | tee -a c1-arbitrary-precision.log
+
+      - name: Upload calculation log
+        id: upload_log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c1-arbitrary-precision-diagnostic-log
+          path: c1-arbitrary-precision.log
+          if-no-files-found: error
+          retention-days: 14
+
+      # Mantém o job vermelho quando o cálculo falha, mas só depois da tentativa de upload.
+      - name: Propagate calculation or upload failure
+        if: always()
+        shell: bash
+        run: |
+          if [[ "${{ steps.calculation.outcome }}" != "success" ]]; then
+            echo "Calculation step failed; inspect the uploaded log."
+            exit 1
+          fi
+          if [[ "${{ steps.upload_log.outcome }}" != "success" ]]; then
+            echo "Log upload failed."
+            exit 1
+          fi
