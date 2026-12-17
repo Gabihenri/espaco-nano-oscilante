@@ -182,6 +182,22 @@ class TestGeometricHeatFlow(unittest.TestCase):
                 ) / eps
                 self.assertLess(abs(slope), 0.08)
 
+    def test_second_order_gap_coefficients_for_k1_k3_k4(self):
+        expected = {1: -5.0 / 6.0, 3: -41.0 / 10.0, 4: -19.0 / 6.0}
+        epsilons = (0.01, 0.005, 0.0025)
+        for k, coefficient in expected.items():
+            with self.subTest(k=k):
+                estimates = [
+                    (weighted_spectral_gap(81, eps, k)["weighted_spectral_gap"] - 1.0)
+                    / (eps * eps)
+                    for eps in epsilons
+                ]
+                self.assertLess(abs(estimates[-1] - coefficient), 0.002)
+                self.assertLess(
+                    abs(estimates[-1] - coefficient),
+                    abs(estimates[0] - coefficient),
+                )
+
     def test_spectral_gap_is_even_under_amplitude_sign_flip(self):
         for k in (1, 2, 3, 4):
             with self.subTest(k=k):
