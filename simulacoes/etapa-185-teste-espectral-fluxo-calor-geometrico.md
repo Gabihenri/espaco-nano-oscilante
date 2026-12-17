@@ -168,3 +168,6 @@ CI #17 foi disparada pelos commits `f89578895d53fefbabe9dee487e316c82c89b89d` e 
 
 
 CI #18 aprovada: run `50154942771`, job `154662210492`, commit de teste `8adff2fe4f1c18962119803045d80bad0f314fe3`. **13 testes passaram**, incluindo rejeição explícita de grade par e convergência do hiato nas grades ímpares (N=25,33,41). O teste confirma numericamente a estabilidade do valor do hiato entre as duas maiores resoluções dentro da tolerância definida.
+
+
+CI #19 aprovada: run `50155423564`, job `154663911433`, commit testado `a224760f4ae8787e0c8d8dcd3d0c05044cf9afa1`. **14 testes passaram**, incluindo `test_weighted_spectral_gap_decreases_with_amplitude`. A regressão automatizada confirma, para (N=41) e (k=1,2), a diminuição do hiato nas amplitudes avaliadas e a maior sensibilidade numérica para (k=2).
