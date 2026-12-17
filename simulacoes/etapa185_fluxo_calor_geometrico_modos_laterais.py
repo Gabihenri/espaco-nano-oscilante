@@ -213,6 +213,55 @@ def run_energy_decay_case(
     }
 
 
+
+def weighted_spectral_gap(n: int, eps: float, k: int) -> dict:
+    """Return the first positive eigenvalue of the W-self-adjoint operator.
+
+    The similar symmetric positive-semidefinite matrix is
+    H = W^{-1/2} D^T K D W^{-1/2}; its null vector is W^{1/2} 1.
+    """
+    length = 2 * np.pi
+    x = np.arange(n) * length / n
+    derivative = fourier_derivative_matrix(n, length)
+    phi = eps * np.cos(k * x)
+    weight = np.exp(3.0 * phi)
+    stiffness = np.exp(phi)
+    inv_sqrt_w = np.diag(weight ** -0.5)
+    stiffness_matrix = np.diag(stiffness)
+    symmetric_form = (
+        inv_sqrt_w @ derivative.T @ stiffness_matrix @ derivative @ inv_sqrt_w
+    )
+    symmetric_form = 0.5 * (symmetric_form + symmetric_form.T)
+    eigenvalues = np.linalg.eigvalsh(symmetric_form)
+    positive = eigenvalues[eigenvalues > max(1e-11, eigenvalues[-1] * 1e-12)]
+    return {
+        "N": n,
+        "epsilon": eps,
+        "k": k,
+        "zero_eigenvalue_estimate": float(eigenvalues[0]),
+        "weighted_spectral_gap": float(positive[0]),
+        "largest_eigenvalue": float(eigenvalues[-1]),
+    }
+
+
+def weighted_poincare_quotient(
+    vector: np.ndarray, n: int, eps: float, k: int
+) -> float:
+    """Compute the Rayleigh quotient on the weighted-mean-zero subspace."""
+    length = 2 * np.pi
+    x = np.arange(n) * length / n
+    dx = length / n
+    derivative = fourier_derivative_matrix(n, length)
+    phi = eps * np.cos(k * x)
+    weight = np.exp(3.0 * phi)
+    stiffness = np.exp(phi)
+    weighted_mean = np.sum(weight * vector) / np.sum(weight)
+    centered = vector - weighted_mean
+    numerator = dx * np.sum(stiffness * np.abs(derivative @ centered) ** 2)
+    denominator = dx * np.sum(weight * np.abs(centered) ** 2)
+    return float(numerator / denominator)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=128)
