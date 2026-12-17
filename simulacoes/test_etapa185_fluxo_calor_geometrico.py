@@ -1,0 +1,30 @@
+import unittest
+
+from etapa185_fluxo_calor_geometrico_modos_laterais import run_case
+
+
+class TestGeometricHeatFlow(unittest.TestCase):
+    def test_weighted_self_adjointness_and_mass_conservation(self):
+        result = run_case(64, 0.02, 3, 2, 0.03)
+        self.assertLess(result["weighted_self_adjoint_defect"], 1e-12)
+        self.assertLess(result["weighted_mass_drift"], 1e-10)
+
+    def test_first_order_remainder_is_quadratic_in_amplitude(self):
+        coarse = run_case(96, 0.04, 3, 2, 0.03)
+        fine = run_case(96, 0.02, 3, 2, 0.03)
+        ratio = (
+            coarse["relative_first_order_error"]
+            / fine["relative_first_order_error"]
+        )
+        self.assertGreater(ratio, 3.8)
+        self.assertLess(ratio, 4.2)
+
+    def test_sidebands_are_present(self):
+        result = run_case(64, 0.02, 3, 2, 0.03)
+        coeffs = result["fourier_coefficients_q_minus_k_q_q_plus_k"]
+        self.assertGreater(abs(complex(*coeffs["1"])), 1e-4)
+        self.assertGreater(abs(complex(*coeffs["5"])), 1e-4)
+
+
+if __name__ == "__main__":
+    unittest.main()
