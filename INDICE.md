@@ -1,3 +1,4 @@
+- **Contextualização histórica:** [história dos operadores periódicos](literatura/contextualizacao-historica-operadores-periodicos.md) — roteiro historiográfico inicial, com cronologia, fontes e protocolo de pesquisa para o futuro livro.
 ## Catálogo visual
 
 - [Catálogo visual](catalogo-visual/README.md) — inventário inicial, padrão de metadados, ferramentas e critérios de reprodução para espectros, mapas de estabilidade, resíduos e diagramas.
