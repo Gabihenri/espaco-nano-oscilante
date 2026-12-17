@@ -64,3 +64,38 @@ O teste automatizado foi ampliado para verificar também \\(\\varepsilon=0.02,0.
 | 0,005 | \\(7.85099589\\times10^{-6}\\) |
 
 As razões sucessivas são aproximadamente 4,00089 e 4,00022. Portanto, a escala quadrática permanece observável até \\(\\varepsilon=0.005\\) neste caso. O arquivo de testes agora contém cinco testes. A execução GitHub Actions #2 (run ID 50152227746), disparada pelo commit de extensão dos testes `0aa665a69cd5ff21adb468b911dd3dd47481ae37`, terminou com conclusão `success`; o job `tests` e a etapa `Run Etapa 185 regression tests` também concluíram com sucesso.
+
+## 7. Expansão de Duhamel até segunda ordem
+
+A etapa foi ampliada para além da aproximação linear. Para \(f(x)=\cos(kx)\) e \(\phi=\varepsilon f\), a matriz do operador discreto admite a expansão
+\[
+A(\varepsilon)=A_0+\varepsilon A_1+\varepsilon^2 A_2+O(\varepsilon^3),
+\]
+com
+\[
+A_0=-D^TD,\quad B_1=-D^TFD,\quad B_2=-\tfrac12D^TF^2D,
+\]
+\[
+A_1=B_1-3FA_0,\qquad
+A_2=B_2-3FB_1+\tfrac92F^2A_0,
+\]
+onde \(F=\operatorname{diag}(f)\). A evolução perturbativa foi calculada simultaneamente pelo sistema triangular
+\[
+u_0'=A_0u_0,\quad
+u_1'=A_0u_1+A_1u_0,\quad
+u_2'=A_0u_2+A_1u_1+A_2u_0,
+\]
+e comparada com a evolução exata do operador \(A(\varepsilon)\). Assim, a aproximação de segunda ordem é \(u_0+\varepsilon u_1+\varepsilon^2u_2\).
+
+Para \(N=64,q=3,k=2,s=0.03\), os erros relativos de segunda ordem foram:
+
+| \(\varepsilon\) | Erro relativo |
+|---:|---:|
+| 0,04 | \(8.36073431\times10^{-6}\) |
+| 0,02 | \(1.04527077\times10^{-6}\) |
+| 0,01 | \(1.30664429\times10^{-7}\) |
+| 0,005 | \(1.63332266\times10^{-8}\) |
+
+As razões sucessivas são 7,99863; 7,99966; 7,99992, consistentes com resto cúbico \(O(\varepsilon^3)\) na faixa testada. A interpretação é numérica e local aos parâmetros amostrados; não substitui uma prova analítica uniforme.
+
+O novo teste test_second_order_duhamel_remainder_is_cubic foi incorporado. A GitHub Actions #4, run ID 50152424273, concluiu com success: **6 testes executados, todos aprovados**. O log confirma explicitamente a aprovação do teste de resto cúbico.
