@@ -36,3 +36,12 @@ A versão com Laplaciano espacial também seleciona uma foliação; uma teoria r
 ## Próxima ação
 
 Inspecionar o código do benchmark para determinar exatamente se o filtro multiplica amplitude, integrando ou potência. Só depois transportar a interpretação para a hipótese geométrica.
+
+
+## Auditoria do código
+
+A inspeção de `estados_hadamard_excitados_flrw.py` mostra que \(f_k=e^{-(k/k_c)^2}\) multiplica diretamente a amplitude de Bogoliubov \(\beta_k\). Os scripts de média de fase usam \(f_k^2=e^{-2(k/k_c)^2}\) nos observáveis quadráticos; o diagnóstico UV usa diretamente esse mesmo peso. Portanto, o parâmetro de fluxo associado à amplitude é \(s=1/k_c^2\), enquanto o peso de potência corresponde a \(2s\). A interpretação de largura precisa sempre declarar qual desses objetos está sendo considerado.
+
+Arquivos auditados: `verificadores/estados_hadamard_excitados_flrw.py`, `verificadores/media_fase_estados_hadamard.py`, `verificadores/escala_media_fase_hadamard.py`, `verificadores/assintotica_uv_media_fase_hadamard.py`.
+
+A conclusão continua restrita ao benchmark do escalar de teste; nenhum mecanismo dinâmico para \(k_c\) foi identificado.
