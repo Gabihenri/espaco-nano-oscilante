@@ -1,3 +1,7 @@
+# Atualização — 22/12/2026
+
+- [Integração do PR #1 e estado do diagnóstico C1](2026-12-22-integracao-pr1-diagnostico-C1.md) — PR integrado à `main`; workflow ID 463920563 ativo. Consulta de execuções `workflow_dispatch` para o commit documental atual sem resultados; diagnóstico ainda não confirmado como iniciado. Não há Run ID, log ou artefato para análise.
+
 - [16/12/2026 — C1 validação em precisão estendida do resíduo após I](2026-12-16-C1-validacao-precisao-estendida-residuo-I-gamma003.md) — CI 49901771561 aprovada; 12 raízes a 40/60 dps, inclinações por ramo próximas de 3,5 e 3; sem prova assintótica.
 
 - [16/12/2026 — Diagnóstico do piso numérico do resíduo após o coeficiente I da dobra C1](2026-12-16-C1-diagnostico-piso-numerico-residuo-I-gamma003.md) — CI 49892422797 aprovada; 60 raízes; razão sinal/dispersão crescente, regressões condicionadas próximas de 3,5 e 3, mas sem prova assintótica.\n- [16/12/2026 — Validação log-log do resíduo após o coeficiente I da dobra C1](2026-12-16-C1-validacao-loglog-residuo-I-gamma003.md) — CI 49884584378 aprovada; 60 raízes em três configurações; regressões sensíveis à janela, resultado inconclusivo para as ordens 3,5 e 3.
