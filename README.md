@@ -19,6 +19,7 @@ A proposta é um programa de investigação, não uma teoria estabelecida. Compa
 - [Literatura científica](literatura/README.md)
 - [Efeitos locais](efeitos_locais/README.md)
 - [Diário de pesquisa](diario_de_pesquisa/README.md)
+- [Registro de integração PR #1 e estado do diagnóstico C1 — 22/12/2026](diario_de_pesquisa/2026-12-22-integracao-pr1-diagnostico-C1.md)
 - [Simulações](simulacoes/README.md)
 - [Verificadores](verificadores/README.md)
 - [Citação](CITATION.cff)
