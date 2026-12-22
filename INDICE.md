@@ -1,3 +1,13 @@
+# Atualização operacional — 22/12/2026
+
+- **PR #1 integrado:** workflow manual isolado de diagnóstico C1 e preservação de logs incorporado à `main`; merge commit `e012967616b3eac6a30981547f21194a900ae179`.
+- **Workflow ativo:** ID `463920563`, arquivo `.github/workflows/C1-recalculo-coeficientes-precisao-arbitraria-diagnostico.yml`.
+- **Execução diagnóstica:** nenhuma execução `workflow_dispatch` localizada para o commit documental atual `4f2f52c1db6b381f3a9e8e9561845894d76dfce6`; não há Run ID/log/artefato para análise. Integração não equivale a execução.
+- **Registro detalhado:** [integração PR #1 e estado do diagnóstico C1](diario_de_pesquisa/2026-12-22-integracao-pr1-diagnostico-C1.md).
+- **Ressalva:** resultados C1 anteriores continuam sujeitos às limitações já documentadas; não inferir convergência rigorosa nem consequência física a partir de estabilidade numérica isolada.
+
+---
+
 - **Contextualização histórica:** [história dos operadores periódicos](literatura/contextualizacao-historica-operadores-periodicos.md) — roteiro historiográfico inicial, com cronologia, fontes e protocolo de pesquisa para o futuro livro.
 ## Catálogo visual
 
