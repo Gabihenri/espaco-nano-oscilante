@@ -1,3 +1,7 @@
+## Auditoria de publicação — 31/12/2026
+
+- **GitHub Pages:** execução `52854280895` falhou na habilitação inicial. O PR #6 ativou `enablement: true`, mas não forneceu token não padrão; o log confirma `Resource not accessible by integration`. Correção operacional de menor privilégio: habilitar Pages uma vez nas configurações do repositório com origem GitHub Actions e retirar `enablement: true` do workflow. Nenhuma publicação posterior foi confirmada. [Registro da auditoria](diario_de_pesquisa/2026-12-31-auditoria-falha-publicacao-pages.md).
+
 # Atualização operacional — 22/12/2026
 
 - **PR #1 integrado:** workflow manual isolado de diagnóstico C1 e preservação de logs incorporado à `main`; merge commit `e012967616b3eac6a30981547f21194a900ae179`.
