@@ -1,3 +1,5 @@
+- [31/12/2026 — Auditoria da falha de publicação GitHub Pages](2026-12-31-auditoria-falha-publicacao-pages.md) — run 52854280895 falhou na habilitação inicial por credencial sem permissão; requer habilitação manual inicial do Pages ou token de escopo apropriado. Nenhum deploy posterior confirmado.
+
 # Atualização — 22/12/2026
 
 - [Integração do PR #1 e estado do diagnóstico C1](2026-12-22-integracao-pr1-diagnostico-C1.md) — PR integrado à `main`; workflow ID 463920563 ativo. Consulta de execuções `workflow_dispatch` para o commit documental atual sem resultados; diagnóstico ainda não confirmado como iniciado. Não há Run ID, log ou artefato para análise.
